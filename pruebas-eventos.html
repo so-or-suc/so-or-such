@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de eventos · Space Game</title>
+<meta name="robots" content="noindex">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#070B1F;font-family:Nunito,Arial,sans-serif;color:#fff}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:#1E2A4A;border-bottom:3px solid #FFD54F}
+  .bar h1{font:800 18px Arial,sans-serif;margin:0 8px 0 0;color:#FFD54F;white-space:nowrap}
+  .bar button{font:800 15px Arial,sans-serif;padding:7px 12px;border-radius:12px;border:3px solid #0B1633;background:#fff;color:#1E2A4A;cursor:pointer;box-shadow:0 3px 0 #0B1633}
+  .bar button:disabled{opacity:.45;cursor:default}
+  .bar button.all{background:#FFD54F}
+  .bar button.on{outline:3px solid #FFD54F;outline-offset:2px}
+  #st{font-weight:800;font-size:14px;color:#cfe;margin-left:auto}
+  iframe{display:block;width:100%;height:calc(100% - 62px);border:0}
+  @media (max-width:800px){iframe{height:calc(100% - 128px)}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>🧪 Prueba de eventos</h1>
+  <button class="all" id="all">▶ Ver todos</button>
+  <button data-e="slime">🟢 Slime</button>
+  <button data-e="swap">✊ Inversión</button>
+  <button data-e="agents">🚓 Agentes</button>
+  <button data-e="star">🌠 Estrella</button>
+  <button data-e="cat">🐈 Gato</button>
+  <button data-e="cans">⚡ Latas</button>
+  <button data-e="chicken">🐔 Pollos</button>
+  <span id="st">Cargando…</span>
+</div>
+<iframe id="game" src="index.html#game" title="Space Game (prueba)"></iframe>
+<script>
+// Test page only: drives the real game inside the frame. It does not change the game.
+const fr = document.getElementById('game'), st = document.getElementById('st');
+const btns = [...document.querySelectorAll('.bar button')];
+const NAMES = { slime: 'Lluvia de slime', swap: 'Inversión', agents: 'Agentes metropolitanos', star: 'Deseo a la estrella', cat: 'Gato gigante', cans: 'Latas energéticas', chicken: 'Invasión de pollos' };
+const ORDER = ['slime', 'swap', 'agents', 'star', 'cat', 'cans', 'chicken'];
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+let busy = false;
+const W = () => fr.contentWindow;
+const run = (code) => W().eval(code);
+const doc = () => fr.contentDocument;
+async function until(fn, ms = 60000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (fn()) return true; } catch (e) {} await sleep(150); } return false; }
+
+async function ready() {
+  await until(() => doc() && doc().querySelector('[data-g]'));
+  if (run("G.phase") !== 'play') {
+    run("G.mgOn = false");
+    doc().querySelector('[data-g=launch]').click();
+  }
+  run("G.mgOn = false");
+  await until(() => run("G.phase === 'play' && (!!W3 || G.mode === '2d')"));
+  await until(() => run("!G.busy"), 120000);
+  await sleep(600);
+}
+
+async function autoClick() {
+  // waits on the event screens and presses the buttons after a moment, so you can read them
+  const seen = {};
+  const plan = [['[data-ev=ok]', 4000, null], ['[data-ev=r]', 2500, 'last'], ['[data-ev=w]', 3000, 'first']];
+  while (busy) {
+    for (const [sel, dwell, pick] of plan) {
+      const els = doc().querySelectorAll(sel);
+      if (els.length) { seen[sel] = seen[sel] || Date.now(); if (Date.now() - seen[sel] >= dwell) { (pick === 'last' ? els[els.length - 1] : els[0]).click(); seen[sel] = 0; } }
+      else seen[sel] = 0;
+    }
+    if (run("G.turn !== 0 && !G.busy")) return;
+    await sleep(200);
+  }
+}
+
+async function playEvent(ev) {
+  st.textContent = '▶ ' + NAMES[ev];
+  btns.forEach(b => b.classList.toggle('on', b.dataset.e === ev));
+  run(`(() => {
+    closeModal(); G.cur = null;
+    window.__evForce = '${ev}';
+    const n = G.players.length;
+    G.players.forEach((p, i) => { p.prog = [3, 9, 14, 19, 24, 29][i]; });
+    if (W3) W3.placeAll(G.players.map(p => p.prog)); else placeAll(true);
+    G.turn = 0; G.busy = false; G.winner = null; refreshPanel(); if (W3) W3.overview();
+  })()`);
+  await sleep(900);
+  run("(() => { const R = Math.random; Math.random = () => 0; roll(); Math.random = R; })()");
+  await autoClick();
+  await sleep(1200);
+  // short demos of the effects that stay on the board (squares do nothing during the demo)
+  if (ev === 'cat') { await sleep(4000); run("G.cat = null; if (W3) W3.catOff(); drawMarks();"); await sleep(800); }
+  if (ev === 'slime' || ev === 'cans') run("window.__keep = [openQ, openI, openEvent]; const stop = () => { G.busy = false; }; openQ = stop; openI = stop; openEvent = stop;");
+  if (ev === 'slime') {
+    st.textContent = '▶ Slime: alguien pasa por el slime…';
+    run(`(() => { const t = Math.max(...G.slime.map(s => s.t).filter(t => t > 3)); G.turn = 1; G.busy = false; G.players[1].prog = t - 2;
+      if (W3) W3.placeAll(G.players.map(p => p.prog)); else placeAll(true); refreshPanel(); const R = Math.random; Math.random = () => 0.7; roll(); Math.random = R; })()`);
+    await until(() => run("G.stuck === true"), 20000); await until(() => run("!G.busy"), 20000); await sleep(1500);
+  }
+  if (ev === 'cans') {
+    st.textContent = '▶ Latas: alguien cae en una lata…';
+    run(`(() => { const t = Math.max(...G.cans.filter(t => t > 2)); G.turn = 1; G.busy = false; G.players[1].prog = t - 1;
+      if (W3) W3.placeAll(G.players.map(p => p.prog)); else placeAll(true); refreshPanel(); const R = Math.random; Math.random = () => 0; roll(); Math.random = R; })()`);
+    await sleep(1500); await until(() => run("!G.busy"), 30000); await sleep(1500);
+  }
+  run("if (window.__keep) { [openQ, openI, openEvent] = window.__keep; window.__keep = null; } closeModal(); G.cur = null; window.__evForce = null; G.turn = 0; G.busy = false; refreshPanel();");
+}
+
+async function go(list) {
+  if (busy) return; busy = true; btns.forEach(b => b.disabled = true);
+  try {
+    await ready();
+    for (const ev of list) { await playEvent(ev); await sleep(1500); }
+    st.textContent = '✔ Listo. Elige otro evento.';
+  } catch (e) { console.error(e); st.textContent = 'Error: ' + e.message; }
+  busy = false; btns.forEach(b => { b.disabled = false; b.classList.remove('on'); });
+}
+document.getElementById('all').onclick = () => go(ORDER);
+btns.forEach(b => { if (b.dataset.e) b.onclick = () => go([b.dataset.e]); });
+fr.addEventListener('load', async () => { await ready(); st.textContent = 'Elige un evento o “Ver todos”.'; });
+</script>
+</body>
+</html>
