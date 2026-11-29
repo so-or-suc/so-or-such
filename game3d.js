@@ -6,9 +6,9 @@ const TILE_LAB = { S: 'START', Q: 'QUESTION', I: 'IMPOSTOR', B: 'BOOST +2', M: '
 const TILE_SYM = { S: '▲', Q: '?', I: '!', B: '»', M: '●', E: '★' };
 const PITCH = 2.35;
 
-// 35 squares: top 11, right 6, bottom 11, left 7
-function tileXY(i) { if (i <= 10) return [i, 0]; if (i <= 16) return [10, (i - 10) * 8 / 7]; if (i <= 27) return [10 - (i - 17), 8]; return [0, 8 - (i - 27)]; }
-function tilePos(i) { const [x, y] = tileXY(i); return new THREE.Vector3((x - 5) * PITCH, 0, (y - 4) * PITCH); }
+// 40 squares: top 12, right 8, bottom 12, left 8
+function tileXY(i) { if (i <= 11) return [i, 0]; if (i <= 19) return [11, i - 11]; if (i <= 31) return [11 - (i - 20), 9]; return [0, 9 - (i - 31)]; }
+function tilePos(i) { const [x, y] = tileXY(i); return new THREE.Vector3((x - 5.5) * PITCH, 0, (y - 4.5) * PITCH); }
 const ease = { out: k => 1 - Math.pow(1 - k, 3), inOut: k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, lin: k => k, back: k => { const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); } };
 
 function canvasTex(w, h, draw) {
@@ -188,11 +188,11 @@ export async function create(container, opts) {
   R.domElement.setAttribute('role', 'img'); R.domElement.setAttribute('aria-label', `3D game board: a spaceship track with ${opts.tiles.length} squares and robot players`);
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#070B1F'); scene.fog = new THREE.Fog('#070B1F', 60, 160);
   const cam = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, .1, 400);
-  cam.position.set(0, 25, 21.5);
+  cam.position.set(0, 24.5, 20.5);
   const fitK = (halfW, dist) => Math.max(1, halfW / (Math.tan(THREE.MathUtils.degToRad(22.5)) * cam.aspect * dist));
   scene.add(new THREE.HemisphereLight('#cfe0ff', '#262a48', 1.15));
   const sun = new THREE.DirectionalLight('#ffffff', 1.7); sun.position.set(8, 16, 8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
-  Object.assign(sun.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19 }); sun.shadow.mapSize.set(2048, 2048); scene.add(sun);
+  Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20 }); sun.shadow.mapSize.set(2048, 2048); scene.add(sun);
 
   // stars + planets
   { const n = 2200, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(110 + Math.random() * 40); p.set([v.x, v.y, v.z], i * 3); }
@@ -204,7 +204,7 @@ export async function create(container, opts) {
   const moon = new THREE.Mesh(new THREE.SphereGeometry(2.2, 24, 18), std('#C9CFDA', { roughness: 1 })); moon.position.set(30, -10, -45); scene.add(moon);
 
   // board
-  const BW = 11 * PITCH + 1.4, BD = 9 * PITCH + 1.4;
+  const BW = 12 * PITCH + 1.4, BD = 10 * PITCH + 1.4;
   const base = new THREE.Mesh(new THREE.BoxGeometry(BW, .6, BD), std('#1B2447', { metalness: .6, roughness: .35 })); base.position.y = -.45; base.receiveShadow = true; scene.add(base);
   const edgeM = new THREE.MeshBasicMaterial({ color: '#4FE3F0' });
   [BD / 2 + .02, -BD / 2 - .02].forEach((z) => { const e = new THREE.Mesh(new THREE.BoxGeometry(BW, .1, .08), edgeM); e.position.set(0, -.12, z); scene.add(e); });
@@ -257,10 +257,10 @@ export async function create(container, opts) {
   const wait = (s) => tween(s, () => {}, ease.lin);
 
   // camera
-  const OV = new THREE.Vector3(0, 22.5, 19);
+  const OV = new THREE.Vector3(0, 24.5, 20.5);
   const camGoal = { pos: OV.clone(), look: new THREE.Vector3(0, 0, .8) }, camLook = new THREE.Vector3(0, 0, .8);
   let follow = -1, shake = 0;
-  const overview = () => { follow = -1; camGoal.pos.copy(OV).multiplyScalar(fitK(14.6, OV.length())); camGoal.look.set(0, 0, .8); };
+  const overview = () => { follow = -1; camGoal.pos.copy(OV).multiplyScalar(fitK(15.8, OV.length())); camGoal.look.set(0, 0, .8); };
   const focus = (i) => { follow = i; };
 
   // stage (impostor scene)
@@ -275,9 +275,9 @@ export async function create(container, opts) {
   // events: slime, cans, cat, car
   const slimeM = new Map(), canM = new Map();
   let cat = null, catT = 0, carObj = null;
-  const CAT_PATH = (t) => new THREE.Vector3(Math.cos(t) * 7.6, 0, Math.sin(t) * 5.3);
+  const CAT_PATH = (t) => new THREE.Vector3(Math.cos(t) * 8.6, 0, Math.sin(t) * 6.2);
   // resize + loop
-  const ro = new ResizeObserver(() => { const w = container.clientWidth, h = container.clientHeight; if (!w || !h) return; R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); });
+  const ro = new ResizeObserver(() => { const w = container.clientWidth, h = container.clientHeight; if (!w || !h) return; R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); if (follow < 0 && !stage && !carObj && camGoal.look.y < 1) overview(); });
   ro.observe(container);
   const clock = new THREE.Clock(); let alive = true, raf = 0, alarmOn = false;
   const tmp = new THREE.Vector3();
@@ -308,6 +308,7 @@ export async function create(container, opts) {
     R.render(scene, cam);
   }
   loop();
+  overview(); cam.position.copy(camGoal.pos);
 
   // ---------- API ----------
   const api = {

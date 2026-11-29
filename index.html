@@ -176,9 +176,9 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 .gp-in input{font:800 20px Nunito,sans-serif;border:none;border-bottom:3px dashed var(--line);background:transparent;color:var(--ink);padding:4px 0;min-width:0}
 .gp-in input:focus{outline:none;border-bottom-color:var(--hl)}
 .gwrap{position:relative}
-.gboard{--pad:12px;position:relative;aspect-ratio:11/9;width:min(100%, calc((100vh - 110px) * 11 / 9));margin:0 auto;border-radius:26px;border:5px solid var(--ink);overflow:hidden;
+.gboard{--pad:12px;position:relative;aspect-ratio:12/10;width:min(100%, calc((100vh - 110px) * 12 / 10));margin:0 auto;border-radius:26px;border:5px solid var(--ink);overflow:hidden;
   background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.9) 0 1px,transparent 2px) 0 0/90px 90px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.7) 0 1px,transparent 2px) 0 0/130px 130px,radial-gradient(ellipse at 50% 40%,#22336B,#0B1633 70%)}
-.gt{position:absolute;left:calc(var(--pad) + (100% - 2 * var(--pad)) * var(--x) / 11 + 3px);top:calc(var(--pad) + (100% - 2 * var(--pad)) * var(--y) / 9 + 3px);width:calc((100% - 2 * var(--pad)) / 11 - 6px);height:calc((100% - 2 * var(--pad)) / 9 - 6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;border:3px solid #0B1633;background:var(--tc);color:#fff;text-align:center;padding:4px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.gt{position:absolute;left:calc(var(--pad) + (100% - 2 * var(--pad)) * var(--x) / 12 + 3px);top:calc(var(--pad) + (100% - 2 * var(--pad)) * var(--y) / 10 + 3px);width:calc((100% - 2 * var(--pad)) / 12 - 6px);height:calc((100% - 2 * var(--pad)) / 10 - 6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;border:3px solid #0B1633;background:var(--tc);color:#fff;text-align:center;padding:4px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
 .gt-S{color:var(--ink)}
 .gt-lab{font:800 clamp(7px,.85vw,11px) Nunito,sans-serif;letter-spacing:.04em;white-space:nowrap}
 .gt .qmark{font-size:clamp(16px,2.2vw,30px)}
@@ -192,7 +192,7 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 .qmark{font:800 34px/1 'Baloo 2',sans-serif}
 .imp-ic{display:inline-flex;width:34px;height:34px;border-radius:17px;background:#FF3B3B;color:#fff;align-items:center;justify-content:center;font:800 24px 'Baloo 2',sans-serif;border:2px solid #fff;animation:impPulse 1.2s ease-in-out infinite}
 @keyframes impPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-.gcenter{position:absolute;left:calc(var(--pad) + (100% - 2 * var(--pad)) * 1.12 / 11);width:calc((100% - 2 * var(--pad)) * 8.76 / 11);top:calc(var(--pad) + (100% - 2 * var(--pad)) * 1.12 / 9);height:calc((100% - 2 * var(--pad)) * 6.76 / 9);background:rgba(255,253,247,.97);border-radius:20px;border:3px solid var(--ink);padding:18px 22px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.gcenter{position:absolute;left:calc(var(--pad) + (100% - 2 * var(--pad)) * 1.12 / 12);width:calc((100% - 2 * var(--pad)) * 9.76 / 12);top:calc(var(--pad) + (100% - 2 * var(--pad)) * 1.12 / 10);height:calc((100% - 2 * var(--pad)) * 7.76 / 10);background:rgba(255,253,247,.97);border-radius:20px;border:3px solid var(--ink);padding:18px 22px;display:flex;flex-direction:column;gap:12px;overflow:auto}
 .gturn{display:flex;align-items:center;gap:14px}
 .gsmall{font-weight:800;font-size:14px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
 .gname{font:800 34px/1 'Baloo 2',sans-serif}
@@ -240,7 +240,7 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 @keyframes zap{0%{opacity:0}15%{opacity:1}30%{opacity:.2}45%{opacity:.9}100%{opacity:0}}
 .zapped{display:flex;align-items:center;gap:16px;margin-top:16px;padding:14px 18px;border-radius:18px;background:var(--no-bg);border:3px solid var(--no);animation:shake .12s linear 6}
 .gwin{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}
-@media (max-width:640px){.gboard{--pad:6px;aspect-ratio:11/15}.gt-lab{font-size:6px}.gcenter{padding:8px 10px;gap:6px}.qmark{font-size:24px}.gname{font-size:24px}}
+@media (max-width:640px){.gboard{--pad:6px;aspect-ratio:12/16}.gt-lab{font-size:6px}.gcenter{padding:8px 10px;gap:6px}.qmark{font-size:24px}.gname{font-size:24px}}
 
 
 /* ===== 3D game ===== */
@@ -534,7 +534,7 @@ const GI = [
   [['It is such an old house.', 'It is such a old house.', 'It is so old house.'], 0],
 ];
 // tiles: S start, Q question, I impostor, B boost, M meteor
-const GT = 'SQQIEQBQIQEQMIQEQBQIQEMQIQBQEIQMQIQ'.split('');
+const GT = 'SQQIEQBQEIQEQMIEQEQBQEIQEMQIQEBQEIQMQEIQ'.split('');
 const NT = GT.length;
 let W3 = null;
 const HAS_GL = (() => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
@@ -577,7 +577,7 @@ function monster(size = 110) {
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function drawQ() { if (!G.qbag.length) G.qbag = shuffle(GQ.map((_, i) => i)); return GQ[G.qbag.pop()]; }
 function drawI() { if (!G.ibag.length) G.ibag = shuffle(GI.map((_, i) => i)); const [o, a] = GI[G.ibag.pop()]; const idx = shuffle([0, 1, 2]); return { o: idx.map(i => o[i]), a: idx.indexOf(a) }; }
-function tileXY(i) { if (i <= 10) return [i, 0]; if (i <= 16) return [10, (i - 10) * 8 / 7]; if (i <= 27) return [10 - (i - 17), 8]; return [0, 8 - (i - 27)]; }
+function tileXY(i) { if (i <= 11) return [i, 0]; if (i <= 19) return [11, i - 11]; if (i <= 31) return [11 - (i - 20), 9]; return [0, 9 - (i - 31)]; }
 const TILEINFO = {
   S: ['START', '#FFD54F', '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2c4 3 5 8 4 12h-8c-1-4 0-9 4-12z" fill="#fff" stroke="#1E2A4A" stroke-width="1.5"/><circle cx="12" cy="9" r="2" fill="#7FE3EA"/><path d="M8 14l-3 4h4M16 14l3 4h-4M10 18l2 4 2-4" fill="#FF7A45" stroke="#1E2A4A" stroke-width="1"/></svg>'],
   Q: ['QUESTION', '#2B6CB0', '<span class="qmark">?</span>'],
