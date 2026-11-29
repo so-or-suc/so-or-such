@@ -251,6 +251,15 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 .hud-bc .gmsg{background:rgba(255,253,247,.95);border:3px solid var(--ink);border-radius:16px;padding:8px 18px;text-align:center}
 .gstage{position:absolute;inset:0;z-index:4;pointer-events:none}
 .gstage[hidden]{display:none}
+.sbubs{display:contents}
+.sbub .rdot{display:none}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .sbubs{display:flex;flex-direction:column;gap:10px;position:absolute;left:12px;right:12px;bottom:14px;pointer-events:auto}
+  .gstage .sbub{position:relative;left:auto!important;top:auto!important;transform:none;width:100%;font-size:17px;padding:12px 14px 12px 12px;text-align:left;display:flex;align-items:center;gap:10px;border-left:10px solid var(--rc)}
+  .gstage .sbub::after{display:none}
+  .sbub .rdot{display:block;flex:none;width:18px;height:18px;border-radius:50%;background:var(--rc);border:2px solid var(--ink)}
+  .gstage.answered .sbubs{display:none}
+}
 .g3wrap.staging .hud-bc{display:none}
 .stage-banner{position:absolute;top:14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#8A1F45;color:#fff;font:800 22px 'Baloo 2',sans-serif;letter-spacing:.1em;padding:6px 22px;border-radius:14px;border:3px solid #fff;animation:bannerPulse 1s ease-in-out infinite}
 @keyframes bannerPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,59,.0)}50%{box-shadow:0 0 0 10px rgba(255,59,59,.35)}}
@@ -697,10 +706,9 @@ async function miniRound() {
   let res = null, m_COUNT = 11;
   try {
     const m = await import('./minigames.js'); m_COUNT = m.GAME_COUNT || 11;
-    res = await m.runMinigame({ players: G.players.map((p, i) => ({ name: p.name, color: GCOL[i], ant: ANT[i] })), alien, monster, confetti, avoid: G.mgPlayed, force: window.__mgForce || null, fast: window.__mgFast || 1 });
+    res = await m.runMinigame({ players: G.players.map((p, i) => ({ name: p.name, color: GCOL[i], ant: ANT[i] })), alien, monster, confetti, avoid: G.mgPlayed.slice(), force: window.__mgForce || null, fast: window.__mgFast || 1, onPick: (id) => { G.mgPlayed.push(id); if (G.mgPlayed.length >= m_COUNT) G.mgPlayed = [id]; } });
   } catch (e) { console.error(e); }
   if (!res || S.view !== 'game' || G.phase !== 'play') return;
-  G.mgPlayed.push(res.game); if (G.mgPlayed.length >= m_COUNT) G.mgPlayed = [res.game];
   res.rewards.forEach((r, i) => { G.players[i].pts += r.pts; });
   refreshPanel();
   for (let i = 0; i < res.rewards.length; i++) {
@@ -745,10 +753,10 @@ function openI() {
   const pick = shuffle([0, 1, 2, 3, 4, 5].filter(x => x !== G.turn)).slice(0, 3);
   G.cur.cols = pick;
   if (W3) {
-    const st = document.getElementById('gstage'); st.hidden = false; document.getElementById('g3wrap').classList.add('staging');
+    const st = document.getElementById('gstage'); st.hidden = false; st.classList.remove('answered'); document.getElementById('g3wrap').classList.add('staging');
     st.innerHTML = `<div class="stage-banner">ALERT · IMPOSTORS ON BOARD!</div>
       <div class="stage-sub">${esc(P.name)}, only <b>one</b> robot says a correct sentence. The other two are impostors. Tap the one you trust!</div>
-      ${d.o.map((s2, k) => `<button class="sbub" data-g="imp" data-k="${k}" disabled>${s2}</button>`).join('')}
+      <div class="sbubs">${d.o.map((s2, k) => `<button class="sbub" data-g="imp" data-k="${k}" style="--rc:${GCOL[pick[k]]}" disabled><span class="rdot"></span>${s2}</button>`).join('')}</div>
       <div class="stage-fb" id="gfb"></div>`;
     const bubs = [...st.querySelectorAll('.sbub')];
     W3.setBubbles(bubs);
@@ -777,6 +785,7 @@ async function answerI(k) {
     } else { c.penalty = -5;
       fb.innerHTML = `<div class="panel"><p class="verdict no" style="margin:0">ZAPPED! The impostors got ${esc(P.name)}. Go back 5 squares.</p><p style="margin:6px 0 0;font-size:18px">The correct sentence was: <b class="good">${c.o[c.a]}</b></p><div class="row" style="margin-top:10px"><button class="btn" data-g="cont">Continue →</button></div></div>`;
     }
+    document.getElementById('gstage').classList.add('answered');
     refreshPanel();
     return;
   }

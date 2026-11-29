@@ -191,6 +191,7 @@ export async function create(container, opts) {
   const alarm = new THREE.PointLight('#FF2A3A', 0, 30); alarm.position.set(0, 6, 2); stageG.add(alarm);
   const alarmBulb = new THREE.Mesh(new THREE.SphereGeometry(.4, 20, 14), new THREE.MeshBasicMaterial({ color: '#FF2A3A' })); alarmBulb.position.set(0, 5.4, -3); stageG.add(alarmBulb);
   let stage = null, bubbleEls = null;
+  const fitK = (halfW, dist) => Math.max(1, halfW / (Math.tan(THREE.MathUtils.degToRad(22.5)) * cam.aspect * dist));
 
   // resize + loop
   const ro = new ResizeObserver(() => { const w = container.clientWidth, h = container.clientHeight; if (!w || !h) return; R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); });
@@ -266,7 +267,7 @@ export async function create(container, opts) {
         return { holder, bot, monster, mScale: 1.25, anchor: STAGE.clone().add(new THREE.Vector3((k - 1) * 4.3, 2.75, 0)) };
       });
       stage = { bots, extra: [] }; alarmOn = true; follow = -1;
-      camGoal.pos.copy(STAGE).add(new THREE.Vector3(0, 3.4, 12.5)); camGoal.look.copy(STAGE).add(new THREE.Vector3(0, 1.5, 0));
+      camGoal.pos.copy(STAGE).add(new THREE.Vector3(0, 3.4, 12.5).multiplyScalar(fitK(6.4, 12.5))); camGoal.look.copy(STAGE).add(new THREE.Vector3(0, 1.5, 0));
       bots.forEach((b, k) => { b.bot.scale.setScalar(.01); tween(.5, (e) => b.bot.scale.setScalar(1.05 * e), ease.back); });
       await wait(.9);
     },
@@ -296,7 +297,7 @@ export async function create(container, opts) {
         for (let s = 0; s < 18; s++) emit(B[correct].anchor.clone(), { star: true, size: .5, life: 1.3, gravity: 4, speed: 5 });
       } else {
         const me = makeRobot(playerColor, playerAnt); me.scale.setScalar(.8); me.position.set(0, 0, 4.2); me.rotation.y = Math.PI * .85; stageG.add(me); stage.extra.push(me);
-        camGoal.pos.copy(STAGE).add(new THREE.Vector3(2.5, 6, 15)); camGoal.look.copy(STAGE).add(new THREE.Vector3(0, 1.2, 1.5));
+        camGoal.pos.copy(STAGE).add(new THREE.Vector3(2.5, 6, 15).multiplyScalar(fitK(7.5, 15))); camGoal.look.copy(STAGE).add(new THREE.Vector3(0, 1.2, 1.5));
         await tween(.4, (e) => me.position.z = 5.6 - 1.4 * e, ease.out);
         await wait(.25);
         const lasers = [];

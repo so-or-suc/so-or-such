@@ -232,7 +232,7 @@ const CSS = `
 const SHIP = `<svg viewBox="0 0 120 120"><path d="M60 6c20 18 26 44 22 70H38C34 50 40 24 60 6z" fill="#E8ECF8" stroke="#1E2A4A" stroke-width="5"/><circle cx="60" cy="46" r="12" fill="#5FE0EA" stroke="#1E2A4A" stroke-width="5"/><path d="M38 60 18 88l22-6M82 60l20 28-22-6" fill="#E0434C" stroke="#1E2A4A" stroke-width="5" stroke-linejoin="round"/><path d="M46 78h28l-6 14H52z" fill="#FFD54F" stroke="#1E2A4A" stroke-width="5" stroke-linejoin="round"/><path d="M52 94l8 22 8-22" fill="#FF7A2A"/></svg>`;
 
 /* ---------- main ---------- */
-export async function runMinigame({ players, alien, monster = null, confetti = () => {}, avoid = [], force = null, fast = 1 }) {
+export async function runMinigame({ players, alien, monster = null, confetti = () => {}, avoid = [], force = null, fast = 1, onPick = null }) {
   if (!document.getElementById('mg-css')) { const st = document.createElement('style'); st.id = 'mg-css'; st.textContent = CSS; document.head.appendChild(st); }
   const root = document.createElement('div'); root.className = 'mg'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Mini-game');
   root.innerHTML = `<div class="mg-in" id="mgIn"></div><button class="mg-btn ghost mg-skip" data-mg="skip">Skip mini-game</button>`;
@@ -270,6 +270,7 @@ export async function runMinigame({ players, alien, monster = null, confetti = (
     }
     if (skipped) return null;
     const G = GAMES[k];
+    try { if (onPick) onPick(G.id); } catch (e) { /* ignore */ }
     box.querySelector('#mgc' + k).classList.add('pick'); sfx('win');
     box.querySelector('#mgSpinTxt').innerHTML = `<b style="color:#FFD54F">${G.name}</b>!`;
     await sleep(1500 * fast); if (skipped) return null;
