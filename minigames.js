@@ -66,17 +66,17 @@ const DOORS = [
 ];
 
 const GAMES = [
-  { id: 'blast', name: 'Asteroid Blaster', ic: '☄️', dur: 20, rule: 'An asteroid is coming! Is it <b class="mg-so">SO</b> or <b class="mg-such">SUCH</b>? Shoot it with the right word before it hits your ship.', keys: 'Tap the buttons or use the ← → arrow keys.' },
-  { id: 'scan', name: 'Impostor Scanner', ic: '🔎', dur: 20, rule: 'Scan each sentence. Is it <b class="mg-ok">CORRECT</b> or an <b class="mg-bad">IMPOSTOR</b> (wrong)? Wrong answers cost 1 point.', keys: 'Tap the buttons or use the ← → arrow keys.' },
-  { id: 'build', name: 'Rocket Builder', ic: '🚀', dur: 30, rule: 'Tap the rocket parts in the right order to build the sentence. Every finished sentence launches a rocket!', keys: 'Tap the words in order.' },
-  { id: 'link', name: 'Star Link', ic: '✨', dur: 30, rule: 'Connect the two halves of each sentence. Tap a start, then tap its ending.', keys: 'Tap a left star, then a right star.' },
-  { id: 'art', name: 'Article Ace', ic: '🅰️', dur: 20, rule: 'After <b class="mg-such">SUCH</b>, do we need <b>a</b>, <b>an</b> or <b>nothing</b>? Choose fast! Wrong answers cost 1 point.', keys: 'Tap the buttons or press 1, 2, 3.' },
-  { id: 'twins', name: 'Twin Planets', ic: '🪐', dur: 40, rule: 'Memory game! Flip two planets. Find the <b class="mg-so">SO</b> sentence and the <b class="mg-such">SUCH</b> sentence that mean the same thing.', keys: 'Tap two planets to flip them.' },
-  { id: 'pop', name: 'Robot Pop', ic: '🤖', dur: 25, rule: 'Robots pop out of the holes. Tap the robots that say a <b class="mg-ok">CORRECT</b> sentence. Careful: impostors say wrong sentences! (−1)', keys: 'Tap the robots.' },
-  { id: 'odd', name: 'Odd One Out', ic: '👽', dur: 20, rule: 'Four phrases: three go with one word and <b>one</b> is different. Find the odd one! Is it <b class="mg-so">SO</b> or <b class="mg-such">SUCH</b>?', keys: 'Tap a card or press 1, 2, 3, 4.' },
-  { id: 'bug', name: 'Bug Hunter', ic: '🐞', dur: 25, rule: 'Every sentence has <b>one bug</b> (one wrong word). Tap the wrong word to fix it!', keys: 'Tap the wrong word.' },
-  { id: 'sort', name: 'Planet Sort', ic: '🌍', dur: 25, rule: 'Drag each phrase to the <b class="mg-so">SO</b> planet or the <b class="mg-such">SUCH</b> planet.', keys: 'Drag the words, or tap a word and then a planet.' },
-  { id: 'door', name: 'Password Door', ic: '🔐', dur: 30, rule: 'Type the missing word(s) to open the space door: <b class="mg-so">so</b>, <b class="mg-such">such</b>, <b class="mg-such">such a</b> or <b class="mg-such">such an</b>.', keys: 'Type the answer and press Enter.' },
+  { id: 'blast', name: 'Asteroid Blaster', ic: '☄️', dur: 20, rule: '¡Viene un asteroide! ¿Va con <b class="mg-so">SO</b> o con <b class="mg-such">SUCH</b>? Dispárale con la palabra correcta antes de que choque con tu nave.', keys: 'Toca los botones o usa las flechas ← →.' },
+  { id: 'scan', name: 'Impostor Scanner', ic: '🔎', dur: 20, rule: 'Escanea cada oración. ¿Está <b class="mg-ok">CORRECTA</b> o es una <b class="mg-bad">IMPOSTORA</b> (está mal)? Cada error te quita 1 punto.', keys: 'Toca los botones o usa las flechas ← →.' },
+  { id: 'build', name: 'Rocket Builder', ic: '🚀', dur: 30, rule: 'Toca las piezas del cohete en el orden correcto para armar la oración. ¡Cada oración terminada lanza un cohete!', keys: 'Toca las palabras en orden.' },
+  { id: 'link', name: 'Star Link', ic: '✨', dur: 30, rule: 'Une las dos mitades de cada oración. Toca un inicio y luego su final.', keys: 'Toca una estrella de la izquierda y luego una de la derecha.' },
+  { id: 'art', name: 'Article Ace', ic: '🅰️', dur: 20, rule: 'Después de <b class="mg-such">SUCH</b>, ¿va <b>a</b>, <b>an</b> o <b>nada</b>? ¡Elige rápido! Cada error te quita 1 punto.', keys: 'Toca los botones o presiona 1, 2, 3.' },
+  { id: 'twins', name: 'Twin Planets', ic: '🪐', dur: 40, rule: '¡Juego de memoria! Voltea dos planetas. Encuentra la oración con <b class="mg-so">SO</b> y la oración con <b class="mg-such">SUCH</b> que significan lo mismo.', keys: 'Toca dos planetas para voltearlos.' },
+  { id: 'pop', name: 'Robot Pop', ic: '🤖', dur: 25, rule: 'Los robots salen de los hoyos. Toca solo los que dicen una oración <b class="mg-ok">CORRECTA</b>. ¡Cuidado: los impostores dicen oraciones malas! (−1)', keys: 'Toca los robots.' },
+  { id: 'odd', name: 'Odd One Out', ic: '👽', dur: 20, rule: 'Hay cuatro frases: tres van con una palabra y <b>una</b> es diferente. ¡Encuentra la diferente! ¿Va con <b class="mg-so">SO</b> o con <b class="mg-such">SUCH</b>?', keys: 'Toca una tarjeta o presiona 1, 2, 3, 4.' },
+  { id: 'bug', name: 'Bug Hunter', ic: '🐞', dur: 25, rule: 'Cada oración tiene <b>un bicho</b> (una palabra mala). ¡Toca la palabra incorrecta para arreglarla!', keys: 'Toca la palabra incorrecta.' },
+  { id: 'sort', name: 'Planet Sort', ic: '🌍', dur: 25, rule: 'Arrastra cada frase al planeta <b class="mg-so">SO</b> o al planeta <b class="mg-such">SUCH</b>.', keys: 'Arrastra las palabras, o toca una palabra y luego un planeta.' },
+  { id: 'door', name: 'Password Door', ic: '🔐', dur: 30, rule: 'Escribe la palabra que falta para abrir la puerta espacial: <b class="mg-so">so</b>, <b class="mg-such">such</b>, <b class="mg-such">such a</b> o <b class="mg-such">such an</b>.', keys: 'Escribe la respuesta y presiona Enter.' },
 ];
 
 /* ---------- sound (tiny, optional) ---------- */
@@ -235,7 +235,7 @@ const SHIP = `<svg viewBox="0 0 120 120"><path d="M60 6c20 18 26 44 22 70H38C34 
 export async function runMinigame({ players, alien, monster = null, confetti = () => {}, avoid = [], force = null, fast = 1, onPick = null }) {
   if (!document.getElementById('mg-css')) { const st = document.createElement('style'); st.id = 'mg-css'; st.textContent = CSS; document.head.appendChild(st); }
   const root = document.createElement('div'); root.className = 'mg'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Mini-game');
-  root.innerHTML = `<div class="mg-in" id="mgIn"></div><button class="mg-btn ghost mg-skip" data-mg="skip">Skip mini-game</button>`;
+  root.innerHTML = `<div class="mg-in" id="mgIn"></div><button class="mg-btn ghost mg-skip" data-mg="skip">Saltar minijuego</button>`;
   document.body.appendChild(root);
   const box = root.querySelector('#mgIn');
   let skipped = false, keyFn = null;
@@ -258,9 +258,9 @@ export async function runMinigame({ players, alien, monster = null, confetti = (
     /* 1. roulette */
     let pool = GAMES.map((g, i) => i).filter((i) => !avoid.includes(GAMES[i].id)); if (!pool.length) pool = GAMES.map((g, i) => i);
     const chosen = force ? GAMES.findIndex((g) => g.id === force) : pool[Math.floor(Math.random() * pool.length)];
-    set(`<div class="mg-tag">END OF THE ROUND</div><h2>MINI-GAME TIME!</h2>
+    set(`<div class="mg-tag">FIN DE LA RONDA</div><h2>¡HORA DEL MINIJUEGO!</h2>
       <div class="mg-wheel">${GAMES.map((g, i) => `<div class="mg-gc" id="mgc${i}"><div class="ic">${g.ic}</div><div class="nm">${g.name}</div></div>`).join('')}</div>
-      <p id="mgSpinTxt">Choosing a mini-game…</p>`);
+      <p id="mgSpinTxt">Eligiendo minijuego…</p>`);
     const N = GAMES.length; let k = 0; const steps = N * 2 + chosen;
     for (let s = 0; s <= steps; s++) {
       if (skipped) break;
@@ -276,25 +276,25 @@ export async function runMinigame({ players, alien, monster = null, confetti = (
     await sleep(1500 * fast); if (skipped) return null;
 
     /* 2. rules */
-    set(`<div class="mg-tag">MINI-GAME</div><h2>${G.ic} ${G.name}</h2>
-      <div class="mg-panel"><p>${G.rule}</p><p style="margin-top:8px;font-size:17px;color:#55607A">${G.keys} Each team plays for <b>${G.dur} seconds</b>.</p></div>
-      <div class="mg-panel" style="padding:12px 20px"><p style="font-size:17px">🥇 1st place: <b>+3 points and Boost +2 squares</b> · 🥈 2nd place: <b>+1 point</b></p></div>
-      <button class="mg-btn" data-mg="go">Let’s play!</button>`);
+    set(`<div class="mg-tag">MINIJUEGO</div><h2>${G.ic} ${G.name}</h2>
+      <div class="mg-panel"><p>${G.rule}</p><p style="margin-top:8px;font-size:17px;color:#55607A">${G.keys} Cada equipo juega <b>${G.dur} segundos</b>.</p></div>
+      <div class="mg-panel" style="padding:12px 20px"><p style="font-size:17px">🥇 1.er lugar: <b>+3 puntos y avanza 2 casillas</b> · 🥈 2.º lugar: <b>+1 punto</b></p></div>
+      <button class="mg-btn" data-mg="go">¡A jugar!</button>`);
     if (await race(waitFor('go')) === 'skip') return null;
 
     /* 3. each team */
     const scores = players.map(() => 0);
     for (let i = 0; i < players.length; i++) {
-      set(`<div class="mg-tag">TEAM ${i + 1} OF ${players.length}</div>${avatar(i, 'happy', 130)}<h2 style="color:${players[i].color};text-shadow:0 3px 0 #000">${esc(players[i].name)}</h2><p>Get ready for <b>${G.name}</b>!</p><button class="mg-btn" data-mg="ready">Ready!</button>`);
+      set(`<div class="mg-tag">EQUIPO ${i + 1} DE ${players.length}</div>${avatar(i, 'happy', 130)}<h2 style="color:${players[i].color};text-shadow:0 3px 0 #000">${esc(players[i].name)}</h2><p>¡Prepárense para <b>${G.name}</b>!</p><button class="mg-btn" data-mg="ready">¡Listos!</button>`);
       if (await race(waitFor('ready')) === 'skip') return null;
-      for (const c of ['3', '2', '1', 'GO!']) { set(`<div class="mg-count">${c}</div>`); sfx(c === 'GO!' ? 'go' : 'tick'); await sleep((c === 'GO!' ? 500 : 650) * fast); if (skipped) return null; }
+      for (const c of ['3', '2', '1', '¡YA!']) { set(`<div class="mg-count">${c}</div>`); sfx(c === '¡YA!' ? 'go' : 'tick'); await sleep((c === '¡YA!' ? 500 : 650) * fast); if (skipped) return null; }
       const play = { blast: playBlast, scan: playScan, build: playBuild, link: playLink, art: playArt, twins: playTwins, pop: playPop, odd: playOdd, bug: playBug, sort: playSort, door: playDoor }[G.id];
       scores[i] = await play({ box, set, on, setKey: (f) => { keyFn = f; }, isSkipped: () => skipped, team: players[i], avatar: (m, s) => avatar(i, m, s), alien: (m, s) => alien(players[i].color, players[i].ant, m, s), monster, dur: Math.max(4, Math.round(G.dur * fast)) });
       keyFn = null; clickers.forEach((_, n) => { if (n !== 'skip') clickers.delete(n); });
       if (skipped) return null;
       sfx('win');
-      set(`<div class="mg-tag">TIME’S UP!</div>${avatar(i, scores[i] > 0 ? 'happy' : 'dizzy', 110)}<h3>${esc(players[i].name)}</h3><h2 style="color:#FFD54F">${scores[i]} point${scores[i] === 1 ? '' : 's'}</h2>
-        <button class="mg-btn" data-mg="next">${i < players.length - 1 ? 'Next team →' : 'See the results →'}</button>`);
+      set(`<div class="mg-tag">¡SE ACABÓ EL TIEMPO!</div>${avatar(i, scores[i] > 0 ? 'happy' : 'dizzy', 110)}<h3>${esc(players[i].name)}</h3><h2 style="color:#FFD54F">${scores[i]} punto${scores[i] === 1 ? '' : 's'}</h2>
+        <button class="mg-btn" data-mg="next">${i < players.length - 1 ? 'Siguiente equipo →' : 'Ver resultados →'}</button>`);
       if (await race(waitFor('next')) === 'skip') return null;
     }
 
@@ -304,11 +304,11 @@ export async function runMinigame({ players, alien, monster = null, confetti = (
     const order = scores.map((s, i) => i).sort((a, b) => scores[b] - scores[a]);
     const max = Math.max(1, ...scores);
     const COLS = ['#FFD54F', '#D9DEEA', '#E7A86B'];
-    set(`<div class="mg-tag">${G.name.toUpperCase()} · RESULTS</div><h2>${distinct.length ? 'And the winner is…' : 'Nobody scored this time!'}</h2>
+    set(`<div class="mg-tag">${G.name.toUpperCase()} · RESULTADOS</div><h2>${distinct.length ? 'Y el ganador es…' : '¡Nadie anotó esta vez!'}</h2>
       <div class="mg-pod">${order.map((i, r) => `<div class="mg-pc">${avatar(i, rewards[i].pts ? 'happy' : 'dizzy', 70)}<div class="nm">${esc(players[i].name)}</div>
-        ${rewards[i].pts ? `<div class="rw">+${rewards[i].pts} pts${rewards[i].move ? ' · Boost +2' : ''}</div>` : '<div class="rw" style="visibility:hidden">-</div>'}
+        ${rewards[i].pts ? `<div class="rw">+${rewards[i].pts} pts${rewards[i].move ? ' · avanza 2' : ''}</div>` : '<div class="rw" style="visibility:hidden">-</div>'}
         <div class="col" style="height:${50 + 170 * scores[i] / max}px;background:${COLS[Math.min(r, 2)]};animation-delay:${r * .12}s">${scores[i]}</div></div>`).join('')}</div>
-      <button class="mg-btn" data-mg="done">Back to the board →</button>`);
+      <button class="mg-btn" data-mg="done">Volver al tablero →</button>`);
     if (distinct.length) { confetti(50); sfx('win'); }
     await race(waitFor('done'));
     return { game: G.id, scores, rewards: skipped ? players.map(() => ({ pts: 0, move: 0 })) : rewards };
@@ -338,7 +338,7 @@ function flash(el, txt, color) { const f = document.createElement('div'); f.clas
 /* ---------- 1. Asteroid Blaster ---------- */
 async function playBlast(ctx) {
   ctx.set(hud(ctx, `<div class="mg-arena" id="mgA"><div class="mg-ship" id="mgShip">${SHIP}</div></div>
-    <div class="mg-pick"><button class="mg-big so" data-mg="a0"><small>← LEFT</small>SO</button><button class="mg-big such" data-mg="a1"><small>RIGHT →</small>SUCH</button></div>`));
+    <div class="mg-pick"><button class="mg-big so" data-mg="a0"><small>← IZQ</small>SO</button><button class="mg-big such" data-mg="a1"><small>DER →</small>SUCH</button></div>`));
   const A = document.getElementById('mgA'), ship = document.getElementById('mgShip');
   const T = timer(ctx); let over = false; T.over.then(() => { over = true; });
   let score = 0, bag = [], cur = null;
@@ -363,7 +363,7 @@ async function playBlast(ctx) {
     const c = cur; sfx(crash ? 'boom' : 'bad');
     ship.classList.remove('hit'); void ship.offsetWidth; ship.classList.add('hit');
     c.el.classList.add('wrong'); c.el.innerHTML = `<span class="${c.ans ? 'mg-such' : 'mg-so'}" style="color:#fff">${c.ans ? 'such' : 'so'}</span> ${esc(c.txt)}`;
-    flash(A, crash ? 'CRASH!' : 'Oops!', '#FF8A90');
+    flash(A, crash ? '¡CHOQUE!' : '¡Uy!', '#FF8A90');
     setTimeout(() => { c.el.remove(); next(); }, 900);
   };
   const answer = (k) => {
@@ -389,7 +389,7 @@ async function playBlast(ctx) {
 /* ---------- 2. Impostor Scanner ---------- */
 async function playScan(ctx) {
   ctx.set(hud(ctx, `<div class="mg-scanner" id="mgSc"></div><div class="mg-fix" id="mgFix"></div>
-    <div class="mg-pick"><button class="mg-big ok" data-mg="s1"><small>← LEFT</small>✔ CORRECT</button><button class="mg-big bad" data-mg="s0"><small>RIGHT →</small>✘ IMPOSTOR</button></div>`));
+    <div class="mg-pick"><button class="mg-big ok" data-mg="s1"><small>← IZQ</small>✔ CORRECT</button><button class="mg-big bad" data-mg="s0"><small>DER →</small>✘ IMPOSTOR</button></div>`));
   const sc = document.getElementById('mgSc'), fix = document.getElementById('mgFix');
   const T = timer(ctx); let over = false; T.over.then(() => { over = true; });
   let score = 0, bag = [], cur = null, lock = false;
@@ -432,7 +432,7 @@ async function playBuild(ctx) {
       if (pos === words.length) {
         score++; bump(score); sfx('go');
         const r = document.createElement('div'); r.className = 'mg-rocket'; r.innerHTML = SHIP; A.appendChild(r); setTimeout(() => r.remove(), 1200);
-        flash(A, 'LAUNCH! 🚀', '#FFD54F');
+        flash(A, '¡DESPEGUE! 🚀', '#FFD54F');
         setTimeout(() => { if (!over) next(); }, 700);
       }
     } else { sfx('bad'); b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); }
@@ -483,7 +483,7 @@ async function playLink(ctx) {
 /* ---------- 5. Article Ace ---------- */
 async function playArt(ctx) {
   ctx.set(hud(ctx, `<div class="mg-q" id="mgQ"></div><div class="mg-fix" id="mgFix"></div>
-    <div class="mg-three"><button class="mg-big a" data-mg="x0"><small>1</small>a</button><button class="mg-big an" data-mg="x1"><small>2</small>an</button><button class="mg-big no" data-mg="x2"><small>3</small>— nothing</button></div>`));
+    <div class="mg-three"><button class="mg-big a" data-mg="x0"><small>1</small>a</button><button class="mg-big an" data-mg="x1"><small>2</small>an</button><button class="mg-big no" data-mg="x2"><small>3</small>— nada</button></div>`));
   const Q = document.getElementById('mgQ'), fix = document.getElementById('mgFix');
   const T = timer(ctx); let over = false; T.over.then(() => { over = true; });
   const OPT = ['a', 'an', '—'];
@@ -563,7 +563,7 @@ async function playPop(ctx) {
 
 /* ---------- 8. Odd One Out ---------- */
 async function playOdd(ctx) {
-  ctx.set(hud(ctx, `<p id="mgOq" style="font-size:clamp(20px,2.4vw,30px)">Which one is different?</p><div class="mg-four" id="mgF"></div><div class="mg-fix" id="mgFix"></div>`));
+  ctx.set(hud(ctx, `<p id="mgOq" style="font-size:clamp(20px,2.4vw,30px)">¿Cuál es diferente?</p><div class="mg-four" id="mgF"></div><div class="mg-fix" id="mgFix"></div>`));
   const F = document.getElementById('mgF'), fix = document.getElementById('mgFix');
   const T = timer(ctx); let over = false; T.over.then(() => { over = true; });
   let score = 0, cur = null, lock = false;
@@ -581,7 +581,7 @@ async function playOdd(ctx) {
     cards[cur.odd].classList.add('yes'); if (!ok) cards[i].classList.add('nope');
     if (ok) { score++; sfx('good'); } else { score = Math.max(0, score - 1); sfx('bad'); }
     bump(score);
-    fix.innerHTML = `<span class="${cur.major ? 'mg-so' : 'mg-such'}">${cur.major ? 'SO' : 'SUCH'}</span> ${esc(cards[cur.odd].lastChild.textContent)} · the others go with <span class="${cur.major ? 'mg-such' : 'mg-so'}">${cur.major ? 'SUCH' : 'SO'}</span>`;
+    fix.innerHTML = `<span class="${cur.major ? 'mg-so' : 'mg-such'}">${cur.major ? 'SO' : 'SUCH'}</span> ${esc(cards[cur.odd].lastChild.textContent)} · las demás van con <span class="${cur.major ? 'mg-such' : 'mg-so'}">${cur.major ? 'SUCH' : 'SO'}</span>`;
     await sleep(ok ? 650 : 1300); if (!over) next();
   };
   ctx.on('o', (b) => answer(+b.dataset.i));
@@ -606,7 +606,7 @@ async function playBug(ctx) {
     if (i === cur[1]) {
       lock = true; score++; bump(score); sfx('good');
       b.classList.add('fixed'); b.textContent = cur[2] + (/[.!?]$/.test(b.textContent) ? b.textContent.slice(-1) : '');
-      fix.textContent = '✔ Bug fixed!';
+      fix.textContent = '✔ ¡Bicho arreglado!';
       await sleep(900); if (!over) next();
     } else { score = Math.max(0, score - 1); bump(score); sfx('bad'); b.classList.remove('miss'); void b.offsetWidth; b.classList.add('miss'); }
   });
@@ -671,7 +671,7 @@ async function playSort(ctx) {
 /* ---------- 11. Password Door (typing) ---------- */
 async function playDoor(ctx) {
   ctx.set(hud(ctx, `<div class="mg-door" id="mgD"><div style="font-size:42px">🔐</div><div class="q" id="mgDq"></div></div>
-    <form id="mgForm" class="mg-row" autocomplete="off"><input class="mg-type" id="mgIn2" placeholder="type here…" autocapitalize="off" spellcheck="false"><button class="mg-btn" type="submit">Open ↵</button></form><div class="mg-hint" id="mgHint"></div>`));
+    <form id="mgForm" class="mg-row" autocomplete="off"><input class="mg-type" id="mgIn2" placeholder="escribe aquí…" autocapitalize="off" spellcheck="false"><button class="mg-btn" type="submit">Abrir ↵</button></form><div class="mg-hint" id="mgHint"></div>`));
   const D = document.getElementById('mgD'), q = document.getElementById('mgDq'), inp = document.getElementById('mgIn2'), hint = document.getElementById('mgHint'), form = document.getElementById('mgForm');
   const T = timer(ctx); let over = false; T.over.then(() => { over = true; inp.disabled = true; });
   let score = 0, bag = [], cur = null, tries = 0, lock = false;
@@ -690,7 +690,7 @@ async function playDoor(ctx) {
       await sleep(450); D.classList.add('open'); sfx('go'); await sleep(600); if (!over) next();
     } else {
       tries++; sfx('bad'); D.classList.remove('no'); void D.offsetWidth; D.classList.add('no'); inp.select();
-      hint.textContent = tries >= 2 ? `Hint: it starts with “${cur[1].slice(0, cur[1].length > 4 ? 4 : 2)}…”` : 'Wrong password! Try again.';
+      hint.textContent = tries >= 2 ? `Pista: empieza con “${cur[1].slice(0, cur[1].length > 4 ? 4 : 2)}…”` : '¡Contraseña incorrecta! Intenta otra vez.';
     }
   });
   next(); await T.over; return score;

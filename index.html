@@ -176,15 +176,23 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 .gp-in input{font:800 20px Nunito,sans-serif;border:none;border-bottom:3px dashed var(--line);background:transparent;color:var(--ink);padding:4px 0;min-width:0}
 .gp-in input:focus{outline:none;border-bottom-color:var(--hl)}
 .gwrap{position:relative}
-.gboard{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(86px,auto);gap:8px;padding:12px;border-radius:26px;border:5px solid var(--ink);
+.gboard{--pad:12px;position:relative;aspect-ratio:11/9;width:min(100%, calc((100vh - 110px) * 11 / 9));margin:0 auto;border-radius:26px;border:5px solid var(--ink);overflow:hidden;
   background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.9) 0 1px,transparent 2px) 0 0/90px 90px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.7) 0 1px,transparent 2px) 0 0/130px 130px,radial-gradient(ellipse at 50% 40%,#22336B,#0B1633 70%)}
-.gt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;border:3px solid #0B1633;background:var(--tc);color:#fff;text-align:center;padding:4px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.gt{position:absolute;left:calc(var(--pad) + (100% - 2 * var(--pad)) * var(--x) / 11 + 3px);top:calc(var(--pad) + (100% - 2 * var(--pad)) * var(--y) / 9 + 3px);width:calc((100% - 2 * var(--pad)) / 11 - 6px);height:calc((100% - 2 * var(--pad)) / 9 - 6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;border:3px solid #0B1633;background:var(--tc);color:#fff;text-align:center;padding:4px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
 .gt-S{color:var(--ink)}
-.gt-lab{font:800 12px Nunito,sans-serif;letter-spacing:.06em}
+.gt-lab{font:800 clamp(7px,.85vw,11px) Nunito,sans-serif;letter-spacing:.04em;white-space:nowrap}
+.gt .qmark{font-size:clamp(16px,2.2vw,30px)}
+.gmk{position:absolute;inset:0;pointer-events:none}
+.mk-slime{position:absolute;left:8%;right:8%;bottom:4%;height:42%;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 35% 35%,#C8FF9A,#59E83A 45%,#2BA51A);border:2px solid #1E5A10;opacity:.93;animation:slimeIn .5s cubic-bezier(.2,1.6,.5,1)}
+@keyframes slimeIn{from{transform:scale(0)}}
+.mk-can{position:absolute;right:4%;top:4%;width:30%;height:46%;border-radius:4px;background:linear-gradient(90deg,#2BD96B,#B6FF3D,#2BD96B);border:2px solid #1E2A4A;display:flex;align-items:center;justify-content:center;font-size:clamp(8px,1vw,14px);animation:canBob 1.2s ease-in-out infinite}
+@keyframes canBob{50%{transform:translateY(-4px) rotate(8deg)}}
+#gfx2{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.fx2{position:absolute;left:0;top:0;will-change:transform}
 .qmark{font:800 34px/1 'Baloo 2',sans-serif}
 .imp-ic{display:inline-flex;width:34px;height:34px;border-radius:17px;background:#FF3B3B;color:#fff;align-items:center;justify-content:center;font:800 24px 'Baloo 2',sans-serif;border:2px solid #fff;animation:impPulse 1.2s ease-in-out infinite}
 @keyframes impPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-.gcenter{grid-area:2 / 2 / 6 / 8;background:rgba(255,253,247,.97);border-radius:20px;border:3px solid var(--ink);padding:18px 22px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.gcenter{position:absolute;left:calc(var(--pad) + (100% - 2 * var(--pad)) * 1.12 / 11);width:calc((100% - 2 * var(--pad)) * 8.76 / 11);top:calc(var(--pad) + (100% - 2 * var(--pad)) * 1.12 / 9);height:calc((100% - 2 * var(--pad)) * 6.76 / 9);background:rgba(255,253,247,.97);border-radius:20px;border:3px solid var(--ink);padding:18px 22px;display:flex;flex-direction:column;gap:12px;overflow:auto}
 .gturn{display:flex;align-items:center;gap:14px}
 .gsmall{font-weight:800;font-size:14px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
 .gname{font:800 34px/1 'Baloo 2',sans-serif}
@@ -232,7 +240,7 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 @keyframes zap{0%{opacity:0}15%{opacity:1}30%{opacity:.2}45%{opacity:.9}100%{opacity:0}}
 .zapped{display:flex;align-items:center;gap:16px;margin-top:16px;padding:14px 18px;border-radius:18px;background:var(--no-bg);border:3px solid var(--no);animation:shake .12s linear 6}
 .gwin{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}
-@media (max-width:640px){.gboard{gap:4px;padding:6px;grid-auto-rows:minmax(56px,auto)}.gt-lab{font-size:9px}.qmark{font-size:24px}.gname{font-size:24px}}
+@media (max-width:640px){.gboard{--pad:6px;aspect-ratio:11/15}.gt-lab{font-size:6px}.gcenter{padding:8px 10px;gap:6px}.qmark{font-size:24px}.gname{font-size:24px}}
 
 
 /* ===== 3D game ===== */
@@ -526,10 +534,11 @@ const GI = [
   [['It is such an old house.', 'It is such a old house.', 'It is so old house.'], 0],
 ];
 // tiles: S start, Q question, I impostor, B boost, M meteor
-const GT = 'SQQIQBQIQMQIQQBIQMQIQQBI'.split('');
+const GT = 'SQQIEQBQIQEQMIQEQBQIQEMQIQBQEIQMQIQ'.split('');
+const NT = GT.length;
 let W3 = null;
 const HAS_GL = (() => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
-const G = { mgOn: true, round: 1, mgPlayed: [], mode: HAS_GL ? '3d' : '2d', phase: 'setup', players: [{ name: 'Team 1', pts: 0, prog: 0 }, { name: 'Team 2', pts: 0, prog: 0 }, { name: 'Team 3', pts: 0, prog: 0 }], turn: 0, busy: false, qbag: [], ibag: [], winner: null, msg: '', cur: null };
+const G = { mgOn: true, round: 1, mgPlayed: [], slime: [], cans: [], cat: null, turnNo: 0, lastEv: null, mode: HAS_GL ? '3d' : '2d', phase: 'setup', players: [{ name: 'Team 1', pts: 0, prog: 0 }, { name: 'Team 2', pts: 0, prog: 0 }, { name: 'Team 3', pts: 0, prog: 0 }], turn: 0, busy: false, qbag: [], ibag: [], winner: null, msg: '', cur: null };
 
 function alien(color, ant, mood = 'happy', size = 70) {
   const A = {
@@ -568,12 +577,13 @@ function monster(size = 110) {
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function drawQ() { if (!G.qbag.length) G.qbag = shuffle(GQ.map((_, i) => i)); return GQ[G.qbag.pop()]; }
 function drawI() { if (!G.ibag.length) G.ibag = shuffle(GI.map((_, i) => i)); const [o, a] = GI[G.ibag.pop()]; const idx = shuffle([0, 1, 2]); return { o: idx.map(i => o[i]), a: idx.indexOf(a) }; }
-function tileRC(i) { if (i <= 7) return [1, i + 1]; if (i <= 11) return [i - 6, 8]; if (i <= 19) return [6, 8 - (i - 12)]; return [6 - (i - 19), 1]; }
+function tileXY(i) { if (i <= 10) return [i, 0]; if (i <= 16) return [10, (i - 10) * 8 / 7]; if (i <= 27) return [10 - (i - 17), 8]; return [0, 8 - (i - 27)]; }
 const TILEINFO = {
   S: ['START', '#FFD54F', '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2c4 3 5 8 4 12h-8c-1-4 0-9 4-12z" fill="#fff" stroke="#1E2A4A" stroke-width="1.5"/><circle cx="12" cy="9" r="2" fill="#7FE3EA"/><path d="M8 14l-3 4h4M16 14l3 4h-4M10 18l2 4 2-4" fill="#FF7A45" stroke="#1E2A4A" stroke-width="1"/></svg>'],
   Q: ['QUESTION', '#2B6CB0', '<span class="qmark">?</span>'],
   I: ['IMPOSTOR', '#7A1F3D', '<span class="imp-ic">!</span>'],
   B: ['BOOST +2', '#2E9E5B', '<span class="qmark">»</span>'],
+  E: ['EVENT', '#7B3FC4', '<span class="qmark ev-star">★</span>'],
   M: ['METEOR −2', '#8A5A2B', '<svg width="30" height="30" viewBox="0 0 24 24"><circle cx="14" cy="14" r="7" fill="#9A8478" stroke="#1E2A4A" stroke-width="1.5"/><path d="M8 8 2 2M10 6 6 1M6 10 1 6" stroke="#FF9E3D" stroke-width="2" stroke-linecap="round"/></svg>'],
 };
 function vGame() {
@@ -586,7 +596,7 @@ function vGame() {
     <div class="row" style="margin-top:18px"><button class="btn alt" data-g="add" ${G.players.length >= 6 ? 'disabled' : ''}>+ Add player</button><button class="btn alt" data-g="rm" ${G.players.length <= 2 ? 'disabled' : ''}>− Remove player</button><button class="btn" data-g="launch">Launch the game →</button></div>
     <label class="mgopt"><input type="checkbox" data-gmg ${G.mgOn ? 'checked' : ''}> <span><b>Mini-games</b> at the end of every round 🎮</span></label>
     <div class="card" style="margin-top:24px"><b>How to play</b>
-      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 robots say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li><b>Mini-games</b>: when every team has played, one of <b>11 mini-games</b> starts (Asteroid Blaster, Robot Pop, Bug Hunter, Twin Planets, Password Door…). 1st place: +3 points and Boost +2. 2nd place: +1 point.</li><li>The first robot to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
+      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 robots say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li><b>Event</b> square ★: spin the event wheel! Slime rain, rock-paper-scissors duel, metro agents, star wish, a giant cat, energy cans or a chicken invasion!</li><li><b>Mini-games</b>: when every team has played, one of <b>11 mini-games</b> starts (Asteroid Blaster, Robot Pop, Bug Hunter, Twin Planets, Password Door…). 1st place: +3 points and Boost +2. 2nd place: +1 point.</li><li>The first robot to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
   }
   if (G.mode === '3d') {
     const P3 = G.players[G.turn];
@@ -600,8 +610,8 @@ function vGame() {
     </div>
     <div class="gmodal" id="gmodal" hidden></div>`;
   }
-  const tiles = GT.map((t, i) => { const [r, c] = tileRC(i), [lab, col, ic] = TILEINFO[t];
-    return `<div class="gt gt-${t}" id="gt${i}" style="grid-row:${r};grid-column:${c};--tc:${col}"><span class="gt-ic">${ic}</span><span class="gt-lab">${lab}</span></div>`; }).join('');
+  const tiles = GT.map((t, i) => { const [x, y] = tileXY(i), [lab, col, ic] = TILEINFO[t];
+    return `<div class="gt gt-${t}" id="gt${i}" style="--x:${x};--y:${y};--tc:${col}"><span class="gt-ic">${ic}</span><span class="gt-lab">${lab}</span><span class="gmk" id="gmk${i}"></span></div>`; }).join('');
   const P = G.players[G.turn];
   return `<div class="gwrap">
     <div class="gboard" id="gboard">${tiles}
@@ -611,12 +621,12 @@ function vGame() {
         <div class="gmsg" id="gmsg" aria-live="polite">${G.msg || 'Press “Roll the die” to start.'}</div>
         <div class="gscore" id="gscore">${scoreHTML()}</div>
       </div>
-      <div id="gtokens"></div>
+      <div id="gtokens"></div><div id="gfx2"></div>
     </div>
     <div class="gmodal" id="gmodal" hidden></div>
   </div>`;
 }
-function scoreHTML() { return G.players.map((p, i) => `<div class="gs ${i === G.turn ? 'on' : ''}"><span class="dot" style="background:${GCOL[i]}"></span><span class="nm">${esc(p.name)}</span><span class="pt">${p.pts} pts</span><span class="lp">${Math.min(24, p.prog)}/24</span></div>`).join(''); }
+function scoreHTML() { return G.players.map((p, i) => `<div class="gs ${i === G.turn ? 'on' : ''}"><span class="dot" style="background:${GCOL[i]}"></span><span class="nm">${esc(p.name)}</span><span class="pt">${p.pts} pts</span><span class="lp">${Math.min(NT, p.prog)}/${NT}</span></div>`).join(''); }
 function dieFace(n) { const P = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[28, 28], [50, 50], [72, 72]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]], 6: [[28, 26], [72, 26], [28, 50], [72, 50], [28, 74], [72, 74]] }[n];
   return `<svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="Die showing ${n}"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fff" stroke="#1E2A4A" stroke-width="5"/>${P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#1E2A4A"/>`).join('')}</svg>`; }
 async function mount3d() {
@@ -627,6 +637,7 @@ async function mount3d() {
     const ld = el.querySelector('.g3load'); if (ld) ld.remove();
     W3 = await m.create(el, { tiles: GT, players: G.players.map((p, i) => ({ color: GCOL[i], ant: ANT[i] })) });
     W3.placeAll(G.players.map(p => p.prog));
+    W3.setMarks(G.slime.map(s => s.t), G.cans); if (G.cat) W3.catOn();
   } catch (e) { console.error(e); G.mode = '2d'; render(); }
 }
 function gameMount() {
@@ -635,10 +646,11 @@ function gameMount() {
   const tk = document.getElementById('gtokens'); if (!tk) return;
   tk.innerHTML = G.players.map((p, i) => `<div class="gtok" id="gtok${i}" title="${esc(p.name)}">${alien(GCOL[i], ANT[i], 'happy', 40)}</div>`).join('');
   placeAll(true);
+  drawMarks();
 }
 function placeTok(i, instant) {
   const t = document.getElementById('gtok' + i), board = document.getElementById('gboard'); if (!t || !board) return;
-  const tile = document.getElementById('gt' + (G.players[i].prog % 24)); if (!tile) return;
+  const tile = document.getElementById('gt' + (G.players[i].prog % NT)); if (!tile) return;
   const offs = [[-14, -10], [14, -10], [-14, 12], [14, 12], [0, -2], [0, 18]][i];
   const x = tile.offsetLeft + tile.offsetWidth / 2 - 20 + offs[0], y = tile.offsetTop + tile.offsetHeight / 2 - 26 + offs[1];
   if (instant) t.style.transition = 'none';
@@ -656,22 +668,30 @@ function refreshPanel() {
   const sc = document.getElementById('gscore'); if (sc) sc.innerHTML = scoreHTML();
   const rb = document.getElementById('groll'); if (rb) rb.disabled = G.busy;
 }
-async function moveBy(i, steps) {
+const onSlime = (prog) => prog < NT && G.slime.some(s => s.t === prog % NT);
+async function moveBy(i, steps, sticky = false) {
   const p = G.players[i], dir = Math.sign(steps), tok = document.getElementById('gtok' + i);
+  G.stuck = false;
   if (W3) {
     W3.focus(i);
-    for (let s = 0; s < Math.abs(steps); s++) { if (dir < 0 && p.prog <= 0) break; p.prog += dir; await W3.step(i, p.prog); refreshPanel(); if (p.prog >= 24) return true; }
+    for (let s = 0; s < Math.abs(steps); s++) { if (dir < 0 && p.prog <= 0) break; p.prog += dir; await W3.step(i, p.prog); refreshPanel(); if (p.prog >= NT) return true; if (sticky && dir > 0 && onSlime(p.prog) && s < Math.abs(steps) - 1) { G.stuck = true; break; } }
     return false;
   }
   for (let s = 0; s < Math.abs(steps); s++) {
     if (dir < 0 && p.prog <= 0) break;
     p.prog += dir;
-    placeTok(i);
+    placeTok(i); refreshPanel();
     if (tok) tok.animate([{ marginTop: '0px' }, { marginTop: '-18px' }, { marginTop: '0px' }], { duration: 260 });
     await sleep(280);
-    if (p.prog >= 24) return true;
+    if (p.prog >= NT) return true;
+    if (sticky && dir > 0 && onSlime(p.prog) && s < Math.abs(steps) - 1) { G.stuck = true; break; }
   }
   return false;
+}
+async function stuckFx(i) {
+  setMsg(`¡<b>${esc(G.players[i].name)}</b> se quedó pegado en el slime! 🟢`);
+  if (W3) await W3.splat(i); else { const tok = document.getElementById('gtok' + i); if (tok) tok.animate([{ transform: tok.style.transform + ' scale(1.2,.7)' }, { transform: tok.style.transform }], { duration: 500 }); await sleep(500); }
+  await sleep(500);
 }
 async function roll() {
   if (G.busy || G.phase !== 'play') return;
@@ -685,18 +705,155 @@ async function roll() {
   }
   const P = G.players[G.turn];
   setMsg(`<b>${esc(P.name)}</b> rolled a <b>${n}</b>!`);
-  if (await moveBy(G.turn, n)) return win(G.turn);
+  if (await moveBy(G.turn, n, true)) return win(G.turn);
+  if (G.stuck) await stuckFx(G.turn);
   await sleep(250);
-  landOn(GT[P.prog % 24]);
+  landOn(GT[P.prog % NT]);
 }
 async function landOn(t) {
   const P = G.players[G.turn];
+  const ti = P.prog % NT;
+  if (G.cans.includes(ti)) {
+    G.cans = G.cans.filter(c => c !== ti);
+    setMsg(`¡<b>${esc(P.name)}</b> se tomó una lata energética! ⚡ +1`);
+    if (W3) await W3.drink(G.turn, ti); else { drawMarks(); confetti(12); await sleep(500); }
+    if (W3) W3.trail(G.turn, true);
+    const w = await moveBy(G.turn, 1, true); if (W3) W3.trail(G.turn, false);
+    if (w) return win(G.turn);
+    if (G.stuck) await stuckFx(G.turn);
+    await sleep(300);
+    return landOn(GT[P.prog % NT]);
+  }
+  if (t === 'E') return openEvent();
   if (t === 'Q') return openQ();
   if (t === 'I') return openI();
-  if (t === 'B') { setMsg(`Boost! <b>${esc(P.name)}</b> moves 2 forward.`); if (W3) W3.trail(G.turn, true); const w = await moveBy(G.turn, 2); if (W3) W3.trail(G.turn, false); if (w) return win(G.turn); }
+  if (t === 'B') { setMsg(`Boost! <b>${esc(P.name)}</b> moves 2 forward.`); if (W3) W3.trail(G.turn, true); const w = await moveBy(G.turn, 2, true); if (G.stuck) { if (W3) W3.trail(G.turn, false); await stuckFx(G.turn); } if (W3) W3.trail(G.turn, false); if (w) return win(G.turn); }
   if (t === 'M') { setMsg(`Meteor shower! <b>${esc(P.name)}</b> goes back 2.`); if (W3) { await W3.meteor(G.turn); W3.setDizzy(G.turn, true); } await moveBy(G.turn, -2); if (W3) { await sleep(500); W3.setDizzy(G.turn, false); } }
   if (t === 'S') setMsg(`Safe at START.`);
   await sleep(700); nextTurn();
+}
+/* ===== EVENTS ===== */
+function syncMarks() { if (W3) W3.setMarks(G.slime.map(s => s.t), G.cans); drawMarks(); }
+const CAT_SVG = `<svg viewBox="0 0 120 100" width="100%"><ellipse cx="60" cy="64" rx="44" ry="30" fill="#9EA3B5" stroke="#1E2A4A" stroke-width="3"/><ellipse cx="60" cy="70" rx="28" ry="18" fill="#EEF0F5"/><path d="M100 60 q18 -6 12 -30" stroke="#9EA3B5" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="34" cy="38" r="22" fill="#9EA3B5" stroke="#1E2A4A" stroke-width="3"/><path d="M16 26 L18 6 L32 18 Z M38 17 L50 6 L52 26 Z" fill="#9EA3B5" stroke="#1E2A4A" stroke-width="3" stroke-linejoin="round"/><path d="M26 36 q3 -3 6 0 M38 36 q3 -3 6 0" stroke="#1E2A4A" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="35" cy="44" r="2.5" fill="#FF9EB0"/><path d="M14 44 h12 M14 49 h12 M44 44 h12 M44 49 h12" stroke="#1E2A4A" stroke-width="1.2"/><rect x="28" y="86" width="12" height="10" rx="5" fill="#EEF0F5" stroke="#1E2A4A" stroke-width="2"/><rect x="76" y="86" width="12" height="10" rx="5" fill="#EEF0F5" stroke="#1E2A4A" stroke-width="2"/></svg>`;
+const CHICK_SVG = `<svg viewBox="0 0 60 60" width="100%"><ellipse cx="30" cy="36" rx="18" ry="15" fill="#FFFDF5" stroke="#1E2A4A" stroke-width="2.5"/><circle cx="40" cy="20" r="10" fill="#FFFDF5" stroke="#1E2A4A" stroke-width="2.5"/><path d="M36 10 q2 -7 5 -1 q3 -6 5 1" fill="#E23B3B" stroke="#1E2A4A" stroke-width="1.5"/><path d="M49 20 l7 3 -7 3z" fill="#F5B829" stroke="#1E2A4A" stroke-width="1.5"/><circle cx="43" cy="18" r="2" fill="#1E2A4A"/><path d="M24 50 v8 M34 50 v8" stroke="#F5B829" stroke-width="3"/></svg>`;
+const CAR_SVG = `<svg viewBox="0 0 120 64" width="100%"><rect x="6" y="26" width="108" height="26" rx="8" fill="#F4F6FA" stroke="#1E2A4A" stroke-width="3"/><rect x="6" y="36" width="108" height="7" fill="#1F4FB8"/><path d="M30 26 L40 10 H78 L90 26 Z" fill="#1B2B4A" stroke="#1E2A4A" stroke-width="3"/><rect x="48" y="2" width="11" height="8" rx="2" fill="#FF2A2A"/><rect x="60" y="2" width="11" height="8" rx="2" fill="#2A6BFF"/><circle cx="30" cy="54" r="9" fill="#20242C"/><circle cx="90" cy="54" r="9" fill="#20242C"/></svg>`;
+function drawMarks() {
+  GT.forEach((_, i) => { const m = document.getElementById('gmk' + i); if (!m) return; const sl = G.slime.some(s => s.t === i), cn = G.cans.includes(i); m.innerHTML = (sl ? '<span class="mk-slime"></span>' : '') + (cn ? '<span class="mk-can">⚡</span>' : ''); });
+  const fx = document.getElementById('gfx2'); if (!fx) return;
+  let c = document.getElementById('g2cat');
+  if (G.cat && !c) { c = document.createElement('div'); c.id = 'g2cat'; c.className = 'fx2'; c.style.width = '13%'; c.innerHTML = CAT_SVG; fx.appendChild(c);
+    c.animate([{ left: '14%', top: '20%' }, { left: '72%', top: '20%' }, { left: '72%', top: '62%' }, { left: '14%', top: '62%' }, { left: '14%', top: '20%' }], { duration: 24000, iterations: Infinity });
+    c.firstChild.animate([{ transform: 'rotate(-4deg) translateY(0)' }, { transform: 'rotate(4deg) translateY(-4px)' }, { transform: 'rotate(-4deg) translateY(0)' }], { duration: 700, iterations: Infinity }); }
+  if (!G.cat && c) c.remove();
+}
+function tokXY(i) { const tile = document.getElementById('gt' + (G.players[i].prog % NT)); if (!tile) return [0, 0]; return [tile.offsetLeft + tile.offsetWidth / 2, tile.offsetTop + tile.offsetHeight / 2]; }
+async function fly2(svg, w, from, to, dur, flip) {
+  const fx = document.getElementById('gfx2'); if (!fx) return;
+  const el = document.createElement('div'); el.className = 'fx2'; el.style.width = w + 'px'; el.innerHTML = svg; fx.appendChild(el);
+  const s = flip ? ' scaleX(-1)' : '';
+  await el.animate([{ transform: `translate(${from[0] - w / 2}px,${from[1] - w / 2}px)${s}` }, { transform: `translate(${to[0] - w / 2}px,${to[1] - w / 2}px)${s}` }], { duration: dur, easing: 'linear', fill: 'forwards' }).finished.catch(() => {});
+  return el;
+}
+function freeTiles(n) {
+  const busy = new Set([0, ...G.players.map(p => p.prog % NT), ...G.slime.map(s => s.t), ...G.cans]);
+  return shuffle([...Array(NT).keys()].filter(t => !busy.has(t))).slice(0, n);
+}
+async function openEvent() {
+  const P = G.players[G.turn], me = G.turn;
+  const progs = G.players.map(p => p.prog), minP = Math.min(...progs), maxP = Math.max(...progs);
+  let avail = ['slime', 'swap', 'agents', 'cat', 'cans', 'chicken'];
+  if (P.prog === minP && maxP - minP >= 2) avail.push('star');
+  let pool = avail.filter(e => e !== G.lastEv); if (!pool.length) pool = avail;
+  const ev = (window.__evForce && avail.includes(window.__evForce)) ? window.__evForce : pool[Math.floor(Math.random() * pool.length)];
+  G.lastEv = ev;
+  setMsg(`★ <b>${esc(P.name)}</b> cayó en una casilla de <b>EVENTO</b>…`);
+  let EV;
+  try { EV = await import('./events.js'); } catch (e) { console.error(e); await sleep(600); return nextTurn(); }
+  if (W3) W3.overview();
+  await EV.spin(ev, avail, P.name);
+  const pl = () => G.players.map((p, i) => ({ name: p.name, color: GCOL[i], ant: ANT[i], prog: p.prog }));
+  const dizzy = (i, on) => { if (W3) W3.setDizzy(i, on); else { const t = document.getElementById('gtok' + i); if (t) t.innerHTML = alien(GCOL[i], ANT[i], on ? 'dizzy' : 'happy', 40); } };
+
+  if (ev === 'slime') {
+    const tiles = freeTiles(4); G.slime.push(...tiles.map(t => ({ t, exp: G.turnNo + G.players.length })));
+    setMsg('🟢 ¡Lluvia de slime! Si pasas por el slime, te quedas pegado.');
+    if (W3) await W3.slimeRain(tiles); else { drawMarks(); await sleep(900); }
+  }
+  if (ev === 'cans') {
+    const tiles = freeTiles(4); G.cans.push(...tiles);
+    setMsg('⚡ ¡Cayeron 4 latas energéticas! Si caes en una, avanzas 1 más.');
+    if (W3) await W3.canDrop(tiles); else { drawMarks(); await sleep(900); }
+  }
+  if (ev === 'cat') {
+    G.cat = { exp: G.turnNo + G.players.length };
+    setMsg('🐈 Apareció un gato gigante… No hace nada. Solo camina por ahí.');
+    if (W3) await W3.catOn(); else { drawMarks(); await sleep(1500); }
+  }
+  if (ev === 'agents') {
+    setMsg(`🚓 ¡Los agentes metropolitanos le pusieron una multa a <b>${esc(P.name)}</b>! Retrocede 5.`);
+    if (W3) await W3.police(me);
+    else { const [x, y] = tokXY(me), fx = document.getElementById('gfx2'); const el = await fly2(CAR_SVG, 90, [fx.clientWidth + 100, y], [x + 60, y], 1300, true); dizzy(me, true); confetti(6); await sleep(1300); if (el) el.remove(); }
+    await moveBy(me, -5); await sleep(400); dizzy(me, false);
+  }
+  if (ev === 'star') {
+    const target = Math.max(0, maxP - 1);
+    setMsg(`🌠 ¡<b>${esc(P.name)}</b> pidió un deseo! Todos quedan en la casilla ${target}.`);
+    if (W3) { await W3.starWish(); await W3.teleport(G.players.map(() => target)); }
+    else { confetti(40); await sleep(600); }
+    G.players.forEach(p => { p.prog = target; }); if (!W3) placeAll(); refreshPanel();
+    await sleep(600);
+  }
+  if (ev === 'swap') {
+    const players = pl();
+    const r = await EV.chooseRival(players, me, alien);
+    const w = await EV.whoWon(pl(), me, r, alien);
+    const R = G.players[r];
+    if (w === me) {
+      if (P.prog < R.prog) {
+        setMsg(`✊ ¡<b>${esc(P.name)}</b> le ganó a <b>${esc(R.name)}</b> y cambian de lugar!`);
+        const a = P.prog, b = R.prog; P.prog = b; R.prog = a;
+        if (W3) await W3.swap(me, r, P.prog, R.prog); else { placeAll(); await sleep(600); }
+        refreshPanel(); confetti(20);
+      } else {
+        setMsg(`✊ ¡<b>${esc(P.name)}</b> le ganó a <b>${esc(R.name)}</b>! ${esc(R.name)} retrocede 3.`);
+        dizzy(r, true); await moveBy(r, -3); await sleep(400); dizzy(r, false);
+      }
+    } else {
+      setMsg(`✋ ¡<b>${esc(R.name)}</b> ganó el duelo! <b>${esc(P.name)}</b> retrocede 2.`);
+      dizzy(me, true); await moveBy(me, -2); await sleep(400); dizzy(me, false);
+    }
+  }
+  if (ev === 'chicken') {
+    const n = 5 + Math.floor(Math.random() * 3), plan = [];
+    G.players.forEach((_, i) => { if (Math.random() < .55 && plan.length < n) plan.push({ size: 1 + Math.floor(Math.random() * 5), target: i }); });
+    while (plan.length < n) plan.push({ size: 1 + Math.floor(Math.random() * 5), target: -1 });
+    shuffle(plan).forEach((c, k) => { c.delay = k * .45 + Math.random() * .3; plan[k] = c; });
+    setMsg(`🐔 ¡Invasión de pollos! Salieron ${n} pollos corriendo…`);
+    if (W3) await W3.chickens(plan);
+    else {
+      const fx = document.getElementById('gfx2'), W = fx.clientWidth, H = fx.clientHeight;
+      await Promise.all(plan.map(async (c) => {
+        await sleep(c.delay * 1000);
+        const [x, y] = c.target >= 0 ? tokXY(c.target) : [Math.random() * W, Math.random() * H];
+        const left = Math.random() < .5, sz = 24 + c.size * 9;
+        const el = await fly2(CHICK_SVG, sz, [left ? -60 : W + 60, y], [x, y], 900, !left);
+        if (c.target >= 0) { dizzy(c.target, true); const t = document.getElementById('gtok' + c.target); if (t) t.animate([{ marginTop: '0' }, { marginTop: '-30px' }, { marginTop: '0' }], { duration: 500 }); }
+        if (el) el.remove();
+        const el2 = await fly2(CHICK_SVG, sz, [x, y], [left ? W + 60 : -60, y], 900, !left); if (el2) el2.remove();
+      }));
+    }
+    const hits = plan.filter(c => c.target >= 0);
+    if (!hits.length) { setMsg('🐔 ¡Los pollos pasaron sin golpear a nadie!'); await sleep(1200); }
+    for (const c of hits.sort((a, b) => a.target - b.target)) {
+      setMsg(`🐔 ¡A <b>${esc(G.players[c.target].name)}</b> lo golpeó un pollo ${['mini', 'pequeño', 'mediano', 'grande', 'GIGANTE'][c.size - 1]}! Retrocede ${c.size}.`);
+      await moveBy(c.target, -c.size); await sleep(450);
+    }
+    G.players.forEach((_, i) => dizzy(i, false));
+  }
+  syncMarks(); refreshPanel();
+  if (W3) W3.focus(G.turn);
+  await sleep(700);
+  nextTurn();
 }
 async function miniRound() {
   G.busy = true; refreshPanel();
@@ -727,7 +884,11 @@ async function nextTurn() {
     if (G.winner !== null || G.phase !== 'play') return;
     G.round++;
   }
-  G.turn = (G.turn + 1) % G.players.length; G.busy = false; refreshPanel(); if (W3) W3.focus(G.turn); setMsg(`<b>${esc(G.players[G.turn].name)}</b>, it’s your turn. Roll the die!`); }
+  G.turn = (G.turn + 1) % G.players.length; G.busy = false;
+  G.turnNo++;
+  const s0 = G.slime.length; G.slime = G.slime.filter(s => s.exp > G.turnNo);
+  if (G.slime.length !== s0) syncMarks();
+  if (G.cat && G.cat.exp <= G.turnNo) { G.cat = null; if (W3) W3.catOff(); drawMarks(); } refreshPanel(); if (W3) W3.focus(G.turn); setMsg(`<b>${esc(G.players[G.turn].name)}</b>, it’s your turn. Roll the die!`); }
 function modal(h) { const m = document.getElementById('gmodal'); m.innerHTML = `<div class="gm-box">${h}</div>`; m.hidden = false; return m; }
 function closeModal() { const m = document.getElementById('gmodal'); if (m) { m.hidden = true; m.innerHTML = ''; } }
 function openQ() {
@@ -854,7 +1015,7 @@ function gameClick(b) {
   if (a === 'rm' && G.players.length > 2) { G.players.pop(); return render(); }
   if (a === 'launch' || a === 'again') {
     G.players.forEach(p => { p.pts = 0; p.prog = 0; p.name = (p.name || '').trim() || 'Team'; });
-    Object.assign(G, { phase: 'play', round: 1, mgPlayed: [], turn: 0, busy: false, winner: null, msg: '', cur: null, lastRoll: 1 });
+    Object.assign(G, { phase: 'play', round: 1, mgPlayed: [], slime: [], cans: [], cat: null, turnNo: 0, lastEv: null, turn: 0, busy: false, winner: null, msg: '', cur: null, lastRoll: 1 });
     render(); return;
   }
   if (a === 'setup') { G.phase = 'setup'; render(); return; }
