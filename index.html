@@ -488,23 +488,28 @@ const G = { phase: 'setup', players: [{ name: 'Team 1', pts: 0, prog: 0 }, { nam
 
 function alien(color, ant, mood = 'happy', size = 70) {
   const A = {
-    circle: `<path d="M50 22 L50 8" stroke="${color}" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="7" r="6" fill="#FFD54F" stroke="#1E2A4A" stroke-width="2"/>`,
-    triangle: `<path d="M50 22 L50 10" stroke="${color}" stroke-width="4" stroke-linecap="round"/><path d="M50 0 L58 12 L42 12 Z" fill="#7FE3EA" stroke="#1E2A4A" stroke-width="2" stroke-linejoin="round"/>`,
-    spiral: `<path d="M50 22 C50 14 50 12 50 10 C50 4 58 4 58 9 C58 13 52 13 52 9" stroke="${color}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
-    double: `<path d="M42 24 L34 8 M58 24 L66 8" stroke="${color}" stroke-width="4" stroke-linecap="round"/><circle cx="33" cy="7" r="5" fill="#FF9EA3" stroke="#1E2A4A" stroke-width="2"/><circle cx="67" cy="7" r="5" fill="#FF9EA3" stroke="#1E2A4A" stroke-width="2"/>`,
-    star: `<path d="M50 22 L50 12" stroke="${color}" stroke-width="4" stroke-linecap="round"/><path d="M50 0 L53 7 L60 7 L54 11 L56 18 L50 14 L44 18 L46 11 L40 7 L47 7 Z" fill="#FFD54F" stroke="#1E2A4A" stroke-width="1.5" stroke-linejoin="round"/>`,
+    circle: `<path d="M50 20 V8" stroke="#1E2A4A" stroke-width="3"/><circle cx="50" cy="7" r="5.5" fill="#FFD54F" stroke="#1E2A4A" stroke-width="2"/>`,
+    triangle: `<path d="M50 20 V10" stroke="#1E2A4A" stroke-width="3"/><path d="M50 0 L57 11 L43 11 Z" fill="#7FE3EA" stroke="#1E2A4A" stroke-width="2" stroke-linejoin="round"/>`,
+    spiral: `<path d="M50 20 V13 C50 6 58 5 58 10 C58 14 52 14 52 10" stroke="#1E2A4A" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    double: `<path d="M38 20 L32 8 M62 20 L68 8" stroke="#1E2A4A" stroke-width="3"/><rect x="27" y="2" width="10" height="8" rx="2" fill="#FF9EA3" stroke="#1E2A4A" stroke-width="2"/><rect x="63" y="2" width="10" height="8" rx="2" fill="#FF9EA3" stroke="#1E2A4A" stroke-width="2"/>`,
+    star: `<path d="M50 20 V12" stroke="#1E2A4A" stroke-width="3"/><path d="M50 0 L53 6 L60 6 L54 10 L56 17 L50 13 L44 17 L46 10 L40 6 L47 6 Z" fill="#FFD54F" stroke="#1E2A4A" stroke-width="1.5" stroke-linejoin="round"/>`,
   }[ant];
   const eyes = mood === 'dizzy'
-    ? `<path d="M34 46 l10 10 M44 46 l-10 10 M56 46 l10 10 M66 46 l-10 10" stroke="#1E2A4A" stroke-width="3.5" stroke-linecap="round"/>`
-    : `<circle cx="38" cy="50" r="8" fill="#fff" stroke="#1E2A4A" stroke-width="2"/><circle cx="62" cy="50" r="8" fill="#fff" stroke="#1E2A4A" stroke-width="2"/><circle cx="39" cy="51" r="3.5" fill="#1E2A4A"/><circle cx="63" cy="51" r="3.5" fill="#1E2A4A"/>`;
-  const mouth = mood === 'dizzy' ? `<ellipse cx="50" cy="70" rx="6" ry="5" fill="#1E2A4A"/>` : `<path d="M40 66 Q50 76 60 66" stroke="#1E2A4A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    ? `<path d="M33 33 l8 8 M41 33 l-8 8 M59 33 l8 8 M67 33 l-8 8" stroke="#FF6B6B" stroke-width="3.5" stroke-linecap="round"/><rect x="44" y="46" width="12" height="5" fill="#FF6B6B"/>`
+    : `<rect x="33" y="31" width="10" height="10" fill="#7FFFD4"/><rect x="57" y="31" width="10" height="10" fill="#7FFFD4"/><rect x="36" y="33" width="4" height="4" fill="#0B1633"/><rect x="60" y="33" width="4" height="4" fill="#0B1633"/><path d="M40 47 H44 V50 H56 V47 H60" stroke="#7FFFD4" stroke-width="3" fill="none"/>`;
   return `<svg width="${size}" height="${size * 1.1}" viewBox="0 0 100 110" aria-hidden="true">${A}
-    <ellipse cx="50" cy="104" rx="26" ry="5" fill="rgba(0,0,0,.18)"/>
-    <path d="M18 78 Q8 74 10 64" stroke="${color}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M82 78 Q92 74 90 64" stroke="${color}" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <circle cx="50" cy="58" r="36" fill="${color}" stroke="#1E2A4A" stroke-width="3"/>
-    <ellipse cx="40" cy="36" rx="10" ry="6" fill="#fff" opacity=".35"/>
-    <ellipse cx="36" cy="98" rx="9" ry="6" fill="${color}" stroke="#1E2A4A" stroke-width="3"/><ellipse cx="64" cy="98" rx="9" ry="6" fill="${color}" stroke="#1E2A4A" stroke-width="3"/>
-    ${eyes}${mouth}<circle cx="28" cy="64" r="4" fill="#FF9EA3" opacity=".7"/><circle cx="72" cy="64" r="4" fill="#FF9EA3" opacity=".7"/></svg>`;
+    <ellipse cx="50" cy="106" rx="30" ry="4" fill="rgba(0,0,0,.2)"/>
+    <path d="M22 70 l-6 -4 l6 -4 l-6 -4 l6 -4" stroke="#1E2A4A" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M78 70 l6 -4 l-6 -4 l6 -4 l-6 -4" stroke="#1E2A4A" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <path d="M10 52 h8 v6 h-4 v-3" stroke="#1E2A4A" stroke-width="3" fill="none"/><path d="M90 52 h-8 v6 h4 v-3" stroke="#1E2A4A" stroke-width="3" fill="none"/>
+    <rect x="22" y="20" width="56" height="38" rx="6" fill="${color}" stroke="#1E2A4A" stroke-width="3"/>
+    <rect x="28" y="26" width="44" height="28" rx="3" fill="#0B1633"/>
+    ${eyes}
+    <rect x="44" y="58" width="12" height="6" fill="#9AA6B0" stroke="#1E2A4A" stroke-width="2"/>
+    <rect x="24" y="63" width="52" height="30" rx="4" fill="${color}" stroke="#1E2A4A" stroke-width="3"/>
+    <rect x="31" y="69" width="20" height="12" rx="2" fill="#fff" opacity=".85" stroke="#1E2A4A" stroke-width="1.5"/>
+    <circle cx="60" cy="72" r="3" fill="#FF6B6B" stroke="#1E2A4A" stroke-width="1.2"/><circle cx="68" cy="72" r="3" fill="#7FFFD4" stroke="#1E2A4A" stroke-width="1.2"/><rect x="57" y="80" width="14" height="4" rx="2" fill="#1E2A4A"/>
+    <rect x="28" y="92" width="16" height="12" rx="3" fill="#3E4A54" stroke="#1E2A4A" stroke-width="2"/><rect x="56" y="92" width="16" height="12" rx="3" fill="#3E4A54" stroke="#1E2A4A" stroke-width="2"/>
+    <circle cx="36" cy="98" r="3" fill="#9AA6B0"/><circle cx="64" cy="98" r="3" fill="#9AA6B0"/></svg>`;
 }
 function monster(size = 110) {
   return `<svg width="${size}" height="${size * 1.1}" viewBox="0 0 100 110" aria-hidden="true">
@@ -529,13 +534,13 @@ const TILEINFO = {
 function vGame() {
   if (G.phase === 'setup') {
     return `<span class="kicker">Space Game</span><h2>Grammar Space Race</h2>
-    <p class="lead">Roll the die, move your alien around the spaceship and answer <b class="so">so</b> / <b class="such">such</b> missions. Watch out for the <b style="color:#7A1F3D">IMPOSTOR</b> squares: only one alien tells the truth!</p>
+    <p class="lead">Roll the die, move your robot around the spaceship and answer <b class="so">so</b> / <b class="such">such</b> missions. Watch out for the <b style="color:#7A1F3D">IMPOSTOR</b> squares: only one robot tells the truth!</p>
     <div class="gsetup">
       ${G.players.map((p, i) => `<div class="gp"><div class="gp-av">${alien(GCOL[i], ANT[i], 'happy', 64)}</div><label class="gp-in"><span>Player ${i + 1}</span><input data-gname="${i}" maxlength="16" value="${esc(p.name)}" aria-label="Player ${i + 1} name"></label></div>`).join('')}
     </div>
     <div class="row" style="margin-top:18px"><button class="btn alt" data-g="add" ${G.players.length >= 6 ? 'disabled' : ''}>+ Add player</button><button class="btn alt" data-g="rm" ${G.players.length <= 2 ? 'disabled' : ''}>− Remove player</button><button class="btn" data-g="launch">Launch the game →</button></div>
     <div class="card" style="margin-top:24px"><b>How to play</b>
-      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 aliens say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li>The first alien to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
+      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 robots say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li>The first robot to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
   }
   const tiles = GT.map((t, i) => { const [r, c] = tileRC(i), [lab, col, ic] = TILEINFO[t];
     return `<div class="gt gt-${t}" id="gt${i}" style="grid-row:${r};grid-column:${c};--tc:${col}"><span class="gt-ic">${ic}</span><span class="gt-lab">${lab}</span></div>`; }).join('');
@@ -641,7 +646,7 @@ function openI() {
   const pick = shuffle([0, 1, 2, 3, 4, 5].filter(x => x !== G.turn)).slice(0, 3);
   G.cur.cols = pick;
   modal(`<div class="gm-head" style="background:#7A1F3D">ALERT · IMPOSTORS ON BOARD!</div>
-    <p class="lead" style="margin-top:12px;color:var(--ink)"><b>${esc(P.name)}</b>, only <b>one</b> alien says a correct sentence. The other two are impostors. Who do you trust?</p>
+    <p class="lead" style="margin-top:12px;color:var(--ink)"><b>${esc(P.name)}</b>, only <b>one</b> robot says a correct sentence. The other two are impostors. Who do you trust?</p>
     <div class="imps" id="imps">${d.o.map((s, k) => `<button class="imp" data-g="imp" data-k="${k}"><span class="imp-say">${s}</span><span class="imp-fig"><span class="imp-bot">${alien(GCOL[pick[k]], ANT[pick[k]], 'happy', 96)}</span><span class="imp-mon">${monster(120)}</span></span></button>`).join('')}</div>
     <div id="gfb"></div>`);
 }
@@ -690,7 +695,7 @@ function win(i) {
   confetti(80);
   const rank = G.players.map((p, j) => ({ ...p, j })).sort((a, b) => b.pts - a.pts);
   modal(`<div class="gm-head" style="background:#2E9E5B">MISSION COMPLETE!</div>
-    <div class="gwin">${alien(GCOL[i], ANT[i], 'happy', 140)}<div><h2 style="margin:0">${esc(P.name)} wins!</h2><p class="lead">First alien back to START (+3 bonus points). What <b class="such">such a</b> great trip!</p></div></div>
+    <div class="gwin">${alien(GCOL[i], ANT[i], 'happy', 140)}<div><h2 style="margin:0">${esc(P.name)} wins!</h2><p class="lead">First robot back to START (+3 bonus points). What <b class="such">such a</b> great trip!</p></div></div>
     <div class="gscore" style="margin-top:12px">${rank.map(p => `<div class="gs"><span class="dot" style="background:${GCOL[p.j]}"></span><span class="nm">${esc(p.name)}</span><span class="pt">${p.pts} pts</span></div>`).join('')}</div>
     <div class="row" style="margin-top:18px"><button class="btn" data-g="again">Play again</button><button class="btn alt" data-g="setup">Change players</button></div>`);
 }
