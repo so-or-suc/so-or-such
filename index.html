@@ -227,6 +227,7 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 @keyframes eject{to{transform:translate(260px,-420px) rotate(720deg) scale(.2);opacity:0}}
 .imp.attack .imp-mon{animation:lunge .5s ease-in forwards}
 @keyframes lunge{to{transform:translateX(-50%) translateY(40px) scale(2.2)}}
+.mgopt{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:18px;cursor:pointer}.mgopt input{width:22px;height:22px;accent-color:var(--such)}
 .zap-flash{position:fixed;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,40,40,.75));animation:zap .9s ease-out forwards}
 @keyframes zap{0%{opacity:0}15%{opacity:1}30%{opacity:.2}45%{opacity:.9}100%{opacity:0}}
 .zapped{display:flex;align-items:center;gap:16px;margin-top:16px;padding:14px 18px;border-radius:18px;background:var(--no-bg);border:3px solid var(--no);animation:shake .12s linear 6}
@@ -519,7 +520,7 @@ const GI = [
 const GT = 'SQQIQBQIQMQIQQBIQMQIQQBI'.split('');
 let W3 = null;
 const HAS_GL = (() => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
-const G = { mode: HAS_GL ? '3d' : '2d', phase: 'setup', players: [{ name: 'Team 1', pts: 0, prog: 0 }, { name: 'Team 2', pts: 0, prog: 0 }, { name: 'Team 3', pts: 0, prog: 0 }], turn: 0, busy: false, qbag: [], ibag: [], winner: null, msg: '', cur: null };
+const G = { mgOn: true, round: 1, mgPlayed: [], mode: HAS_GL ? '3d' : '2d', phase: 'setup', players: [{ name: 'Team 1', pts: 0, prog: 0 }, { name: 'Team 2', pts: 0, prog: 0 }, { name: 'Team 3', pts: 0, prog: 0 }], turn: 0, busy: false, qbag: [], ibag: [], winner: null, msg: '', cur: null };
 
 function alien(color, ant, mood = 'happy', size = 70) {
   const A = {
@@ -574,8 +575,9 @@ function vGame() {
       ${G.players.map((p, i) => `<div class="gp"><div class="gp-av">${alien(GCOL[i], ANT[i], 'happy', 64)}</div><label class="gp-in"><span>Player ${i + 1}</span><input data-gname="${i}" maxlength="16" value="${esc(p.name)}" aria-label="Player ${i + 1} name"></label></div>`).join('')}
     </div>
     <div class="row" style="margin-top:18px"><button class="btn alt" data-g="add" ${G.players.length >= 6 ? 'disabled' : ''}>+ Add player</button><button class="btn alt" data-g="rm" ${G.players.length <= 2 ? 'disabled' : ''}>− Remove player</button><button class="btn" data-g="launch">Launch the game →</button></div>
+    <label class="mgopt"><input type="checkbox" data-gmg ${G.mgOn ? 'checked' : ''}> <span><b>Mini-games</b> at the end of every round 🎮</span></label>
     <div class="card" style="margin-top:24px"><b>How to play</b>
-      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 robots say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li>The first robot to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
+      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 robots say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li><b>Mini-games</b>: when every team has played, one of <b>11 mini-games</b> starts (Asteroid Blaster, Robot Pop, Bug Hunter, Twin Planets, Password Door…). 1st place: +3 points and Boost +2. 2nd place: +1 point.</li><li>The first robot to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
   }
   if (G.mode === '3d') {
     const P3 = G.players[G.turn];
@@ -687,7 +689,37 @@ async function landOn(t) {
   if (t === 'S') setMsg(`Safe at START.`);
   await sleep(700); nextTurn();
 }
-function nextTurn() { G.turn = (G.turn + 1) % G.players.length; G.busy = false; refreshPanel(); if (W3) W3.focus(G.turn); setMsg(`<b>${esc(G.players[G.turn].name)}</b>, it’s your turn. Roll the die!`); }
+async function miniRound() {
+  G.busy = true; refreshPanel();
+  setMsg('🎮 Round ' + G.round + ' complete! <b>Mini-game time!</b>');
+  if (W3) W3.overview();
+  await sleep(900);
+  let res = null, m_COUNT = 11;
+  try {
+    const m = await import('./minigames.js'); m_COUNT = m.GAME_COUNT || 11;
+    res = await m.runMinigame({ players: G.players.map((p, i) => ({ name: p.name, color: GCOL[i], ant: ANT[i] })), alien, monster, confetti, avoid: G.mgPlayed, force: window.__mgForce || null, fast: window.__mgFast || 1 });
+  } catch (e) { console.error(e); }
+  if (!res || S.view !== 'game' || G.phase !== 'play') return;
+  G.mgPlayed.push(res.game); if (G.mgPlayed.length >= m_COUNT) G.mgPlayed = [res.game];
+  res.rewards.forEach((r, i) => { G.players[i].pts += r.pts; });
+  refreshPanel();
+  for (let i = 0; i < res.rewards.length; i++) {
+    if (!res.rewards[i].move) continue;
+    setMsg(`<b>${esc(G.players[i].name)}</b> won the mini-game! Boost +2 🚀`);
+    if (W3) W3.trail(i, true);
+    const w = await moveBy(i, res.rewards[i].move);
+    if (W3) W3.trail(i, false);
+    if (w) { win(i); return; }
+    await sleep(350);
+  }
+}
+async function nextTurn() {
+  if ((G.turn + 1) % G.players.length === 0 && G.mgOn && G.winner === null) {
+    await miniRound();
+    if (G.winner !== null || G.phase !== 'play') return;
+    G.round++;
+  }
+  G.turn = (G.turn + 1) % G.players.length; G.busy = false; refreshPanel(); if (W3) W3.focus(G.turn); setMsg(`<b>${esc(G.players[G.turn].name)}</b>, it’s your turn. Roll the die!`); }
 function modal(h) { const m = document.getElementById('gmodal'); m.innerHTML = `<div class="gm-box">${h}</div>`; m.hidden = false; return m; }
 function closeModal() { const m = document.getElementById('gmodal'); if (m) { m.hidden = true; m.innerHTML = ''; } }
 function openQ() {
@@ -813,7 +845,7 @@ function gameClick(b) {
   if (a === 'rm' && G.players.length > 2) { G.players.pop(); return render(); }
   if (a === 'launch' || a === 'again') {
     G.players.forEach(p => { p.pts = 0; p.prog = 0; p.name = (p.name || '').trim() || 'Team'; });
-    Object.assign(G, { phase: 'play', turn: 0, busy: false, winner: null, msg: '', cur: null, lastRoll: 1 });
+    Object.assign(G, { phase: 'play', round: 1, mgPlayed: [], turn: 0, busy: false, winner: null, msg: '', cur: null, lastRoll: 1 });
     render(); return;
   }
   if (a === 'setup') { G.phase = 'setup'; render(); return; }
@@ -866,7 +898,7 @@ document.addEventListener('submit', (e) => {
   if (!n) { P.err = 'Please write your name first.'; render(); return; }
   Object.assign(P, { name: n, started: true, err: '', i: 0, score: 0, picked: null, ans: [], sent: false }); render(); window.scrollTo(0, 0);
 });
-document.addEventListener('input', (e) => { if (e.target.id === 'pname') P.draft = e.target.value; if (e.target.dataset.gname !== undefined) G.players[+e.target.dataset.gname].name = e.target.value; });
+document.addEventListener('input', (e) => { if (e.target.id === 'pname') P.draft = e.target.value; if (e.target.dataset.gname !== undefined) G.players[+e.target.dataset.gname].name = e.target.value; if (e.target.dataset.gmg !== undefined) G.mgOn = e.target.checked; });
 window.addEventListener('hashchange', () => { const v = HASH[location.hash] || 'learn'; if (v !== S.view) go(v); });
 // decorations
 const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
