@@ -169,6 +169,70 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 .fx{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 .cf{position:absolute;top:-50px;font:800 26px 'Baloo 2',sans-serif}
 @media (prefers-reduced-motion: reduce){.deco,.fx{display:none}.chalk,.underline path{animation:none;opacity:1;stroke-dashoffset:0}}
+/* ===== space game ===== */
+.gsetup{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
+.gp{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.gp-in{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14px;color:var(--muted);flex:1;min-width:0}
+.gp-in input{font:800 20px Nunito,sans-serif;border:none;border-bottom:3px dashed var(--line);background:transparent;color:var(--ink);padding:4px 0;min-width:0}
+.gp-in input:focus{outline:none;border-bottom-color:var(--hl)}
+.gwrap{position:relative}
+.gboard{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(86px,auto);gap:8px;padding:12px;border-radius:26px;border:5px solid var(--ink);
+  background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.9) 0 1px,transparent 2px) 0 0/90px 90px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.7) 0 1px,transparent 2px) 0 0/130px 130px,radial-gradient(ellipse at 50% 40%,#22336B,#0B1633 70%)}
+.gt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;border:3px solid #0B1633;background:var(--tc);color:#fff;text-align:center;padding:4px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.gt-S{color:var(--ink)}
+.gt-lab{font:800 12px Nunito,sans-serif;letter-spacing:.06em}
+.qmark{font:800 34px/1 'Baloo 2',sans-serif}
+.imp-ic{display:inline-flex;width:34px;height:34px;border-radius:17px;background:#FF3B3B;color:#fff;align-items:center;justify-content:center;font:800 24px 'Baloo 2',sans-serif;border:2px solid #fff;animation:impPulse 1.2s ease-in-out infinite}
+@keyframes impPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.gcenter{grid-area:2 / 2 / 6 / 8;background:rgba(255,253,247,.97);border-radius:20px;border:3px solid var(--ink);padding:18px 22px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.gturn{display:flex;align-items:center;gap:14px}
+.gsmall{font-weight:800;font-size:14px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.gname{font:800 34px/1 'Baloo 2',sans-serif}
+.gdice-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.die{transition:transform .07s}
+.gmsg{font-size:20px;font-weight:700;min-height:28px}
+.gscore{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.gs{display:grid;grid-template-columns:16px 1fr auto auto;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;background:#fff;border:2px solid var(--line);font-weight:800}
+.gs.on{border-color:var(--ink);background:#FFF6D6}
+.gs .dot{width:14px;height:14px;border-radius:7px;border:2px solid var(--ink)}
+.gs .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gs .lp{font-size:13px;color:var(--muted)}
+#gtokens{position:absolute;inset:0;pointer-events:none}
+.gtok{position:absolute;left:0;top:0;transition:transform .26s ease-out;z-index:3;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.gmodal{position:fixed;inset:0;z-index:7;background:rgba(8,12,30,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.gmodal[hidden]{display:none}
+.gm-box{width:min(940px,96vw);max-height:94vh;overflow:auto;background:var(--paper);border:4px solid var(--ink);border-radius:24px;padding:0 24px 24px;animation:pop .3s ease-out}
+.gm-head{margin:0 -24px;padding:12px 24px;color:#fff;font:800 20px 'Baloo 2',sans-serif;letter-spacing:.08em;border-radius:20px 20px 0 0}
+.imps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media (max-width:700px){.imps{grid-template-columns:1fr}}
+.imp{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;border-radius:20px;border:3px solid var(--ink);background:#F4F1FA;color:var(--ink);box-shadow:0 5px 0 var(--ink);overflow:visible}
+.imp:hover:not(:disabled){transform:translateY(-2px)}
+.imp:disabled{cursor:default}
+.imp-say{position:relative;display:block;width:100%;padding:12px 14px;border-radius:16px;background:#fff;border:2px solid var(--ink);font-weight:800;font-size:19px;line-height:1.3;min-height:76px}
+.imp-say::after{content:"";position:absolute;bottom:-12px;left:50%;margin-left:-10px;border:10px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.imp-fig{position:relative;width:130px;height:140px}
+.imp-bot,.imp-mon{position:absolute;left:50%;bottom:0;transform:translateX(-50%);transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .4s}
+.imp-mon{transform:translateX(-50%) scale(0);opacity:0}
+.imp.chosen{outline:5px solid var(--hl);outline-offset:3px}
+.imp.truth{background:var(--ok-bg);border-color:var(--ok);box-shadow:0 5px 0 var(--ok)}
+.imp.truth .imp-say{border-color:var(--ok)}
+.imp.shake .imp-fig{animation:shake .12s linear infinite}
+@keyframes shake{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.imp.morph{background:#2A1238;border-color:#1E0B2C}
+.imp.morph .imp-say{color:var(--no);text-decoration:line-through}
+.imp.morph .imp-bot{transform:translateX(-50%) scale(0) rotate(180deg);opacity:0}
+.imp.morph .imp-mon{transform:translateX(-50%) scale(1);opacity:1;animation:wobble .6s ease-in-out .5s infinite}
+@keyframes wobble{0%,100%{rotate:-6deg}50%{rotate:6deg}}
+.imp.eject .imp-fig{animation:eject 1.4s ease-in forwards}
+@keyframes eject{to{transform:translate(260px,-420px) rotate(720deg) scale(.2);opacity:0}}
+.imp.attack .imp-mon{animation:lunge .5s ease-in forwards}
+@keyframes lunge{to{transform:translateX(-50%) translateY(40px) scale(2.2)}}
+.zap-flash{position:fixed;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,40,40,.75));animation:zap .9s ease-out forwards}
+@keyframes zap{0%{opacity:0}15%{opacity:1}30%{opacity:.2}45%{opacity:.9}100%{opacity:0}}
+.zapped{display:flex;align-items:center;gap:16px;margin-top:16px;padding:14px 18px;border-radius:18px;background:var(--no-bg);border:3px solid var(--no);animation:shake .12s linear 6}
+.gwin{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}
+@media (max-width:640px){.gboard{gap:4px;padding:6px;grid-auto-rows:minmax(56px,auto)}.gt-lab{font-size:9px}.qmark{font-size:24px}.gname{font-size:24px}}
+
 @media (max-width:640px){main{padding:24px 16px}header{padding:10px 16px}.opts{grid-template-columns:1fr}.board{height:240px}.chalk{font-size:22px !important}}
 </style>
 </head>
@@ -208,14 +272,14 @@ const SPEAK = [
   ['Your favorite song', 'so … that', 'The song is so …'], ['Your city at night', 'such', 'It has such …'],
   ['A funny moment', 'so … that', 'It was so funny that …'], ['A pet you love', 'such a', 'My pet is such a …'],
 ];
-const HASH = { '#play': 'play', '#speak': 'speak', '#results': 'results' };
+const HASH = { '#play': 'play', '#game': 'game', '#speak': 'speak', '#results': 'results' };
 const S = { view: HASH[location.hash] || 'learn', adj: 0, noun: 0, qc: {}, speak: 0, sLeft: 30, sTimer: null };
 const P = { draft: '', name: '', id: Math.random().toString(36).slice(2, 10), started: false, i: 0, score: 0, picked: null, ans: [], sent: false, sending: false, err: '' };
 const LB = { entries: [], loaded: false, ok: true, timer: null, last: 0 };
 let ROUND = 0; try { ROUND = +localStorage.getItem('sos-round') || 0; } catch (e) {}
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const VIEWS = [['learn', 'Learn'], ['play', 'Play'], ['speak', 'Speak'], ['results', 'Live results']];
+const VIEWS = [['learn', 'Learn'], ['play', 'Play'], ['game', 'Space Game'], ['speak', 'Speak'], ['results', 'Live results']];
 
 function built() {
   const [a, art] = ADJ[S.adj], [n, kind] = NOUNS[S.noun];
@@ -236,7 +300,7 @@ function vLearn() {
       <h1>Make it <span class="so">so</span> strong, make it <span class="such">such</span> a big deal!</h1>
       <svg class="underline" viewBox="0 0 420 18" aria-hidden="true"><path d="M6 12 C 90 2, 180 18, 260 8 S 380 6, 414 10"/></svg>
       <p class="lead">We use <b class="so">so</b> and <b class="such">such</b> to <span class="mark">emphasize qualities</span>. The secret is the word that comes next: an <b>adjective</b> alone, or a <b>noun</b>.</p>
-      <div class="row" style="margin-top:22px"><button class="btn" data-go="play">Play the quiz →</button><button class="btn alt" data-go="speak">Speaking challenge</button></div>
+      <div class="row" style="margin-top:22px"><button class="btn" data-go="play">Play the quiz →</button><button class="btn alt" data-go="game">Space Game</button><button class="btn alt" data-go="speak">Speaking challenge</button></div>
     </div>
     <div class="board" role="img" aria-label="Chalkboard with three examples: The movie was so funny. It was such a funny movie. It was so funny that I laughed.">
       <div class="chalk a">The movie was <b class="s">so</b> funny.</div>
@@ -379,9 +443,277 @@ function vResults() {
       <p class="hint">Percent of the class that got it right. Review these together!</p></div></div>`}
   <div class="row" style="margin-top:18px"><button class="linkbtn" data-go="play">Play</button><button class="linkbtn" data-act="newround">Start a new round (clear the screen)</button></div>`;
 }
+// ===================== SPACE GAME =====================
+const GCOL = ['#E0434C', '#0E8F9B', '#E3A21A', '#7B5BD6', '#2E9E5B', '#F07AB0'];
+const ANT = ['circle', 'triangle', 'spiral', 'double', 'star', 'circle'];
+const GQ = [
+  ['The test was ___ difficult that nobody finished.', ['so', 'such', 'such a'], 0, '<b>difficult</b> is an adjective alone → <b class="so">so</b> … that.'],
+  ['It was ___ beautiful sunset!', ['so', 'such', 'such a'], 2, 'Singular noun (<b>sunset</b>) → <b class="such">such a</b>.'],
+  ['They are ___ noisy neighbors.', ['so', 'such', 'such a'], 1, 'Plural noun → <b class="such">such</b>, no “a”.'],
+  ['I have ___ much work today.', ['so', 'such', 'such a'], 0, '<b>much</b> → always <b class="so">so</b>.'],
+  ['She is ___ excellent teacher.', ['so', 'such a', 'such an'], 2, '<b>excellent</b> starts with a vowel sound → <b class="such">such an</b>.'],
+  ['The soup was ___ hot that I burned my tongue.', ['so', 'such', 'such a'], 0, 'Adjective alone → <b class="so">so</b> hot that…'],
+  ['We had ___ good time at the party!', ['so', 'such', 'such a'], 2, '<b>time</b> here is singular (a good time) → <b class="such">such a</b>.'],
+  ['There were ___ few students in class.', ['so', 'such', 'such a'], 0, '<b>few</b> → always <b class="so">so</b>.'],
+  ['It was ___ interesting book that I read it twice.', ['so', 'such a', 'such an'], 2, 'Vowel sound (<b>interesting</b>) → <b class="such">such an</b>.'],
+  ['He drives ___ carefully.', ['so', 'such', 'such a'], 0, '<b>carefully</b> is an adverb → <b class="so">so</b>.'],
+  ['These are ___ comfortable shoes!', ['so', 'such', 'such a'], 1, 'Plural noun (<b>shoes</b>) → <b class="such">such</b>.'],
+  ['The weather was ___ nice that we went to the beach.', ['so', 'such', 'such a'], 0, 'Adjective alone → <b class="so">so</b> nice that…'],
+  ['It was ___ awful movie.', ['so', 'such a', 'such an'], 2, 'Vowel sound (<b>awful</b>) → <b class="such">such an</b>.'],
+  ['I have never seen ___ big dog!', ['so', 'such', 'such a'], 2, 'Singular noun (<b>dog</b>) → <b class="such">such a</b>.'],
+  ['You speak English ___ well!', ['so', 'such', 'such a'], 0, '<b>well</b> is an adverb → <b class="so">so</b>.'],
+  ['There is ___ little time left!', ['so', 'such', 'such a'], 0, '<b>little</b> (quantity) → <b class="so">so</b>.'],
+  ['They gave us ___ useful advice.', ['so', 'such', 'such a'], 1, '<b>advice</b> is uncountable → <b class="such">such</b>, no “a”.'],
+  ['My phone is ___ old that it doesn’t work.', ['so', 'such', 'such an'], 0, 'Adjective alone → <b class="so">so</b> old that…'],
+  ['It was such a long trip ___ we slept in the car.', ['that', 'than', 'then'], 0, 'Result → <b>such … that</b>.'],
+  ['The box was so heavy ___ I couldn’t lift it.', ['that', 'than', 'then'], 0, 'Result → <b>so … that</b>.'],
+];
+const GI = [
+  [['It was such a hot day.', 'It was such hot day.', 'It was a so hot day.'], 0],
+  [['The music is so loud.', 'The music is such loud.', 'The music is such a loud.'], 0],
+  [['There are so many people.', 'There are such many people.', 'There are so much people.'], 0],
+  [['She is such an amazing singer.', 'She is such a amazing singer.', 'She is so amazing singer.'], 0],
+  [['We had such bad weather.', 'We had such a bad weather.', 'We had so bad weather.'], 0],
+  [['He was so tired that he fell asleep.', 'He was such tired that he fell asleep.', 'He was so tired than he fell asleep.'], 0],
+  [['They are such good friends.', 'They are such a good friends.', 'They are so good friends.'], 0],
+  [['It was such a funny joke.', 'It was so a funny joke.', 'It was such funny joke.'], 0],
+  [['I have so much homework.', 'I have such much homework.', 'I have so many homework.'], 0],
+  [['The pizza was so delicious that I ate it all.', 'The pizza was such delicious that I ate it all.', 'The pizza was such a delicious that I ate it all.'], 0],
+  [['She runs so fast.', 'She runs such fast.', 'She runs such a fast.'], 0],
+  [['It is such an old house.', 'It is such a old house.', 'It is so old house.'], 0],
+];
+// tiles: S start, Q question, I impostor, B boost, M meteor
+const GT = 'SQQIQBQIQMQIQQBIQMQIQQBI'.split('');
+const G = { phase: 'setup', players: [{ name: 'Team 1', pts: 0, prog: 0 }, { name: 'Team 2', pts: 0, prog: 0 }, { name: 'Team 3', pts: 0, prog: 0 }], turn: 0, busy: false, qbag: [], ibag: [], winner: null, msg: '', cur: null };
+
+function alien(color, ant, mood = 'happy', size = 70) {
+  const A = {
+    circle: `<path d="M50 22 L50 8" stroke="${color}" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="7" r="6" fill="#FFD54F" stroke="#1E2A4A" stroke-width="2"/>`,
+    triangle: `<path d="M50 22 L50 10" stroke="${color}" stroke-width="4" stroke-linecap="round"/><path d="M50 0 L58 12 L42 12 Z" fill="#7FE3EA" stroke="#1E2A4A" stroke-width="2" stroke-linejoin="round"/>`,
+    spiral: `<path d="M50 22 C50 14 50 12 50 10 C50 4 58 4 58 9 C58 13 52 13 52 9" stroke="${color}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    double: `<path d="M42 24 L34 8 M58 24 L66 8" stroke="${color}" stroke-width="4" stroke-linecap="round"/><circle cx="33" cy="7" r="5" fill="#FF9EA3" stroke="#1E2A4A" stroke-width="2"/><circle cx="67" cy="7" r="5" fill="#FF9EA3" stroke="#1E2A4A" stroke-width="2"/>`,
+    star: `<path d="M50 22 L50 12" stroke="${color}" stroke-width="4" stroke-linecap="round"/><path d="M50 0 L53 7 L60 7 L54 11 L56 18 L50 14 L44 18 L46 11 L40 7 L47 7 Z" fill="#FFD54F" stroke="#1E2A4A" stroke-width="1.5" stroke-linejoin="round"/>`,
+  }[ant];
+  const eyes = mood === 'dizzy'
+    ? `<path d="M34 46 l10 10 M44 46 l-10 10 M56 46 l10 10 M66 46 l-10 10" stroke="#1E2A4A" stroke-width="3.5" stroke-linecap="round"/>`
+    : `<circle cx="38" cy="50" r="8" fill="#fff" stroke="#1E2A4A" stroke-width="2"/><circle cx="62" cy="50" r="8" fill="#fff" stroke="#1E2A4A" stroke-width="2"/><circle cx="39" cy="51" r="3.5" fill="#1E2A4A"/><circle cx="63" cy="51" r="3.5" fill="#1E2A4A"/>`;
+  const mouth = mood === 'dizzy' ? `<ellipse cx="50" cy="70" rx="6" ry="5" fill="#1E2A4A"/>` : `<path d="M40 66 Q50 76 60 66" stroke="#1E2A4A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  return `<svg width="${size}" height="${size * 1.1}" viewBox="0 0 100 110" aria-hidden="true">${A}
+    <ellipse cx="50" cy="104" rx="26" ry="5" fill="rgba(0,0,0,.18)"/>
+    <path d="M18 78 Q8 74 10 64" stroke="${color}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M82 78 Q92 74 90 64" stroke="${color}" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="50" cy="58" r="36" fill="${color}" stroke="#1E2A4A" stroke-width="3"/>
+    <ellipse cx="40" cy="36" rx="10" ry="6" fill="#fff" opacity=".35"/>
+    <ellipse cx="36" cy="98" rx="9" ry="6" fill="${color}" stroke="#1E2A4A" stroke-width="3"/><ellipse cx="64" cy="98" rx="9" ry="6" fill="${color}" stroke="#1E2A4A" stroke-width="3"/>
+    ${eyes}${mouth}<circle cx="28" cy="64" r="4" fill="#FF9EA3" opacity=".7"/><circle cx="72" cy="64" r="4" fill="#FF9EA3" opacity=".7"/></svg>`;
+}
+function monster(size = 110) {
+  return `<svg width="${size}" height="${size * 1.1}" viewBox="0 0 100 110" aria-hidden="true">
+    <path d="M50 6 L58 22 L72 12 L72 30 L90 28 L80 42 L96 52 L80 60 L92 74 L74 74 L76 92 L60 82 L50 100 L40 82 L24 92 L26 74 L8 74 L20 60 L4 52 L20 42 L10 28 L28 30 L28 12 L42 22 Z" fill="#4B1E6E" stroke="#1E2A4A" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="50" cy="56" r="30" fill="#6A2C96"/>
+    <path d="M34 44 L46 50 M66 44 L54 50" stroke="#1E2A4A" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="40" cy="54" r="7" fill="#FF3B3B"/><circle cx="60" cy="54" r="7" fill="#FF3B3B"/><circle cx="40" cy="54" r="2.5" fill="#FFF"/><circle cx="60" cy="54" r="2.5" fill="#FFF"/>
+    <path d="M30 66 Q50 90 70 66 Z" fill="#1E0B2C"/>
+    <path d="M33 67 L37 75 L41 68 L45 77 L50 68 L55 77 L59 68 L63 75 L67 67" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>`;
+}
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function drawQ() { if (!G.qbag.length) G.qbag = shuffle(GQ.map((_, i) => i)); return GQ[G.qbag.pop()]; }
+function drawI() { if (!G.ibag.length) G.ibag = shuffle(GI.map((_, i) => i)); const [o, a] = GI[G.ibag.pop()]; const idx = shuffle([0, 1, 2]); return { o: idx.map(i => o[i]), a: idx.indexOf(a) }; }
+function tileRC(i) { if (i <= 7) return [1, i + 1]; if (i <= 11) return [i - 6, 8]; if (i <= 19) return [6, 8 - (i - 12)]; return [6 - (i - 19), 1]; }
+const TILEINFO = {
+  S: ['START', '#FFD54F', '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2c4 3 5 8 4 12h-8c-1-4 0-9 4-12z" fill="#fff" stroke="#1E2A4A" stroke-width="1.5"/><circle cx="12" cy="9" r="2" fill="#7FE3EA"/><path d="M8 14l-3 4h4M16 14l3 4h-4M10 18l2 4 2-4" fill="#FF7A45" stroke="#1E2A4A" stroke-width="1"/></svg>'],
+  Q: ['QUESTION', '#2B6CB0', '<span class="qmark">?</span>'],
+  I: ['IMPOSTOR', '#7A1F3D', '<span class="imp-ic">!</span>'],
+  B: ['BOOST +2', '#2E9E5B', '<span class="qmark">»</span>'],
+  M: ['METEOR −2', '#8A5A2B', '<svg width="30" height="30" viewBox="0 0 24 24"><circle cx="14" cy="14" r="7" fill="#9A8478" stroke="#1E2A4A" stroke-width="1.5"/><path d="M8 8 2 2M10 6 6 1M6 10 1 6" stroke="#FF9E3D" stroke-width="2" stroke-linecap="round"/></svg>'],
+};
+function vGame() {
+  if (G.phase === 'setup') {
+    return `<span class="kicker">Space Game</span><h2>Grammar Space Race</h2>
+    <p class="lead">Roll the die, move your alien around the spaceship and answer <b class="so">so</b> / <b class="such">such</b> missions. Watch out for the <b style="color:#7A1F3D">IMPOSTOR</b> squares: only one alien tells the truth!</p>
+    <div class="gsetup">
+      ${G.players.map((p, i) => `<div class="gp"><div class="gp-av">${alien(GCOL[i], ANT[i], 'happy', 64)}</div><label class="gp-in"><span>Player ${i + 1}</span><input data-gname="${i}" maxlength="16" value="${esc(p.name)}" aria-label="Player ${i + 1} name"></label></div>`).join('')}
+    </div>
+    <div class="row" style="margin-top:18px"><button class="btn alt" data-g="add" ${G.players.length >= 6 ? 'disabled' : ''}>+ Add player</button><button class="btn alt" data-g="rm" ${G.players.length <= 2 ? 'disabled' : ''}>− Remove player</button><button class="btn" data-g="launch">Launch the game →</button></div>
+    <div class="card" style="margin-top:24px"><b>How to play</b>
+      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 aliens say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li>The first alien to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
+  }
+  const tiles = GT.map((t, i) => { const [r, c] = tileRC(i), [lab, col, ic] = TILEINFO[t];
+    return `<div class="gt gt-${t}" id="gt${i}" style="grid-row:${r};grid-column:${c};--tc:${col}"><span class="gt-ic">${ic}</span><span class="gt-lab">${lab}</span></div>`; }).join('');
+  const P = G.players[G.turn];
+  return `<div class="gwrap">
+    <div class="gboard" id="gboard">${tiles}
+      <div class="gcenter">
+        <div class="gturn"><div id="gturnav">${alien(GCOL[G.turn], ANT[G.turn], 'happy', 74)}</div><div><div class="gsmall">Turn</div><div class="gname" id="gturnname">${esc(P.name)}</div></div></div>
+        <div class="gdice-row"><div class="die" id="gdie" aria-live="polite">${dieFace(G.lastRoll || 1)}</div><button class="btn" data-g="roll" id="groll">Roll the die</button></div>
+        <div class="gmsg" id="gmsg" aria-live="polite">${G.msg || 'Press “Roll the die” to start.'}</div>
+        <div class="gscore" id="gscore">${scoreHTML()}</div>
+      </div>
+      <div id="gtokens"></div>
+    </div>
+    <div class="gmodal" id="gmodal" hidden></div>
+  </div>`;
+}
+function scoreHTML() { return G.players.map((p, i) => `<div class="gs ${i === G.turn ? 'on' : ''}"><span class="dot" style="background:${GCOL[i]}"></span><span class="nm">${esc(p.name)}</span><span class="pt">${p.pts} pts</span><span class="lp">${Math.min(24, p.prog)}/24</span></div>`).join(''); }
+function dieFace(n) { const P = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[28, 28], [50, 50], [72, 72]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]], 6: [[28, 26], [72, 26], [28, 50], [72, 50], [28, 74], [72, 74]] }[n];
+  return `<svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="Die showing ${n}"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fff" stroke="#1E2A4A" stroke-width="5"/>${P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#1E2A4A"/>`).join('')}</svg>`; }
+function gameMount() {
+  if (G.phase !== 'play') return;
+  const tk = document.getElementById('gtokens'); if (!tk) return;
+  tk.innerHTML = G.players.map((p, i) => `<div class="gtok" id="gtok${i}" title="${esc(p.name)}">${alien(GCOL[i], ANT[i], 'happy', 40)}</div>`).join('');
+  placeAll(true);
+}
+function placeTok(i, instant) {
+  const t = document.getElementById('gtok' + i), board = document.getElementById('gboard'); if (!t || !board) return;
+  const tile = document.getElementById('gt' + (G.players[i].prog % 24)); if (!tile) return;
+  const offs = [[-14, -10], [14, -10], [-14, 12], [14, 12], [0, -2], [0, 18]][i];
+  const x = tile.offsetLeft + tile.offsetWidth / 2 - 20 + offs[0], y = tile.offsetTop + tile.offsetHeight / 2 - 26 + offs[1];
+  if (instant) t.style.transition = 'none';
+  t.style.transform = `translate(${x}px, ${y}px)`;
+  if (instant) { t.offsetWidth; t.style.transition = ''; }
+}
+function placeAll(instant) { G.players.forEach((_, i) => placeTok(i, instant)); }
+window.addEventListener('resize', () => { if (S.view === 'game') placeAll(true); });
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+function setMsg(h) { G.msg = h; const m = document.getElementById('gmsg'); if (m) m.innerHTML = h; }
+function refreshPanel() {
+  const P = G.players[G.turn];
+  const av = document.getElementById('gturnav'); if (av) av.innerHTML = alien(GCOL[G.turn], ANT[G.turn], 'happy', 74);
+  const nm = document.getElementById('gturnname'); if (nm) nm.textContent = P.name;
+  const sc = document.getElementById('gscore'); if (sc) sc.innerHTML = scoreHTML();
+  const rb = document.getElementById('groll'); if (rb) rb.disabled = G.busy;
+}
+async function moveBy(i, steps) {
+  const p = G.players[i], dir = Math.sign(steps), tok = document.getElementById('gtok' + i);
+  for (let s = 0; s < Math.abs(steps); s++) {
+    if (dir < 0 && p.prog <= 0) break;
+    p.prog += dir;
+    placeTok(i);
+    if (tok) tok.animate([{ marginTop: '0px' }, { marginTop: '-18px' }, { marginTop: '0px' }], { duration: 260 });
+    await sleep(280);
+    if (p.prog >= 24) return true;
+  }
+  return false;
+}
+async function roll() {
+  if (G.busy || G.phase !== 'play') return;
+  G.busy = true; refreshPanel();
+  const die = document.getElementById('gdie');
+  for (let k = 0; k < 9; k++) { die.innerHTML = dieFace(1 + Math.floor(Math.random() * 6)); die.style.transform = `rotate(${(k % 2 ? 1 : -1) * 18}deg)`; await sleep(70); }
+  const n = 1 + Math.floor(Math.random() * 6); G.lastRoll = n; die.innerHTML = dieFace(n); die.style.transform = '';
+  const P = G.players[G.turn];
+  setMsg(`<b>${esc(P.name)}</b> rolled a <b>${n}</b>!`);
+  if (await moveBy(G.turn, n)) return win(G.turn);
+  await sleep(250);
+  landOn(GT[P.prog % 24]);
+}
+async function landOn(t) {
+  const P = G.players[G.turn];
+  if (t === 'Q') return openQ();
+  if (t === 'I') return openI();
+  if (t === 'B') { setMsg(`Boost! <b>${esc(P.name)}</b> moves 2 forward.`); if (await moveBy(G.turn, 2)) return win(G.turn); }
+  if (t === 'M') { setMsg(`Meteor shower! <b>${esc(P.name)}</b> goes back 2.`); await moveBy(G.turn, -2); }
+  if (t === 'S') setMsg(`Safe at START.`);
+  await sleep(700); nextTurn();
+}
+function nextTurn() { G.turn = (G.turn + 1) % G.players.length; G.busy = false; refreshPanel(); setMsg(`<b>${esc(G.players[G.turn].name)}</b>, it’s your turn. Roll the die!`); }
+function modal(h) { const m = document.getElementById('gmodal'); m.innerHTML = `<div class="gm-box">${h}</div>`; m.hidden = false; return m; }
+function closeModal() { const m = document.getElementById('gmodal'); if (m) { m.hidden = true; m.innerHTML = ''; } }
+function openQ() {
+  const [q, o, a, e] = drawQ(); G.cur = { kind: 'q', q, o, a, e, done: false };
+  const P = G.players[G.turn];
+  modal(`<div class="gm-head" style="background:#2B6CB0">MISSION · ${esc(P.name)}</div>
+    <p class="big-q" style="margin-top:10px">${q.replace('___', '<span class="blank" id="gblank">&nbsp;</span>')}</p>
+    <div class="opts" id="gopts">${o.map((w, k) => `<button class="opt" data-g="ans" data-k="${k}"><span class="l" style="background:${['#0E8F9B', '#E0434C', '#E3A21A'][k]}">${'ABC'[k]}</span>${w}</button>`).join('')}</div>
+    <div id="gfb"></div>`);
+}
+async function answerQ(k) {
+  const c = G.cur; if (!c || c.done) return; c.done = true;
+  const ok = k === c.a, P = G.players[G.turn];
+  document.querySelectorAll('#gopts .opt').forEach((b, i) => { b.disabled = true; b.classList.add(i === c.a ? 'right' : (i === k ? 'wrong' : 'dim')); });
+  document.getElementById('gblank').textContent = c.o[c.a];
+  if (ok) { P.pts += 1; confetti(18); }
+  document.getElementById('gfb').innerHTML = `<p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Correct! +1 point' : 'Wrong! Go back 2 squares.'}</p><div class="explain">${c.e}</div><div class="row" style="margin-top:16px"><button class="btn" data-g="cont">Continue →</button></div>`;
+  c.penalty = ok ? 0 : -2;
+}
+function openI() {
+  const d = drawI(); G.cur = { kind: 'i', ...d, done: false };
+  const P = G.players[G.turn];
+  const pick = shuffle([0, 1, 2, 3, 4, 5].filter(x => x !== G.turn)).slice(0, 3);
+  G.cur.cols = pick;
+  modal(`<div class="gm-head" style="background:#7A1F3D">ALERT · IMPOSTORS ON BOARD!</div>
+    <p class="lead" style="margin-top:12px;color:var(--ink)"><b>${esc(P.name)}</b>, only <b>one</b> alien says a correct sentence. The other two are impostors. Who do you trust?</p>
+    <div class="imps" id="imps">${d.o.map((s, k) => `<button class="imp" data-g="imp" data-k="${k}"><span class="imp-say">${s}</span><span class="imp-fig"><span class="imp-bot">${alien(GCOL[pick[k]], ANT[pick[k]], 'happy', 96)}</span><span class="imp-mon">${monster(120)}</span></span></button>`).join('')}</div>
+    <div id="gfb"></div>`);
+}
+async function answerI(k) {
+  const c = G.cur; if (!c || c.done) return; c.done = true;
+  const ok = k === c.a, P = G.players[G.turn];
+  const imps = [...document.querySelectorAll('#imps .imp')];
+  imps.forEach(b => b.disabled = true);
+  imps[k].classList.add('chosen');
+  await sleep(500);
+  imps[c.a].classList.add('truth');
+  imps.forEach((b, i) => { if (i !== c.a) b.classList.add('shake'); });
+  await sleep(700);
+  imps.forEach((b, i) => { if (i !== c.a) { b.classList.remove('shake'); b.classList.add('morph'); } });
+  await sleep(900);
+  const fb = document.getElementById('gfb');
+  if (ok) {
+    imps.forEach((b, i) => { if (i !== c.a) b.classList.add('eject'); });
+    P.pts += 2; confetti(30);
+    fb.innerHTML = `<p class="verdict ok">You found the truth! The impostors were ejected into space. +2 points</p><div class="row" style="margin-top:14px"><button class="btn" data-g="cont">Continue →</button></div>`;
+    c.penalty = 0;
+  } else {
+    imps.forEach((b, i) => { if (i !== c.a) b.classList.add('attack'); });
+    await sleep(450);
+    const fl = document.createElement('div'); fl.className = 'zap-flash'; document.body.appendChild(fl); setTimeout(() => fl.remove(), 900);
+    fb.innerHTML = `<div class="zapped">${alien(GCOL[G.turn], ANT[G.turn], 'dizzy', 90)}<div><p class="verdict no" style="margin:0">ZAPPED! The impostors got ${esc(P.name)}.</p><p style="margin:6px 0 0;font-size:18px">Go back <b>5 squares</b>. The correct sentence was: <b class="good">${c.o[c.a]}</b></p></div></div><div class="row" style="margin-top:14px"><button class="btn" data-g="cont">Continue →</button></div>`;
+    c.penalty = -5;
+  }
+}
+async function contTurn() {
+  const c = G.cur; closeModal(); G.cur = null;
+  refreshPanel();
+  const P = G.players[G.turn];
+  if (c && c.penalty) {
+    setMsg(`<b>${esc(P.name)}</b> goes back ${-c.penalty}.`);
+    const tok = document.getElementById('gtok' + G.turn);
+    if (tok && c.kind === 'i') tok.innerHTML = alien(GCOL[G.turn], ANT[G.turn], 'dizzy', 40);
+    await moveBy(G.turn, c.penalty);
+    await sleep(400);
+    if (tok) tok.innerHTML = alien(GCOL[G.turn], ANT[G.turn], 'happy', 40);
+  }
+  nextTurn();
+}
+function win(i) {
+  const P = G.players[i]; P.pts += 3; G.winner = i; G.busy = true;
+  confetti(80);
+  const rank = G.players.map((p, j) => ({ ...p, j })).sort((a, b) => b.pts - a.pts);
+  modal(`<div class="gm-head" style="background:#2E9E5B">MISSION COMPLETE!</div>
+    <div class="gwin">${alien(GCOL[i], ANT[i], 'happy', 140)}<div><h2 style="margin:0">${esc(P.name)} wins!</h2><p class="lead">First alien back to START (+3 bonus points). What <b class="such">such a</b> great trip!</p></div></div>
+    <div class="gscore" style="margin-top:12px">${rank.map(p => `<div class="gs"><span class="dot" style="background:${GCOL[p.j]}"></span><span class="nm">${esc(p.name)}</span><span class="pt">${p.pts} pts</span></div>`).join('')}</div>
+    <div class="row" style="margin-top:18px"><button class="btn" data-g="again">Play again</button><button class="btn alt" data-g="setup">Change players</button></div>`);
+}
+function gameClick(b) {
+  const a = b.dataset.g;
+  if (a === 'add' && G.players.length < 6) { G.players.push({ name: 'Team ' + (G.players.length + 1), pts: 0, prog: 0 }); return render(); }
+  if (a === 'rm' && G.players.length > 2) { G.players.pop(); return render(); }
+  if (a === 'launch' || a === 'again') {
+    G.players.forEach(p => { p.pts = 0; p.prog = 0; p.name = (p.name || '').trim() || 'Team'; });
+    Object.assign(G, { phase: 'play', turn: 0, busy: false, winner: null, msg: '', cur: null, lastRoll: 1 });
+    render(); return;
+  }
+  if (a === 'setup') { G.phase = 'setup'; render(); return; }
+  if (a === 'roll') return roll();
+  if (a === 'ans') return answerQ(+b.dataset.k);
+  if (a === 'imp') return answerI(+b.dataset.k);
+  if (a === 'cont') return contTurn();
+}
+
 function render() {
   $('#nav').innerHTML = VIEWS.map(([k, l]) => `<button data-go="${k}" ${S.view === k ? 'aria-current="page"' : ''}>${l}</button>`).join('');
-  $('#main').innerHTML = ({ learn: vLearn, play: vPlay, speak: vSpeak, results: vResults })[S.view]();
+  $('#main').innerHTML = ({ learn: vLearn, play: vPlay, game: vGame, speak: vSpeak, results: vResults })[S.view]();
+  if (S.view === 'game') gameMount();
 }
 function go(v) {
   S.view = v; P.err = '';
@@ -392,6 +724,7 @@ function go(v) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b || b.getAttribute('type') === 'submit') return;
+  if (b.dataset.g) return gameClick(b);
   if (b.dataset.go) return go(b.dataset.go);
   if (b.dataset.adj !== undefined) { S.adj = +b.dataset.adj; return render(); }
   if (b.dataset.noun !== undefined) { S.noun = +b.dataset.noun; return render(); }
@@ -416,7 +749,7 @@ document.addEventListener('submit', (e) => {
   if (!n) { P.err = 'Please write your name first.'; render(); return; }
   Object.assign(P, { name: n, started: true, err: '', i: 0, score: 0, picked: null, ans: [], sent: false }); render(); window.scrollTo(0, 0);
 });
-document.addEventListener('input', (e) => { if (e.target.id === 'pname') P.draft = e.target.value; });
+document.addEventListener('input', (e) => { if (e.target.id === 'pname') P.draft = e.target.value; if (e.target.dataset.gname !== undefined) G.players[+e.target.dataset.gname].name = e.target.value; });
 window.addEventListener('hashchange', () => { const v = HASH[location.hash] || 'learn'; if (v !== S.view) go(v); });
 // decorations
 const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
