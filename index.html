@@ -596,7 +596,7 @@ function vGame() {
     <div class="row" style="margin-top:18px"><button class="btn alt" data-g="add" ${G.players.length >= 6 ? 'disabled' : ''}>+ Add player</button><button class="btn alt" data-g="rm" ${G.players.length <= 2 ? 'disabled' : ''}>− Remove player</button><button class="btn" data-g="launch">Launch the game →</button></div>
     <label class="mgopt"><input type="checkbox" data-gmg ${G.mgOn ? 'checked' : ''}> <span><b>Mini-games</b> at the end of every round 🎮</span></label>
     <div class="card" style="margin-top:24px"><b>How to play</b>
-      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 robots say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li><b>Event</b> square ★: spin the event wheel! Slime rain, rock-paper-scissors duel, metro agents, star wish, a giant cat, energy cans or a chicken invasion!</li><li><b>Mini-games</b>: when every team has played, one of <b>11 mini-games</b> starts (Asteroid Blaster, Robot Pop, Bug Hunter, Twin Planets, Password Door…). 1st place: +3 points and Boost +2. 2nd place: +1 point.</li><li>The first robot to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
+      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 robots say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li><b>Event</b> square ★: spin the event wheel! Slime rain, rock-paper-scissors duel, metro agents, star wish, a giant cat, energy cans, a chicken invasion, Hades’ evil deal or the golden lucky cat!</li><li><b>Mini-games</b>: when every team has played, one of <b>11 mini-games</b> starts (Asteroid Blaster, Robot Pop, Bug Hunter, Twin Planets, Password Door…). 1st place: +3 points and Boost +2. 2nd place: +1 point.</li><li>The first robot to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
   }
   if (G.mode === '3d') {
     const P3 = G.players[G.turn];
@@ -735,6 +735,7 @@ async function landOn(t) {
 /* ===== EVENTS ===== */
 function syncMarks() { if (W3) W3.setMarks(G.slime.map(s => s.t), G.cans); drawMarks(); }
 const CAT_SVG = `<svg viewBox="0 0 120 100" width="100%"><ellipse cx="60" cy="64" rx="44" ry="30" fill="#9EA3B5" stroke="#1E2A4A" stroke-width="3"/><ellipse cx="60" cy="70" rx="28" ry="18" fill="#EEF0F5"/><path d="M100 60 q18 -6 12 -30" stroke="#9EA3B5" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="34" cy="38" r="22" fill="#9EA3B5" stroke="#1E2A4A" stroke-width="3"/><path d="M16 26 L18 6 L32 18 Z M38 17 L50 6 L52 26 Z" fill="#9EA3B5" stroke="#1E2A4A" stroke-width="3" stroke-linejoin="round"/><path d="M26 36 q3 -3 6 0 M38 36 q3 -3 6 0" stroke="#1E2A4A" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="35" cy="44" r="2.5" fill="#FF9EB0"/><path d="M14 44 h12 M14 49 h12 M44 44 h12 M44 49 h12" stroke="#1E2A4A" stroke-width="1.2"/><rect x="28" y="86" width="12" height="10" rx="5" fill="#EEF0F5" stroke="#1E2A4A" stroke-width="2"/><rect x="76" y="86" width="12" height="10" rx="5" fill="#EEF0F5" stroke="#1E2A4A" stroke-width="2"/></svg>`;
+const LUCKY_SVG = `<svg viewBox="0 0 120 140" width="100%"><ellipse cx="60" cy="100" rx="40" ry="36" fill="#E8B730" stroke="#5a3a00" stroke-width="3"/><circle cx="60" cy="52" r="34" fill="#E8B730" stroke="#5a3a00" stroke-width="3"/><path d="M32 34 L34 10 L50 24Z M70 24 L86 10 L88 34Z" fill="#E8B730" stroke="#5a3a00" stroke-width="3" stroke-linejoin="round"/><path d="M38 22 L40 14 L46 21Z M74 21 L80 14 L82 22Z" fill="#D6262E"/><path d="M44 52 q5 -5 10 0 M66 52 q5 -5 10 0" stroke="#2A1A0A" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="60" r="3" fill="#FF8FA0"/><path d="M54 66 q6 5 12 0" stroke="#2A1A0A" stroke-width="2.5" fill="none"/><path d="M30 80 q30 10 60 0" stroke="#D6262E" stroke-width="7" fill="none"/><circle cx="60" cy="88" r="6" fill="#FFD54F" stroke="#5a3a00" stroke-width="2"/><ellipse cx="44" cy="108" rx="12" ry="16" fill="#FFD54F" stroke="#5a3a00" stroke-width="2.5"/><g class="lk-paw"><rect x="84" y="50" width="16" height="34" rx="8" fill="#E8B730" stroke="#5a3a00" stroke-width="3"/><circle cx="92" cy="48" r="10" fill="#E8B730" stroke="#5a3a00" stroke-width="3"/></g></svg>`;
 const CHICK_SVG = `<svg viewBox="0 0 60 60" width="100%"><ellipse cx="30" cy="36" rx="18" ry="15" fill="#FFFDF5" stroke="#1E2A4A" stroke-width="2.5"/><circle cx="40" cy="20" r="10" fill="#FFFDF5" stroke="#1E2A4A" stroke-width="2.5"/><path d="M36 10 q2 -7 5 -1 q3 -6 5 1" fill="#E23B3B" stroke="#1E2A4A" stroke-width="1.5"/><path d="M49 20 l7 3 -7 3z" fill="#F5B829" stroke="#1E2A4A" stroke-width="1.5"/><circle cx="43" cy="18" r="2" fill="#1E2A4A"/><path d="M24 50 v8 M34 50 v8" stroke="#F5B829" stroke-width="3"/></svg>`;
 const CAR_SVG = `<svg viewBox="0 0 120 64" width="100%"><rect x="6" y="26" width="108" height="26" rx="8" fill="#F4F6FA" stroke="#1E2A4A" stroke-width="3"/><rect x="6" y="36" width="108" height="7" fill="#1F4FB8"/><path d="M30 26 L40 10 H78 L90 26 Z" fill="#1B2B4A" stroke="#1E2A4A" stroke-width="3"/><rect x="48" y="2" width="11" height="8" rx="2" fill="#FF2A2A"/><rect x="60" y="2" width="11" height="8" rx="2" fill="#2A6BFF"/><circle cx="30" cy="54" r="9" fill="#20242C"/><circle cx="90" cy="54" r="9" fill="#20242C"/></svg>`;
 function drawMarks() {
@@ -761,7 +762,8 @@ function freeTiles(n) {
 async function openEvent() {
   const P = G.players[G.turn], me = G.turn;
   const progs = G.players.map(p => p.prog), minP = Math.min(...progs), maxP = Math.max(...progs);
-  let avail = ['slime', 'swap', 'agents', 'cat', 'cans', 'chicken'];
+  let avail = ['slime', 'swap', 'agents', 'cat', 'cans', 'chicken', 'hades'];
+  if (new Set(progs).size > 1) avail.push('lucky');
   if (P.prog === minP && maxP - minP >= 2) avail.push('star');
   let pool = avail.filter(e => e !== G.lastEv); if (!pool.length) pool = avail;
   const ev = (window.__evForce && avail.includes(window.__evForce)) ? window.__evForce : pool[Math.floor(Math.random() * pool.length)];
@@ -849,6 +851,40 @@ async function openEvent() {
       await moveBy(c.target, -c.size); await sleep(450);
     }
     G.players.forEach((_, i) => dizzy(i, false));
+  }
+  if (ev === 'hades') {
+    setMsg(`😈 ¡<b>Hades</b> salió del inframundo y le ofrece un trato a <b>${esc(P.name)}</b>!`);
+    if (W3) await W3.hadesIn(me);
+    const d = await EV.hadesWheel(P.name);
+    if (W3) W3.hadesResult(me, d > 0); else confetti(d > 0 ? 25 : 0);
+    if (d > 0) {
+      setMsg(`😈 ¡Trato bueno! <b>${esc(P.name)}</b> avanza ${d}.`);
+      if (W3) W3.trail(me, true); const w = await moveBy(me, d); if (W3) W3.trail(me, false);
+      if (W3) W3.hadesOut();
+      if (w) return win(me);
+    } else {
+      setMsg(`😈 ¡Trato malo! <b>${esc(P.name)}</b> retrocede ${-d}.`);
+      dizzy(me, true); await moveBy(me, d); await sleep(400); dizzy(me, false);
+      if (W3) await W3.hadesOut();
+    }
+  }
+  if (ev === 'lucky') {
+    setMsg('🐱 ¡Apareció el <b>gato dorado</b> de la suerte!');
+    let lk = null;
+    if (W3) await W3.luckyIn();
+    else { const fx = document.getElementById('gfx2'); lk = document.createElement('div'); lk.className = 'fx2'; lk.style.cssText = 'width:16%;left:42%;top:28%'; lk.innerHTML = LUCKY_SVG; fx.appendChild(lk); lk.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'cubic-bezier(.2,1.6,.5,1)' }); await sleep(900); }
+    for (let k = 0; k < 3; k++) {
+      const cur = G.players.map(p => p.prog); let perm = shuffle(cur), tries = 0;
+      while (perm.every((v, i) => v === cur[i]) && tries++ < 20) perm = shuffle(cur);
+      setMsg(`🐱 ¡El gato dorado mueve la pata! Cambio <b>${k + 1}</b> de 3…`);
+      if (lk) lk.querySelector('.lk-paw').animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-25deg)' }, { transform: 'rotate(0)' }], { duration: 300, iterations: 3, transformOrigin: '92px 84px' });
+      if (W3) await W3.shuffleTo(perm); else { G.players.forEach((p, i) => { p.prog = perm[i]; }); placeAll(); await sleep(900); }
+      G.players.forEach((p, i) => { p.prog = perm[i]; }); refreshPanel();
+      await sleep(900);
+    }
+    setMsg('🐱 ¡Así quedaron! Donde quedaron, ahí se quedan.');
+    if (W3) await W3.luckyOut(); else if (lk) { await lk.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 400 }).finished; lk.remove(); }
+    await sleep(600);
   }
   syncMarks(); refreshPanel();
   if (W3) W3.focus(G.turn);

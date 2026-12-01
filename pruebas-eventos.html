@@ -30,6 +30,8 @@
   <button data-e="cat">🐈 Gato</button>
   <button data-e="cans">⚡ Latas</button>
   <button data-e="chicken">🐔 Pollos</button>
+  <button data-e="hades">😈 Hades</button>
+  <button data-e="lucky">🐱 Gato dorado</button>
   <span id="st">Cargando…</span>
 </div>
 <iframe id="game" src="index.html#game" title="Space Game (prueba)"></iframe>
@@ -37,8 +39,8 @@
 // Test page only: drives the real game inside the frame. It does not change the game.
 const fr = document.getElementById('game'), st = document.getElementById('st');
 const btns = [...document.querySelectorAll('.bar button')];
-const NAMES = { slime: 'Lluvia de slime', swap: 'Inversión', agents: 'Agentes metropolitanos', star: 'Deseo a la estrella', cat: 'Gato gigante', cans: 'Latas energéticas', chicken: 'Invasión de pollos' };
-const ORDER = ['slime', 'swap', 'agents', 'star', 'cat', 'cans', 'chicken'];
+const NAMES = { slime: 'Lluvia de slime', swap: 'Inversión', agents: 'Agentes metropolitanos', star: 'Deseo a la estrella', cat: 'Gato gigante', cans: 'Latas energéticas', chicken: 'Invasión de pollos', hades: 'El trato malvado', lucky: 'El gato dorado' };
+const ORDER = ['slime', 'swap', 'agents', 'star', 'cat', 'cans', 'chicken', 'hades', 'lucky'];
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 let busy = false;
 const W = () => fr.contentWindow;
@@ -61,7 +63,7 @@ async function ready() {
 async function autoClick() {
   // waits on the event screens and presses the buttons after a moment, so you can read them
   const seen = {};
-  const plan = [['[data-ev=ok]', 4000, null], ['[data-ev=r]', 2500, 'last'], ['[data-ev=w]', 3000, 'first']];
+  const plan = [['[data-ev=spin]', 3000, null], ['[data-ev=ok]', 4000, null], ['[data-ev=r]', 2500, 'last'], ['[data-ev=w]', 3000, 'first']];
   while (busy) {
     for (const [sel, dwell, pick] of plan) {
       const els = doc().querySelectorAll(sel);
