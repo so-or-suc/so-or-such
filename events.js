@@ -85,11 +85,14 @@ const CSS = `
 .cg{position:relative;width:min(560px,86vw);height:clamp(170px,26vw,230px);border-radius:24px;background:linear-gradient(#5A3A1E,#3A2410);border:5px solid #1E1208;box-shadow:inset 0 10px 0 #7A5230,0 8px 0 #000a}
 .cg-slot{position:absolute;bottom:18px;width:30%;height:82%;margin-left:-15%;border:0;background:none;padding:0;cursor:pointer;transition:left .32s cubic-bezier(.5,0,.3,1)}
 .cg-slot:disabled{cursor:default}
-.cg-slot.hop .cg-cup{animation:cgHop .32s ease-in-out}
+.cg-slot.hop .cg-cup{animation:cgHop var(--hd,.32s) ease-in-out}
+.cg-slot.dip .cg-cup{animation:cgDip var(--hd,.32s) ease-in-out}
+@keyframes cgDip{50%{transform:translateY(8px) scaleY(.94)}}
 @keyframes cgHop{50%{transform:translateY(-14px)}}
-.cg-item{position:absolute;left:0;right:0;bottom:6px;font:800 clamp(18px,2.6vw,28px)/1.1 'Baloo 2',Arial,sans-serif;color:#fff;text-shadow:0 2px 0 #000;text-align:center}
+.cg-item{position:absolute;left:0;right:0;bottom:6px;opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s;font:800 clamp(18px,2.6vw,28px)/1.1 'Baloo 2',Arial,sans-serif;color:#fff;text-shadow:0 2px 0 #000;text-align:center}
 .cg-item small{display:block;font-size:.55em}
-.cg-cup{position:absolute;left:4%;right:4%;bottom:0;height:88%;transition:transform .45s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 6px 0 #0007)}
+.cg-slot.up .cg-item{opacity:1;visibility:visible;transition:opacity .25s .1s}
+.cg-cup{position:absolute;z-index:1;left:4%;right:4%;bottom:0;height:88%;transition:transform .45s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 6px 0 #0007)}
 .cg-slot.up .cg-cup{transform:translateY(-62%) rotate(-8deg)}
 .cg-slot:not(:disabled):hover .cg-cup{transform:translateY(-6px)}
 .cg-slot.pick{outline:4px solid #FFD54F;outline-offset:6px;border-radius:18px}
@@ -240,22 +243,34 @@ const CUP_SVG = `<svg viewBox="0 0 100 120" class="cg-cup" preserveAspectRatio="
 export async function cupsGame(who) {
   const ui = open(); ui.root.classList.add('wz');
   try {
-    const items = ['prize', 'bad', 'double'].sort(() => Math.random() - .5);
+    const items = ['prize', 'bad', 'double']; for (let i = 2; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
     const LAB = { prize: '🎁<b>+2</b><small>¡Premio!</small>', bad: '💀<b>−2</b><small>Castigo</small>', double: '💀💀<b>−2</b><small>y alguien más −2</small>' };
     const X = [18, 50, 82];
     ui.box.innerHTML = `<div class="ev-tag" style="color:#BFF3FF">EL MAGO Y LOS 3 VASOS · ${esc(who)}</div><h2 id="cgT">¡Mira bien dónde está el premio!</h2>
       <div class="hd-row">${WIZ_SVG}<div class="cg" id="cg">${items.map((it, k) => `<button class="cg-slot up" data-ev="cup" data-i="${k}" style="left:${X[k]}%" disabled><div class="cg-item">${LAB[it]}</div>${CUP_SVG}</button>`).join('')}</div></div>
       <p class="hd-res" id="cgR" style="font-size:20px">El mago va a revolver los vasos…</p>`;
     const cups = [...ui.box.querySelectorAll('.cg-slot')], T = ui.box.querySelector('#cgT'), R = ui.box.querySelector('#cgR'), fig = ui.box.querySelector('#wzFig');
-    await sleep(2200);
-    cups.forEach(c => c.classList.remove('up')); await sleep(700);
+    await sleep(1500);
+    cups.forEach(c => c.classList.remove('up')); await sleep(550);
     T.textContent = '¡Revolviendo!'; fig.classList.add('cast');
     const slot = [0, 1, 2];
-    for (let n = 0; n < 9; n++) {
-      const a = Math.floor(Math.random() * 3); let b = Math.floor(Math.random() * 2); if (b >= a) b++;
-      const ca = slot.indexOf(a), cb = slot.indexOf(b); slot[ca] = b; slot[cb] = a;
-      [ca, cb].forEach(c => { cups[c].style.left = X[slot[c]] + '%'; cups[c].classList.remove('hop'); void cups[c].offsetWidth; cups[c].classList.add('hop'); });
-      await sleep(Math.max(220, 380 - n * 18));
+    const move = (c, d, kind) => { cups[c].style.transitionDuration = d + 'ms'; cups[c].style.setProperty('--hd', d + 'ms'); cups[c].style.left = X[slot[c]] + '%'; cups[c].classList.remove('hop', 'dip'); void cups[c].offsetWidth; cups[c].classList.add(kind); };
+    const total = 14 + Math.floor(Math.random() * 7);
+    for (let n = 0; n < total; n++) {
+      const d = Math.round(110 + Math.random() * 170 * (1 - n / total * .5));
+      const r = Math.random();
+      if (r < .62) {          // swap two cups, one over and one under
+        const a2 = Math.floor(Math.random() * 3); let b2 = Math.floor(Math.random() * 2); if (b2 >= a2) b2++;
+        const ca = slot.indexOf(a2), cb = slot.indexOf(b2); slot[ca] = b2; slot[cb] = a2;
+        move(ca, d, 'hop'); move(cb, d, 'dip');
+      } else if (r < .85) {   // rotate all three
+        const dirn = Math.random() < .5 ? 1 : 2;
+        for (let c = 0; c < 3; c++) slot[c] = (slot[c] + dirn) % 3;
+        for (let c = 0; c < 3; c++) move(c, d, c % 2 ? 'dip' : 'hop');
+      } else {                // fake-out: a cup jumps but does not move
+        const c = Math.floor(Math.random() * 3); move(c, d, 'hop');
+      }
+      await sleep(d + (Math.random() < .2 ? 140 : 25));
     }
     fig.classList.remove('cast');
     T.textContent = '¡Elige un vaso!'; R.textContent = 'Toca el vaso que creas que tiene el premio.';
