@@ -32,13 +32,15 @@
   <button data-e="chicken">🐔 Pollos</button>
   <button data-e="hades">😈 Hades</button>
   <button data-e="lucky">🐱 Gato dorado</button>
+  <button data-e="poseidon">🔱 Poseidón</button>
+  <button data-e="wizard">🧙 Mago</button>
   <span id="st">Cargando…</span>
 </div>
 <iframe id="game" title="Space Game (prueba)"></iframe>
 <script>
 // Test page only: drives the real game inside the frame. It does not change the game.
 const fr = document.getElementById('game'), st = document.getElementById('st');
-const TV = '20261130f';
+const TV = '20261130h';
 // always load the newest game: ask GitHub for the current version (this request is never cached)
 fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).catch(() => ({ v: TV })).then(j => {
   const v = (j && j.v) || TV, u = new URL(location.href);
@@ -46,8 +48,8 @@ fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json())
   fr.src = 'index.html?v=' + v + '#game';
 });
 const btns = [...document.querySelectorAll('.bar button')];
-const NAMES = { slime: 'Lluvia de slime', swap: 'Inversión', agents: 'Agentes metropolitanos', star: 'Deseo a la estrella', cat: 'Gato gigante', cans: 'Latas energéticas', chicken: 'Invasión de pollos', hades: 'El trato malvado', lucky: 'El gato dorado' };
-const ORDER = ['slime', 'swap', 'agents', 'star', 'cat', 'cans', 'chicken', 'hades', 'lucky'];
+const NAMES = { slime: 'Lluvia de slime', swap: 'Inversión', agents: 'Agentes metropolitanos', star: 'Deseo a la estrella', cat: 'Gato gigante', cans: 'Latas energéticas', chicken: 'Invasión de pollos', hades: 'El trato malvado', lucky: 'El gato dorado', poseidon: 'La ira de Poseidón', wizard: 'El mago y los 3 vasos' };
+const ORDER = ['slime', 'swap', 'agents', 'star', 'cat', 'cans', 'chicken', 'hades', 'lucky', 'poseidon', 'wizard'];
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 let busy = false;
 const W = () => fr.contentWindow;
@@ -70,7 +72,7 @@ async function ready() {
 async function autoClick() {
   // waits on the event screens and presses the buttons after a moment, so you can read them
   const seen = {};
-  const plan = [['[data-ev=spin]', 3000, null], ['[data-ev=ok]', 4000, null], ['[data-ev=r]', 2500, 'last'], ['[data-ev=w]', 3000, 'first']];
+  const plan = [['[data-ev=cup]:not(:disabled)', 2500, null], ['[data-ev=spin]', 3000, null], ['[data-ev=ok]', 4000, null], ['[data-ev=r]', 2500, 'last'], ['[data-ev=w]', 3000, 'first']];
   while (busy) {
     for (const [sel, dwell, pick] of plan) {
       const els = doc().querySelectorAll(sel);

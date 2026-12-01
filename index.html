@@ -185,6 +185,9 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 .gmk{position:absolute;inset:0;pointer-events:none}
 .mk-slime{position:absolute;left:8%;right:8%;bottom:4%;height:42%;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 35% 35%,#C8FF9A,#59E83A 45%,#2BA51A);border:2px solid #1E5A10;opacity:.93;animation:slimeIn .5s cubic-bezier(.2,1.6,.5,1)}
 @keyframes slimeIn{from{transform:scale(0)}}
+.mk-water{position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(170deg,rgba(255,255,255,.35) 0 3px,transparent 3px 10px),linear-gradient(rgba(46,134,222,.55),rgba(14,90,170,.85));border:2px solid #7FE3EA;animation:waterIn .6s ease-out,waterBob 2s ease-in-out infinite}
+@keyframes waterIn{from{clip-path:inset(100% 0 0 0)}}
+@keyframes waterBob{50%{filter:brightness(1.2)}}
 .mk-can{position:absolute;right:4%;top:4%;width:30%;height:46%;border-radius:4px;background:linear-gradient(90deg,#2BD96B,#B6FF3D,#2BD96B);border:2px solid #1E2A4A;display:flex;align-items:center;justify-content:center;font-size:clamp(8px,1vw,14px);animation:canBob 1.2s ease-in-out infinite}
 @keyframes canBob{50%{transform:translateY(-4px) rotate(8deg)}}
 #gfx2{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
@@ -301,7 +304,7 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 </div>
 <div class="fx" id="fx" aria-hidden="true"></div>
 <script>
-const VER = '20261130f'; // change this (and version.json) when the game files change, so browsers load the new ones
+const VER = '20261130h'; // change this (and version.json) when the game files change, so browsers load the new ones
 (function () { try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (!j || !j.v || j.v === VER) return; const u = new URL(location.href); if (u.searchParams.get('v') === j.v) return; u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
 const TOPIC = 'so-or-such-class-r7w3t9';
 const NTFY = 'https://ntfy.sh/' + TOPIC;
@@ -542,7 +545,7 @@ const GT = 'SQQIEQBQEIQEQMIEQEQBQEIQEMQIQEBQEIQMQEIQ'.split('');
 const NT = GT.length;
 let W3 = null;
 const HAS_GL = (() => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
-const G = { mgOn: true, round: 1, mgPlayed: [], slime: [], cans: [], cat: null, turnNo: 0, lastEv: null, mode: HAS_GL ? '3d' : '2d', phase: 'setup', players: [{ name: 'Team 1', pts: 0, prog: 0 }, { name: 'Team 2', pts: 0, prog: 0 }, { name: 'Team 3', pts: 0, prog: 0 }], turn: 0, busy: false, qbag: [], ibag: [], winner: null, msg: '', cur: null };
+const G = { mgOn: true, round: 1, mgPlayed: [], slime: [], cans: [], water: [], cat: null, turnNo: 0, lastEv: null, mode: HAS_GL ? '3d' : '2d', phase: 'setup', players: [{ name: 'Team 1', pts: 0, prog: 0 }, { name: 'Team 2', pts: 0, prog: 0 }, { name: 'Team 3', pts: 0, prog: 0 }], turn: 0, busy: false, qbag: [], ibag: [], winner: null, msg: '', cur: null };
 
 function alien(color, ant, mood = 'happy', size = 70) {
   const A = {
@@ -600,7 +603,7 @@ function vGame() {
     <div class="row" style="margin-top:18px"><button class="btn alt" data-g="add" ${G.players.length >= 6 ? 'disabled' : ''}>+ Add player</button><button class="btn alt" data-g="rm" ${G.players.length <= 2 ? 'disabled' : ''}>− Remove player</button><button class="btn" data-g="launch">Launch the game →</button></div>
     <label class="mgopt"><input type="checkbox" data-gmg ${G.mgOn ? 'checked' : ''}> <span><b>Mini-games</b> at the end of every round 🎮</span></label>
     <div class="card" style="margin-top:24px"><b>How to play</b>
-      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 robots say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li><b>Event</b> square ★: spin the event wheel! Slime rain, rock-paper-scissors duel, metro agents, star wish, a giant cat, energy cans, a chicken invasion, Hades’ evil deal or the golden lucky cat!</li><li><b>Mini-games</b>: when every team has played, one of <b>11 mini-games</b> starts (Asteroid Blaster, Robot Pop, Bug Hunter, Twin Planets, Password Door…). 1st place: +3 points and Boost +2. 2nd place: +1 point.</li><li>The first robot to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
+      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 robots say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li><b>Event</b> square ★: spin the event wheel! Slime rain, rock-paper-scissors duel, metro agents, star wish, a giant cat, energy cans, a chicken invasion, Hades’ evil deal, the golden lucky cat, Poseidon’s flood or the wizard’s 3 cups!</li><li><b>Mini-games</b>: when every team has played, one of <b>11 mini-games</b> starts (Asteroid Blaster, Robot Pop, Bug Hunter, Twin Planets, Password Door…). 1st place: +3 points and Boost +2. 2nd place: +1 point.</li><li>The first robot to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
   }
   if (G.mode === '3d') {
     const P3 = G.players[G.turn];
@@ -641,7 +644,7 @@ async function mount3d() {
     const ld = el.querySelector('.g3load'); if (ld) ld.remove();
     W3 = await m.create(el, { tiles: GT, players: G.players.map((p, i) => ({ color: GCOL[i], ant: ANT[i] })) });
     W3.placeAll(G.players.map(p => p.prog));
-    W3.setMarks(G.slime.map(s => s.t), G.cans); if (G.cat) W3.catOn();
+    W3.setMarks(G.slime.map(s => s.t), G.cans, G.water.map(s => s.t)); if (G.cat) W3.catOn();
   } catch (e) { console.error(e); G.mode = '2d'; render(); }
 }
 function gameMount() {
@@ -673,26 +676,35 @@ function refreshPanel() {
   const rb = document.getElementById('groll'); if (rb) rb.disabled = G.busy;
 }
 const onSlime = (prog) => prog < NT && G.slime.some(s => s.t === prog % NT);
+const onWater = (prog) => prog < NT && G.water.some(s => s.t === prog % NT);
+// Poseidon's water: with an odd roll you cannot cross it, so you stay before it
+const waterAhead = (prog) => G.lastRoll % 2 === 1 && onWater(prog + 1);
 async function moveBy(i, steps, sticky = false) {
   const p = G.players[i], dir = Math.sign(steps), tok = document.getElementById('gtok' + i);
-  G.stuck = false;
+  G.stuck = false; G.moved = 0;
   if (W3) {
     W3.focus(i);
-    for (let s = 0; s < Math.abs(steps); s++) { if (dir < 0 && p.prog <= 0) break; p.prog += dir; await W3.step(i, p.prog); refreshPanel(); if (p.prog >= NT) return true; if (sticky && dir > 0 && onSlime(p.prog) && s < Math.abs(steps) - 1) { G.stuck = true; break; } }
+    for (let s = 0; s < Math.abs(steps); s++) { if (dir < 0 && p.prog <= 0) break; if (sticky && dir > 0 && waterAhead(p.prog)) { G.stuck = 'water'; G.waterAt = (p.prog + 1) % NT; break; } p.prog += dir; G.moved++; await W3.step(i, p.prog); refreshPanel(); if (p.prog >= NT) return true; if (sticky && dir > 0 && s < Math.abs(steps) - 1 && onSlime(p.prog)) { G.stuck = true; break; } }
     return false;
   }
   for (let s = 0; s < Math.abs(steps); s++) {
     if (dir < 0 && p.prog <= 0) break;
-    p.prog += dir;
+    if (sticky && dir > 0 && waterAhead(p.prog)) { G.stuck = 'water'; G.waterAt = (p.prog + 1) % NT; break; }
+    p.prog += dir; G.moved++;
     placeTok(i); refreshPanel();
     if (tok) tok.animate([{ marginTop: '0px' }, { marginTop: '-18px' }, { marginTop: '0px' }], { duration: 260 });
     await sleep(280);
     if (p.prog >= NT) return true;
-    if (sticky && dir > 0 && onSlime(p.prog) && s < Math.abs(steps) - 1) { G.stuck = true; break; }
+    if (sticky && dir > 0 && s < Math.abs(steps) - 1 && onSlime(p.prog)) { G.stuck = true; break; }
   }
   return false;
 }
 async function stuckFx(i) {
+  if (G.stuck === 'water') {
+    setMsg(G.moved ? `🌊 <b>${esc(G.players[i].name)}</b> sacó número impar: se detiene antes del agua de Poseidón.` : `🌊 <b>${esc(G.players[i].name)}</b> sacó número impar y no puede cruzar el agua: ¡se queda donde está!`);
+    if (W3) await W3.waterBlock(i, G.waterAt); else { const tok = document.getElementById('gtok' + i); if (tok) tok.animate([{ marginLeft: '0' }, { marginLeft: '-8px' }, { marginLeft: '8px' }, { marginLeft: '0' }], { duration: 600 }); await sleep(700); }
+    await sleep(500); return;
+  }
   setMsg(`¡<b>${esc(G.players[i].name)}</b> se quedó pegado en el slime! 🟢`);
   if (W3) await W3.splat(i); else { const tok = document.getElementById('gtok' + i); if (tok) tok.animate([{ transform: tok.style.transform + ' scale(1.2,.7)' }, { transform: tok.style.transform }], { duration: 500 }); await sleep(500); }
   await sleep(500);
@@ -711,6 +723,7 @@ async function roll() {
   setMsg(`<b>${esc(P.name)}</b> rolled a <b>${n}</b>!`);
   if (await moveBy(G.turn, n, true)) return win(G.turn);
   if (G.stuck) await stuckFx(G.turn);
+  if (G.stuck === 'water' && !G.moved) { await sleep(300); return nextTurn(); }
   await sleep(250);
   landOn(GT[P.prog % NT]);
 }
@@ -725,6 +738,7 @@ async function landOn(t) {
     const w = await moveBy(G.turn, 1, true); if (W3) W3.trail(G.turn, false);
     if (w) return win(G.turn);
     if (G.stuck) await stuckFx(G.turn);
+    if (G.stuck === 'water' && !G.moved) { await sleep(300); return nextTurn(); }
     await sleep(300);
     return landOn(GT[P.prog % NT]);
   }
@@ -737,7 +751,7 @@ async function landOn(t) {
   await sleep(700); nextTurn();
 }
 /* ===== EVENTS ===== */
-function syncMarks() { if (W3) W3.setMarks(G.slime.map(s => s.t), G.cans); drawMarks(); }
+function syncMarks() { if (W3) W3.setMarks(G.slime.map(s => s.t), G.cans, G.water.map(s => s.t)); drawMarks(); }
 const CAT_SVG = `<svg viewBox="0 0 120 100" width="100%"><ellipse cx="60" cy="64" rx="44" ry="30" fill="#9EA3B5" stroke="#1E2A4A" stroke-width="3"/><ellipse cx="60" cy="70" rx="28" ry="18" fill="#EEF0F5"/><path d="M100 60 q18 -6 12 -30" stroke="#9EA3B5" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="34" cy="38" r="22" fill="#9EA3B5" stroke="#1E2A4A" stroke-width="3"/><path d="M16 26 L18 6 L32 18 Z M38 17 L50 6 L52 26 Z" fill="#9EA3B5" stroke="#1E2A4A" stroke-width="3" stroke-linejoin="round"/><path d="M26 36 q3 -3 6 0 M38 36 q3 -3 6 0" stroke="#1E2A4A" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="35" cy="44" r="2.5" fill="#FF9EB0"/><path d="M14 44 h12 M14 49 h12 M44 44 h12 M44 49 h12" stroke="#1E2A4A" stroke-width="1.2"/><rect x="28" y="86" width="12" height="10" rx="5" fill="#EEF0F5" stroke="#1E2A4A" stroke-width="2"/><rect x="76" y="86" width="12" height="10" rx="5" fill="#EEF0F5" stroke="#1E2A4A" stroke-width="2"/></svg>`;
 const LUCKY_SVG = `<svg viewBox="0 0 160 190" width="100%"><defs><linearGradient id="lkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".45" stop-color="#F4C64F"/><stop offset="1" stop-color="#B9861F"/></linearGradient><radialGradient id="lkRay"><stop offset="0" stop-color="#FFE08A" stop-opacity=".8"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient></defs>
 <circle cx="80" cy="95" r="80" fill="url(#lkRay)"/>
@@ -761,7 +775,7 @@ const LUCKY_SVG = `<svg viewBox="0 0 160 190" width="100%"><defs><linearGradient
 const CHICK_SVG = `<svg viewBox="0 0 60 60" width="100%"><ellipse cx="30" cy="36" rx="18" ry="15" fill="#FFFDF5" stroke="#1E2A4A" stroke-width="2.5"/><circle cx="40" cy="20" r="10" fill="#FFFDF5" stroke="#1E2A4A" stroke-width="2.5"/><path d="M36 10 q2 -7 5 -1 q3 -6 5 1" fill="#E23B3B" stroke="#1E2A4A" stroke-width="1.5"/><path d="M49 20 l7 3 -7 3z" fill="#F5B829" stroke="#1E2A4A" stroke-width="1.5"/><circle cx="43" cy="18" r="2" fill="#1E2A4A"/><path d="M24 50 v8 M34 50 v8" stroke="#F5B829" stroke-width="3"/></svg>`;
 const CAR_SVG = `<svg viewBox="0 0 120 64" width="100%"><rect x="6" y="26" width="108" height="26" rx="8" fill="#F4F6FA" stroke="#1E2A4A" stroke-width="3"/><rect x="6" y="36" width="108" height="7" fill="#1F4FB8"/><path d="M30 26 L40 10 H78 L90 26 Z" fill="#1B2B4A" stroke="#1E2A4A" stroke-width="3"/><rect x="48" y="2" width="11" height="8" rx="2" fill="#FF2A2A"/><rect x="60" y="2" width="11" height="8" rx="2" fill="#2A6BFF"/><circle cx="30" cy="54" r="9" fill="#20242C"/><circle cx="90" cy="54" r="9" fill="#20242C"/></svg>`;
 function drawMarks() {
-  GT.forEach((_, i) => { const m = document.getElementById('gmk' + i); if (!m) return; const sl = G.slime.some(s => s.t === i), cn = G.cans.includes(i); m.innerHTML = (sl ? '<span class="mk-slime"></span>' : '') + (cn ? '<span class="mk-can">⚡</span>' : ''); });
+  GT.forEach((_, i) => { const m = document.getElementById('gmk' + i); if (!m) return; const sl = G.slime.some(s => s.t === i), cn = G.cans.includes(i), wt = G.water.some(s => s.t === i); m.innerHTML = (wt ? '<span class="mk-water"></span>' : '') + (sl ? '<span class="mk-slime"></span>' : '') + (cn ? '<span class="mk-can">⚡</span>' : ''); });
   const fx = document.getElementById('gfx2'); if (!fx) return;
   let c = document.getElementById('g2cat');
   if (G.cat && !c) { c = document.createElement('div'); c.id = 'g2cat'; c.className = 'fx2'; c.style.width = '13%'; c.innerHTML = CAT_SVG; fx.appendChild(c);
@@ -784,7 +798,7 @@ function freeTiles(n) {
 async function openEvent() {
   const P = G.players[G.turn], me = G.turn;
   const progs = G.players.map(p => p.prog), minP = Math.min(...progs), maxP = Math.max(...progs);
-  let avail = ['slime', 'swap', 'agents', 'cat', 'cans', 'chicken', 'hades'];
+  let avail = ['slime', 'swap', 'agents', 'cat', 'cans', 'chicken', 'hades', 'poseidon', 'wizard'];
   if (new Set(progs).size > 1) avail.push('lucky');
   if (P.prog === minP && maxP - minP >= 2) avail.push('star');
   let pool = avail.filter(e => e !== G.lastEv); if (!pool.length) pool = avail;
@@ -890,6 +904,40 @@ async function openEvent() {
       if (W3) await W3.hadesOut();
     }
   }
+  if (ev === 'poseidon') {
+    const tiles = [...new Set(G.players.filter(p => p.prog + 1 < NT).map(p => (p.prog + 1) % NT))].filter(t => t !== 0);
+    G.water.push(...tiles.map(t => ({ t, exp: G.turnNo + G.players.length })));
+    setMsg('🔱 ¡<b>Poseidón</b> puso agua enfrente de cada jugador! Para cruzarla necesitas número <b>par</b>.');
+    if (W3) await W3.poseidonIn(tiles);
+    else { const fx = document.getElementById('gfx2'); const wv = document.createElement('div'); wv.className = 'fx2'; wv.style.cssText = 'width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(46,134,222,.75) 40%,rgba(255,255,255,.8) 50%,transparent 60%)'; fx.appendChild(wv);
+      await wv.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(100%)' }], { duration: 1400, easing: 'ease-in-out' }).finished; wv.remove(); drawMarks(); await sleep(600); }
+  }
+  if (ev === 'wizard') {
+    setMsg(`🧙 ¡Apareció un <b>mago</b> con 3 vasos para <b>${esc(P.name)}</b>!`);
+    if (W3) await W3.wizardIn(me);
+    const res = await EV.cupsGame(P.name);
+    if (res === 'prize') {
+      setMsg(`🧙 🎁 ¡<b>${esc(P.name)}</b> encontró el premio! Avanza 2.`);
+      if (W3) await W3.wizardCast([me], true); else confetti(25);
+      if (W3) W3.trail(me, true); const w = await moveBy(me, 2); if (W3) W3.trail(me, false);
+      if (W3) await W3.wizardOut();
+      if (w) return win(me);
+    } else if (res === 'bad') {
+      setMsg(`🧙 💀 ¡Castigo! <b>${esc(P.name)}</b> retrocede 2.`);
+      if (W3) await W3.wizardCast([me], false);
+      dizzy(me, true); await moveBy(me, -2); await sleep(400); dizzy(me, false);
+      if (W3) await W3.wizardOut();
+    } else {
+      const r = await EV.chooseRival(pl(), me, alien, 'EL MAGO · CASTIGO DOBLE', '¿Quién retrocede 2 contigo?');
+      const R = G.players[r];
+      setMsg(`🧙 💀💀 ¡Castigo doble! <b>${esc(P.name)}</b> y <b>${esc(R.name)}</b> retroceden 2.`);
+      if (W3) await W3.wizardCast([me, r], false);
+      dizzy(me, true); dizzy(r, true);
+      await moveBy(me, -2); await sleep(300); await moveBy(r, -2); await sleep(400);
+      dizzy(me, false); dizzy(r, false);
+      if (W3) await W3.wizardOut();
+    }
+  }
   if (ev === 'lucky') {
     setMsg('🐱 ¡Apareció el <b>gato dorado</b> de la suerte!');
     let lk = null;
@@ -945,7 +993,8 @@ async function nextTurn() {
   G.turn = (G.turn + 1) % G.players.length; G.busy = false;
   G.turnNo++;
   const s0 = G.slime.length; G.slime = G.slime.filter(s => s.exp > G.turnNo);
-  if (G.slime.length !== s0) syncMarks();
+  const w0 = G.water.length; G.water = G.water.filter(s => s.exp > G.turnNo);
+  if (G.slime.length !== s0 || G.water.length !== w0) syncMarks();
   if (G.cat && G.cat.exp <= G.turnNo) { G.cat = null; if (W3) W3.catOff(); drawMarks(); } refreshPanel(); if (W3) W3.focus(G.turn); setMsg(`<b>${esc(G.players[G.turn].name)}</b>, it’s your turn. Roll the die!`); }
 function modal(h) { const m = document.getElementById('gmodal'); m.innerHTML = `<div class="gm-box">${h}</div>`; m.hidden = false; return m; }
 function closeModal() { const m = document.getElementById('gmodal'); if (m) { m.hidden = true; m.innerHTML = ''; } }
@@ -1073,7 +1122,7 @@ function gameClick(b) {
   if (a === 'rm' && G.players.length > 2) { G.players.pop(); return render(); }
   if (a === 'launch' || a === 'again') {
     G.players.forEach(p => { p.pts = 0; p.prog = 0; p.name = (p.name || '').trim() || 'Team'; });
-    Object.assign(G, { phase: 'play', round: 1, mgPlayed: [], slime: [], cans: [], cat: null, turnNo: 0, lastEv: null, turn: 0, busy: false, winner: null, msg: '', cur: null, lastRoll: 1 });
+    Object.assign(G, { phase: 'play', round: 1, mgPlayed: [], slime: [], cans: [], water: [], cat: null, turnNo: 0, lastEv: null, turn: 0, busy: false, winner: null, msg: '', cur: null, lastRoll: 1 });
     render(); return;
   }
   if (a === 'setup') { G.phase = 'setup'; render(); return; }

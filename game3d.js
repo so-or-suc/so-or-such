@@ -330,6 +330,112 @@ function makeLuckyCat(env) {
   return g;
 }
 
+function makePoseidon(env) {
+  // original design of the sea god from Greek myth: white beard, gold crown, teal robe, golden trident
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const skin = std('#C99B7A', { roughness: .6 }), robe = std('#127C8C', { roughness: .65, side: THREE.DoubleSide }), robe2 = std('#0B5563', { roughness: .7 });
+  const hair = std('#E4F3F5', { roughness: .85 }), gold = goldMat(env), ink = std('#0B2233');
+  body.add(new THREE.Mesh(new THREE.LatheGeometry(V2([[0, 0], [1.15, 0], [1.08, .8], [.92, 1.6], [.78, 2.2], [0, 2.25]]), 40), robe));
+  for (let k = 0; k < 3; k++) { const wv = new THREE.Mesh(new THREE.TorusGeometry(1.1 - k * .12, .05, 6, 40), std('#7FE3EA', { roughness: .3 })); wv.rotation.x = Math.PI / 2; wv.position.y = .2 + k * .55; body.add(wv); }
+  const belt = new THREE.Mesh(new THREE.TorusGeometry(.8, .08, 8, 36), gold); belt.rotation.x = Math.PI / 2; belt.position.y = 2.15; body.add(belt);
+  const torso = new THREE.Mesh(new THREE.SphereGeometry(.85, 28, 20), skin); torso.scale.set(1.15, 1.2, .78); torso.position.y = 2.95; body.add(torso);
+  const sash = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-.85, 3.6, .1), new THREE.Vector3(-.2, 3.1, .68), new THREE.Vector3(.5, 2.5, .62), new THREE.Vector3(.85, 2.2, .1)]), 30, .17, 10), robe2); body.add(sash);
+  [-1, 1].forEach(sd => { const sh = new THREE.Mesh(new THREE.SphereGeometry(.42, 18, 14), skin); sh.position.set(sd * .92, 3.4, 0); body.add(sh); });
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(.5, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), gold); shell.position.set(-.95, 3.5, 0); shell.rotation.z = .5; body.add(shell);
+  for (let k = 0; k < 5; k++) { const rb = new THREE.Mesh(new THREE.TorusGeometry(.5, .025, 4, 16, Math.PI / 2), gold); rb.position.copy(shell.position); rb.rotation.set(0, (k - 2) * .35, .5 + Math.PI / 4); body.add(rb); }
+  const head = new THREE.Group(); head.position.y = 4.1; body.add(head);
+  const hs = new THREE.Mesh(new THREE.SphereGeometry(.5, 24, 18), skin); hs.scale.set(1, 1.1, 1); head.add(hs);
+  const back = new THREE.Mesh(new THREE.SphereGeometry(.56, 20, 16), hair); back.position.set(0, .05, -.12); back.scale.set(1.05, 1.08, 1); head.add(back);
+  [-1, 1].forEach(sd => { const ew = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), std('#ffffff')); ew.position.set(sd * .18, .08, .43); head.add(ew);
+    const pu = new THREE.Mesh(new THREE.SphereGeometry(.05, 8, 6), std('#0B6F8C')); pu.position.set(sd * .18, .08, .51); head.add(pu);
+    const br = new THREE.Mesh(new THREE.BoxGeometry(.22, .06, .07), hair); br.position.set(sd * .19, .22, .45); br.rotation.z = sd * -.25; head.add(br);
+    const mu = new THREE.Mesh(new THREE.CapsuleGeometry ? new THREE.CapsuleGeometry(.06, .22, 4, 8) : new THREE.CylinderGeometry(.06, .06, .3, 8), hair); mu.position.set(sd * .14, -.17, .44); mu.rotation.z = sd * 1.1; head.add(mu); });
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(.07, .2, 8), skin); nose.rotation.x = Math.PI / 2; nose.position.set(0, -.02, .53); head.add(nose);
+  const beard = new THREE.Mesh(new THREE.ConeGeometry(.5, 1.25, 20), hair); beard.rotation.x = Math.PI; beard.position.set(0, -.75, .22); head.add(beard);
+  for (let k = 0; k < 9; k++) { const cu = new THREE.Mesh(new THREE.SphereGeometry(.15, 10, 8), hair); cu.position.set(Math.sin(k) * .35, -.35 - (k % 3) * .3, .38 + Math.cos(k) * .08); head.add(cu); }
+  const crown = new THREE.Group(); crown.position.y = .42; head.add(crown);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(.48, .06, 8, 32), gold); band.rotation.x = Math.PI / 2; crown.add(band);
+  for (let k = 0; k < 7; k++) { const an = (k - 3) * .38, h = k === 3 ? .7 : .45 - Math.abs(k - 3) * .04; const sp = new THREE.Mesh(new THREE.ConeGeometry(.08, h, 6), gold); sp.position.set(Math.sin(an) * .48, h / 2, Math.cos(an) * .48); crown.add(sp); }
+  const cg = new THREE.Mesh(new THREE.OctahedronGeometry(.09), new THREE.MeshStandardMaterial({ color: '#4FE3F0', emissive: '#1FB5C8', emissiveIntensity: 1.8 })); cg.position.set(0, .05, .52); crown.add(cg);
+  function arm(sd) {
+    const sh = new THREE.Group(); sh.position.set(sd * .98, 3.35, 0); body.add(sh);
+    const up = capsule(.22, .7, skin); up.position.y = -.5; sh.add(up);
+    const bc = new THREE.Mesh(new THREE.TorusGeometry(.24, .05, 6, 16), gold); bc.rotation.x = Math.PI / 2; bc.position.y = -.25; sh.add(bc);
+    const el = new THREE.Group(); el.position.y = -1.0; sh.add(el);
+    const lo = capsule(.19, .6, skin); lo.position.y = -.42; el.add(lo);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(.21, 12, 10), skin); hand.position.y = -.88; el.add(hand);
+    sh.rotation.z = sd * .2;
+    return { sh, el, hand };
+  }
+  const armL = arm(-1), armR = arm(1);
+  armR.el.rotation.x = -1.1;
+  const tri = new THREE.Group(); tri.position.set(0, -.88, 0); armR.el.add(tri); tri.rotation.x = 1.1;
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.055, .065, 5.2, 10), gold); shaft.position.y = .9; tri.add(shaft);
+  const fork = new THREE.Mesh(new THREE.BoxGeometry(.9, .1, .1), gold); fork.position.y = 3.5; tri.add(fork);
+  const prong = (x, h) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, h, 8), gold); p.position.set(x, 3.5 + h / 2, 0); tri.add(p); const t = new THREE.Mesh(new THREE.ConeGeometry(.1, .32, 8), gold); t.position.set(x, 3.5 + h + .15, 0); tri.add(t);
+    const bb = new THREE.Mesh(new THREE.ConeGeometry(.05, .18, 6), gold); bb.position.set(x + (x ? Math.sign(x) * .08 : .08), 3.5 + h - .05, 0); bb.rotation.z = -(x ? Math.sign(x) : 1) * 2.4; tri.add(bb); return t; };
+  prong(-.42, .7); const tip = prong(0, 1.0); prong(.42, .7);
+  const tg = new THREE.Mesh(new THREE.OctahedronGeometry(.13), new THREE.MeshStandardMaterial({ color: '#4FE3F0', emissive: '#1FB5C8', emissiveIntensity: 2.2 })); tg.position.y = 3.35; tri.add(tg);
+  const tl = new THREE.PointLight('#4FE3F0', 5, 6); tl.position.y = 3.6; tri.add(tl);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  g.userData = { body, head, armL, armR, tri, tip, tl, rest: { l: armL.sh.rotation.clone(), r: armR.sh.rotation.clone() } };
+  return g;
+}
+function makeWizard(env) {
+  // original friendly wizard: star-patterned robe, pointy hat with moon, long beard, staff with a crystal
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const robe = std('#4B2A8C', { roughness: .8, side: THREE.DoubleSide }), robe2 = std('#36206A', { roughness: .8, side: THREE.DoubleSide }), skin = std('#F0C9A6', { roughness: .6 }), beardM = std('#F4F4F8', { roughness: .9 }), gold = goldMat(env, '#E8C25A'), wood = std('#6B4426', { roughness: .85 });
+  body.add(new THREE.Mesh(new THREE.LatheGeometry(V2([[0, 0], [1.15, 0], [1.05, .6], [.85, 1.5], [.68, 2.3], [.55, 2.75], [0, 2.8]]), 40), robe));
+  const starShape = new THREE.Shape(); for (let k = 0; k < 10; k++) { const r = k % 2 ? .06 : .15, an = k / 10 * Math.PI * 2 - Math.PI / 2; const x = Math.cos(an) * r, y = Math.sin(an) * r; k ? starShape.lineTo(x, y) : starShape.moveTo(x, y); }
+  const starG = new THREE.ShapeGeometry(starShape), starM = new THREE.MeshStandardMaterial({ color: '#FFD54F', emissive: '#a07a10', emissiveIntensity: .5, side: THREE.DoubleSide });
+  const prof = (y) => 1.15 - (y / 2.8) * .62;
+  for (let k = 0; k < 16; k++) { const y = .25 + (k % 5) * .48, an = k * 2.399; const r = prof(y) + .02; const st = new THREE.Mesh(starG, starM); st.position.set(Math.sin(an) * r, y, Math.cos(an) * r); st.lookAt(Math.sin(an) * 5, y, Math.cos(an) * 5); body.add(st); }
+  const belt = new THREE.Mesh(new THREE.TorusGeometry(.8, .06, 8, 36), gold); belt.rotation.x = Math.PI / 2; belt.position.y = 1.65; body.add(belt);
+  const head = new THREE.Group(); head.position.y = 3.15; body.add(head);
+  const hs = new THREE.Mesh(new THREE.SphereGeometry(.45, 24, 18), skin); head.add(hs);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 10), std('#E8A989')); nose.scale.set(1, .9, 1.2); nose.position.set(0, -.02, .45); head.add(nose);
+  [-1, 1].forEach(sd => { const ey = new THREE.Mesh(new THREE.SphereGeometry(.05, 10, 8), std('#1E2A4A')); ey.position.set(sd * .16, .1, .4); head.add(ey);
+    const br = new THREE.Mesh(new THREE.BoxGeometry(.2, .07, .08), beardM); br.position.set(sd * .17, .22, .4); br.rotation.z = sd * .2; head.add(br);
+    const mu = new THREE.Mesh(new THREE.SphereGeometry(.14, 12, 10), beardM); mu.scale.set(1.5, .55, .7); mu.position.set(sd * .14, -.16, .4); mu.rotation.z = sd * -.3; head.add(mu); });
+  const beard = new THREE.Mesh(new THREE.LatheGeometry(V2([[.42, 0], [.45, -.4], [.36, -.9], [.2, -1.4], [.02, -1.75]]), 24, -1.4, 2.8), beardM); beard.position.set(0, -.12, .05); head.add(beard);
+  const hat = new THREE.Group(); hat.position.y = .3; head.add(hat);
+  const brim = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, .06, 40), robe2); hat.add(brim);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(.62, 1.5, 32), robe); cone.position.y = .75; hat.add(cone);
+  const tipG = new THREE.Group(); tipG.position.y = 1.45; hat.add(tipG);
+  const tipc = new THREE.Mesh(new THREE.ConeGeometry(.17, .6, 16), robe); tipc.position.set(.12, .2, 0); tipc.rotation.z = -.7; tipG.add(tipc);
+  const hb = new THREE.Mesh(new THREE.TorusGeometry(.58, .05, 8, 32), gold); hb.rotation.x = Math.PI / 2; hb.position.y = .12; hat.add(hb);
+  const moonS = new THREE.Shape(); moonS.absarc(0, 0, .22, Math.PI * .3, Math.PI * 1.7, false); moonS.absarc(.1, 0, .17, Math.PI * 1.6, Math.PI * .4, true);
+  const moon = new THREE.Mesh(new THREE.ShapeGeometry(moonS), starM); moon.position.set(0, .6, .48); moon.rotation.x = -.38; hat.add(moon);
+  [[.3, .35], [-.28, .5], [.05, 1.0]].forEach(([x, y]) => { const st = new THREE.Mesh(starG, starM); st.scale.setScalar(.7); st.position.set(x, y, .62 - y * .38); st.rotation.x = -.38; hat.add(st); });
+  function arm(sd) { const sh = new THREE.Group(); sh.position.set(sd * .7, 2.55, 0); body.add(sh);
+    sh.add(new THREE.Mesh(new THREE.LatheGeometry(V2([[.17, 0], [.22, -.4], [.32, -.85], [.42, -1.1], [.3, -1.12]]), 16), robe2));
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(.15, 12, 10), skin); hand.position.y = -1.22; sh.add(hand); sh.rotation.z = sd * .3; sh.rotation.x = -.2; return { sh, hand }; }
+  const armL = arm(-1), armR = arm(1);
+  const staff = new THREE.Group(); staff.position.set(0, -1.22, .05); armR.sh.add(staff); staff.rotation.z = -.3;
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, 4.2, 8), wood); st.position.y = .7; staff.add(st);
+  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(.16, .045, 48, 8, 2, 3), wood); knot.position.y = 2.85; staff.add(knot);
+  const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(.22), new THREE.MeshStandardMaterial({ color: '#7FE3FF', emissive: '#2BB8FF', emissiveIntensity: 2.2, transparent: true, opacity: .9 })); crystal.position.y = 3.15; crystal.scale.y = 1.5; staff.add(crystal);
+  const light = new THREE.PointLight('#7FE3FF', 5, 6); light.position.y = 3.15; staff.add(light);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  g.userData = { body, head, hat, tipG, armL, armR, staff, crystal, light, rest: { l: armL.sh.rotation.clone(), r: armR.sh.rotation.clone() } };
+  return g;
+}
+function makeWhirl() {
+  const g = new THREE.Group();
+  const tex = canvasTex(256, 256, (c) => { c.translate(128, 128); c.fillStyle = '#062A44'; c.beginPath(); c.arc(0, 0, 128, 0, Math.PI * 2); c.fill(); for (let k = 0; k < 6; k++) { c.rotate(Math.PI / 3); c.beginPath(); for (let t = 0; t < 1; t += .01) { const r = t * 124, a = t * 6; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.strokeStyle = k % 2 ? 'rgba(127,227,234,.95)' : 'rgba(255,255,255,.7)'; c.lineWidth = 9; c.stroke(); } });
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(3.2, 48), new THREE.MeshBasicMaterial({ map: tex, transparent: true })); disc.rotation.x = -Math.PI / 2; disc.position.y = .1; g.add(disc);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.25, .16, 10, 56), std('#E8FBFF', { roughness: .3 })); ring.rotation.x = Math.PI / 2; ring.position.y = .12; g.add(ring);
+  const light = new THREE.PointLight('#4FE3F0', 25, 14); light.position.y = 2; g.add(light);
+  g.userData = { disc };
+  return g;
+}
+function makeWater(tex) {
+  const g = new THREE.Group();
+  const box = new THREE.Mesh(new THREE.BoxGeometry(2.14, .3, 2.14), new THREE.MeshStandardMaterial({ color: '#2E86DE', transparent: true, opacity: .74, roughness: .08, metalness: .1, emissive: '#0a3a6a', emissiveIntensity: .45 })); box.position.y = .15; g.add(box);
+  const top = new THREE.Mesh(new THREE.PlaneGeometry(2.14, 2.14), new THREE.MeshBasicMaterial({ map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); top.rotation.x = -Math.PI / 2; top.position.y = .31; g.add(top);
+  return g;
+}
+
 export async function create(container, opts) {
   const R = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   R.setPixelRatio(Math.min(1.75, window.devicePixelRatio || 1));
@@ -426,7 +532,10 @@ export async function create(container, opts) {
   let stage = null, bubbleEls = null;
 
   // events: slime, cans, cat, car
-  const slimeM = new Map(), canM = new Map();
+  const slimeM = new Map(), canM = new Map(), waterM = new Map();
+  const waveTex = canvasTex(128, 128, (c) => { c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 4; for (let y = 10; y < 128; y += 26) { c.beginPath(); for (let x = 0; x <= 128; x += 4) c.lineTo(x, y + Math.sin(x / 128 * Math.PI * 4) * 5); c.stroke(); } });
+  waveTex.wrapS = waveTex.wrapT = THREE.RepeatWrapping;
+  let poseidon = null, whirl = null, wizard = null;
   let cat = null, catT = 0, carObj = null, hades = null, portal = null, lucky = null, luckyRays = null;
   const CAT_PATH = (t) => new THREE.Vector3(Math.cos(t) * 8.6, 0, Math.sin(t) * 6.2);
   // resize + loop
@@ -452,6 +561,13 @@ export async function create(container, opts) {
     title.position.y = 2.4 + Math.sin(T * 1.6) * .15; ringH.rotation.z = T * .8; planet1.rotation.y = T * .04; planet2.rotation.y = -T * .06; ring.rotation.z = T * .02;
     if (alarmOn) { alarm.intensity = 40 + Math.sin(T * 10) * 30; alarmBulb.material.color.setHSL(0, 1, .45 + Math.sin(T * 10) * .15); floorRing.material.color.setHSL(.97, 1, .5 + Math.sin(T * 10) * .1); } else alarm.intensity = 0;
     if (stage) stage.bots.forEach((b, i) => { if (!b.monster.visible) b.bot.rotation.y = Math.sin(T * 2 + i) * .15; else b.monster.scale.setScalar(b.mScale * (1 + Math.sin(T * 8 + i) * .04)); });
+    waveTex.offset.x += dt * .12; waveTex.offset.y += dt * .05;
+    waterM.forEach((w, t) => { w.position.y = Math.sin(T * 2 + t) * .04; });
+    if (whirl) whirl.userData.disc.rotation.z -= dt * 2.5;
+    if (poseidon) { const u = poseidon.userData; u.body.position.y = Math.sin(T * 1.4) * .1; u.head.rotation.y = Math.sin(T * .7) * .15; u.tl.intensity = 4 + Math.sin(T * 6) * 1.5;
+      if (Math.random() < .5) emit(poseidon.position.clone().add(new THREE.Vector3((Math.random() - .5) * 2.4, .2, (Math.random() - .5) * 2.4)), { color: Math.random() < .5 ? '#7FE3EA' : '#ffffff', size: .4, life: .8, speed: 1.5, gravity: 4 }); }
+    if (wizard) { const u = wizard.userData; u.body.position.y = Math.sin(T * 1.8) * .06; u.tipG.rotation.z = Math.sin(T * 2.2) * .25; u.crystal.rotation.y += dt * 1.5; u.light.intensity = 4 + Math.sin(T * 5) * 1.5;
+      if (Math.random() < .5) { const an = T * 3; const c = u.crystal.getWorldPosition(new THREE.Vector3()); emit(c.add(new THREE.Vector3(Math.cos(an) * .5, Math.sin(an * 1.3) * .3, Math.sin(an) * .5)), { star: Math.random() < .4, color: Math.random() < .5 ? '#7FE3FF' : '#FFD54F', size: .3, life: .6, speed: .2 }); } }
     canM.forEach((c, t) => { c.rotation.y += dt * 1.6; c.position.y = .2 + Math.sin(T * 3 + t) * .12; });
     slimeM.forEach((s) => s.userData.bubbles.forEach((b, k) => { const f = (T * .8 + k / 3) % 1; b.position.y = .1 + f * .35; b.scale.setScalar(1 - f * .6); }));
     if (cat && cat.userData.walking) { catT += dt * .16; const p = CAT_PATH(catT), q = CAT_PATH(catT + .02); cat.position.set(p.x, .2 + Math.abs(Math.sin(T * 5)) * .12, p.z); cat.rotation.y = Math.atan2(q.x - p.x, q.z - p.z); cat.rotation.z = Math.sin(T * 5) * .06;
@@ -596,7 +712,9 @@ export async function create(container, opts) {
       for (let f = 0; f < 6; f++) { burst(new THREE.Vector3((Math.random() - .5) * 16, 10 + Math.random() * 6, (Math.random() - .5) * 8), [['#FFD54F', '#FF8A90'], ['#7FE3EA', '#ffffff'], ['#7FFF9E', '#FFD54F']][f % 3], 70, 9, .6, 1.6, 2); await wait(.25); }
       overview();
     },
-    setMarks(slime, cans) {
+    setMarks(slime, cans, water = []) {
+      [...waterM.keys()].forEach(t => { if (!water.includes(t)) { const m = waterM.get(t); waterM.delete(t); burst(m.position.clone().add(new THREE.Vector3(0, .3, 0)), ['#7FE3EA', '#ffffff'], 10, 2, .35, .5, 2); tween(.6, (e) => m.scale.set(1, 1 - e, 1), ease.inOut).then(() => scene.remove(m)); } });
+      water.forEach(t => { if (!waterM.has(t)) { const m = makeWater(waveTex); m.position.copy(tilePos(t)); scene.add(m); waterM.set(t, m); } });
       [...slimeM.keys()].forEach(t => { if (!slime.includes(t)) { const m = slimeM.get(t); slimeM.delete(t); tween(.35, (e) => m.scale.setScalar(1 - e), ease.inOut).then(() => scene.remove(m)); } });
       slime.forEach(t => { if (!slimeM.has(t)) { const m = makeSlime(); m.position.copy(tilePos(t)).add(new THREE.Vector3(0, .2, 0)); scene.add(m); slimeM.set(t, m); } });
       [...canM.keys()].forEach(t => { if (!cans.includes(t)) { scene.remove(canM.get(t)); canM.delete(t); } });
@@ -771,6 +889,68 @@ export async function create(container, opts) {
       await tween(.9, (e) => { u.cat.position.y = .55 + e * 6; u.cat.rotation.y = e * Math.PI * 5; u.cat.scale.setScalar(1 - e); u.cushion.scale.setScalar(1 - e); if (rays) rays.material.opacity = .75 * (1 - e); emit(new THREE.Vector3(0, 1 + e * 9, .3), { star: true, color: '#FFE08A', size: .5, life: .8, speed: 2 }); }, ease.in || ease.inOut);
       scene.remove(c); if (rays) scene.remove(rays); if (lucky === c) { lucky = null; luckyRays = null; title.visible = true; }
     },
+    async poseidonIn(tiles) {
+      overview(); title.visible = false;
+      whirl = makeWhirl(); whirl.position.set(0, 0, .3); whirl.scale.setScalar(.01); scene.add(whirl);
+      await tween(.7, (e) => whirl.scale.setScalar(e), ease.back);
+      poseidon = makePoseidon(envTex); poseidon.scale.setScalar(1.45); poseidon.position.set(0, -8, .3); scene.add(poseidon);
+      const u = poseidon.userData;
+      await tween(2, (e) => { poseidon.position.y = -8 + 8 * e; poseidon.rotation.y = (1 - e) * Math.PI * 2; for (let k = 0; k < 4; k++) emit(new THREE.Vector3((Math.random() - .5) * 5, .3, .3 + (Math.random() - .5) * 5), { color: k % 2 ? '#7FE3EA' : '#ffffff', size: .7, life: 1, speed: 3, gravity: 5 }); }, ease.out);
+      shake = .4;
+      await tween(.6, (e) => { u.armR.sh.rotation.z = u.rest.r.z + 2.2 * e; u.armL.sh.rotation.z = u.rest.l.z - 1.4 * e; }, ease.back);
+      const tp = u.tip.getWorldPosition(new THREE.Vector3());
+      burst(tp, ['#4FE3F0', '#ffffff', '#2E86DE'], 120, 9, .6, 1, 0); for (let k = 0; k < 20; k++) emit(tp, { star: true, color: '#BFF6FF', size: .6, life: 1.2, speed: 6, gravity: 2 }); shake = .6;
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1, .35, 10, 64), new THREE.MeshStandardMaterial({ color: '#2E86DE', transparent: true, opacity: .85, emissive: '#0a3a6a', emissiveIntensity: .5 })); ring.rotation.x = Math.PI / 2; ring.position.set(0, .3, .3); scene.add(ring);
+      tween(1.6, (e) => { ring.scale.set(1 + e * 17, 1 + e * 17, 1 + e * 2); ring.material.opacity = .85 * (1 - e); }, ease.out).then(() => scene.remove(ring));
+      await Promise.all(tiles.map((t, k) => (async () => {
+        await wait(.25 + (tilePos(t).length() / 17) * 1.2);
+        const m = makeWater(waveTex); m.position.copy(tilePos(t)); m.scale.set(1, .01, 1); scene.add(m); waterM.set(t, m);
+        burst(tilePos(t).add(new THREE.Vector3(0, .4, 0)), ['#7FE3EA', '#ffffff', '#2E86DE'], 18, 3, .45, .7, 4);
+        await tween(.5, (e) => m.scale.set(1, e, 1), ease.back);
+      })()));
+      await wait(.5);
+      await tween(.6, (e) => { u.armR.sh.rotation.z = u.rest.r.z + 2.2 * (1 - e); u.armL.sh.rotation.z = u.rest.l.z - 1.4 * (1 - e); }, ease.inOut);
+      await tween(1.3, (e) => { poseidon.position.y = -8 * e * e; poseidon.rotation.y = e * Math.PI * 2; if (Math.random() < .8) emit(new THREE.Vector3((Math.random() - .5) * 5, .3, .3 + (Math.random() - .5) * 5), { color: '#ffffff', size: .7, life: .9, speed: 2.5, gravity: 5 }); }, ease.inOut);
+      scene.remove(poseidon); poseidon = null;
+      await tween(.5, (e) => whirl.scale.setScalar(1 - e), ease.inOut); scene.remove(whirl); whirl = null; title.visible = true;
+    },
+    async waterBlock(i, t) { const w = tilePos(t ?? 0).add(new THREE.Vector3(0, .4, 0)); burst(w, ['#7FE3EA', '#ffffff', '#2E86DE'], 60, 5, .45, .8, 5); for (let k = 0; k < 20; k++) emit(w, { color: '#BFF6FF', size: .35, life: .9, speed: 3, gravity: 6 }); shake = .2;
+      const r = players[i].r, p0 = r.position.clone(); await tween(.9, (e) => { r.position.x = p0.x + Math.sin(e * Math.PI * 6) * .14 * (1 - e); r.position.y = p0.y + Math.abs(Math.sin(e * Math.PI * 2)) * .45 * (1 - e); }, ease.lin); r.position.copy(p0); },
+    async dunk(i) { const r = players[i].r, p0 = r.position.clone(); burst(p0.clone().add(new THREE.Vector3(0, .5, 0)), ['#7FE3EA', '#ffffff', '#2E86DE'], 50, 5, .45, .8, 5); shake = .2;
+      await tween(1, (e) => { r.position.y = p0.y - Math.sin(e * Math.PI) * .45; r.rotation.z = Math.sin(e * Math.PI * 4) * .2 * (1 - e); }, ease.inOut); r.position.copy(p0); r.rotation.z = 0; },
+    async wizardIn(i) {
+      const p = players[i].r.position.clone(); const toC = new THREE.Vector3(-p.x, 0, -p.z).normalize();
+      const at = p.clone().addScaledVector(toC, 2.8).setY(0); const mid = p.clone().lerp(at, .5);
+      follow = -1; camGoal.pos.copy(mid).add(new THREE.Vector3(0, 7.5, 0)).addScaledVector(toC, -12); camGoal.look.copy(mid).add(new THREE.Vector3(0, 2.4, 0));
+      await wait(.6);
+      wizard = makeWizard(envTex); wizard.position.copy(at); wizard.rotation.y = Math.atan2(p.x - at.x, p.z - at.z); wizard.scale.setScalar(.01); scene.add(wizard);
+      for (let k = 0; k < 40; k++) emit(at.clone().add(new THREE.Vector3(0, 1.5, 0)), { color: ['#B9A6E8', '#ffffff', '#7FE3FF'][k % 3], size: 1.1, life: 1, speed: 3, gravity: -.5 });
+      for (let k = 0; k < 16; k++) emit(at.clone().add(new THREE.Vector3(0, 2, 0)), { star: true, size: .5, life: 1.2, speed: 5, gravity: 2 });
+      await tween(.6, (e) => wizard.scale.setScalar(1.3 * e), ease.back);
+      const u = wizard.userData;
+      await tween(1, (e) => { u.head.rotation.x = Math.sin(e * Math.PI) * .45; u.body.rotation.x = Math.sin(e * Math.PI) * .15; u.armL.sh.rotation.z = u.rest.l.z - Math.sin(e * Math.PI) * 1.2; }, ease.inOut);
+      await tween(1, (e) => { u.armR.sh.rotation.z = u.rest.r.z + Math.sin(e * Math.PI) * 1.4; const c = u.crystal.getWorldPosition(new THREE.Vector3()); for (let k = 0; k < 2; k++) emit(c, { star: Math.random() < .5, color: '#7FE3FF', size: .4, life: .8, speed: 2 }); }, ease.inOut);
+    },
+    async wizardCast(targets, good) {
+      if (!wizard) return; const u = wizard.userData;
+      await tween(.4, (e) => { u.armR.sh.rotation.x = u.rest.r.x - 1.1 * e; }, ease.back);
+      await Promise.all(targets.map(async (i, k) => {
+        await wait(k * .35);
+        const from = u.crystal.getWorldPosition(new THREE.Vector3()), to = players[i].r.position.clone().add(new THREE.Vector3(0, .9, 0));
+        const orb = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, color: good ? '#9BFFB8' : '#E07BFF', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); orb.scale.setScalar(.9); scene.add(orb);
+        await tween(.7, (e) => { orb.position.lerpVectors(from, to, e); orb.position.y += Math.sin(e * Math.PI) * 1.6; orb.material.rotation = e * 10; emit(orb.position.clone(), { color: good ? '#9BFFB8' : '#E07BFF', size: .4, life: .5, speed: .3 }); }, ease.inOut);
+        scene.remove(orb);
+        if (good) { burst(to, ['#5FE0A0', '#FFD54F', '#ffffff'], 70, 6, .5, 1, 2); for (let q = 0; q < 12; q++) emit(to, { star: true, size: .5, life: 1.2, speed: 5, gravity: 3 }); }
+        else { burst(to, ['#B23CFF', '#FF5A5F', '#3A1450', '#ffffff'], 80, 6, .55, 1, 1); shake = .4; }
+      }));
+      await tween(.4, (e) => { u.armR.sh.rotation.x = u.rest.r.x - 1.1 * (1 - e); }, ease.inOut);
+    },
+    async wizardOut() {
+      if (!wizard) return; const w = wizard, at = w.position.clone();
+      await tween(.5, (e) => { w.userData.armL.sh.rotation.z = w.userData.rest.l.z - Math.sin(e * Math.PI * 3) * .8 - .6; }, ease.inOut);
+      for (let k = 0; k < 50; k++) emit(at.clone().add(new THREE.Vector3(0, 1.5, 0)), { color: ['#B9A6E8', '#ffffff', '#7FE3FF'][k % 3], size: 1.1, life: 1, speed: 3, gravity: -.5 });
+      await tween(.4, (e) => w.scale.setScalar(1.3 * (1 - e)), ease.inOut); scene.remove(w); if (wizard === w) wizard = null;
+    },
     async catOn() {
       if (cat) return; cat = makeCat(); cat.scale.setScalar(.01); catT = Math.random() * 6; const p = CAT_PATH(catT); cat.position.set(p.x, .2, p.z); scene.add(cat);
       overview(); burst(cat.position.clone().add(new THREE.Vector3(0, 1.5, 0)), ['#ffffff', '#D7DAE6', '#FFD54F'], 70, 5, .8, 1, 0);
@@ -806,7 +986,7 @@ export async function create(container, opts) {
       await wait(.5);
     },
     placeAll(progs) { progs.forEach((pg, i) => { players[i].prog = pg; players[i].r.position.copy(posFor(i, pg)); }); },
-    reset(n) { api.setMarks([], []); api.catOff(); players.forEach((p, i) => { p.prog = 0; p.r.visible = true; p.r.scale.setScalar(.55); p.r.position.copy(posFor(i, 0)); api.setDizzy(i, false); p.trail = false; }); overview(); },
+    reset(n) { api.setMarks([], [], []); api.catOff(); players.forEach((p, i) => { p.prog = 0; p.r.visible = true; p.r.scale.setScalar(.55); p.r.position.copy(posFor(i, 0)); api.setDizzy(i, false); p.trail = false; }); overview(); },
     dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); R.dispose(); R.domElement.remove(); },
   };
   return api;

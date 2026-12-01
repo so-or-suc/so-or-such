@@ -11,6 +11,8 @@ export const EVENTS = {
   cans: { ic: '⚡', name: 'Latas energéticas', txt: 'Caen <b>4 latas</b> en casillas al azar. Si caes en una, ¡te la tomas y <b>avanzas 1 casilla más</b>! Se quedan en el tablero hasta que alguien se las tome.' },
   hades: { ic: '😈', name: 'El trato malvado', txt: '¡<b>Hades</b> sale del inframundo y te ofrece un trato! Gira su ruleta de <b>10 espacios</b>: 5 son buenos (<b>avanzas 1, 2, 3, 4 o 5</b>) y 5 son malos (<b>retrocedes 1, 2, 3, 4 o 5</b>). ¿Tendrás suerte?' },
   lucky: { ic: '🐱', name: 'El gato dorado', txt: 'Aparece un <b>gato de la suerte japonés</b> dorado y mueve su patita… ¡y <b>cambia de lugar a todos los jugadores al azar 3 veces</b>! Donde queden después del tercer cambio, ahí se quedan.' },
+  poseidon: { ic: '🔱', name: 'La ira de Poseidón', txt: '¡<b>Poseidón</b> sale del mar y pone <b>agua en la casilla de enfrente de cada jugador</b> durante una ronda! Para cruzar el agua necesitas sacar número <b>par</b> (2, 4 o 6). Si sacas <b>impar</b> (1, 3 o 5), no puedes cruzar y <b>te quedas donde estás</b>.' },
+  wizard: { ic: '🧙', name: 'El mago y los 3 vasos', txt: 'Un mago esconde algo debajo de <b>3 vasos</b> y los revuelve. ¡Elige uno!<br>• 🎁 <b>Premio</b>: avanzas 2.<br>• 💀 <b>Castigo</b>: retrocedes 2.<br>• 💀💀 <b>Castigo doble</b>: retrocedes 2 y <b>eliges a otro jugador</b> que también retrocede 2.' },
   chicken: { ic: '🐔', name: 'Invasión de pollos', txt: '¡Salen <b>30 pollos</b> corriendo por todo el tablero! Si uno te golpea, retrocedes de <b>1 a 5 casillas</b> según el tamaño del pollo.' },
 };
 export const EVENT_IDS = Object.keys(EVENTS);
@@ -75,6 +77,22 @@ const CSS = `
 @keyframes hdBulb{50%{background:#5a3a6a;box-shadow:none}}
 .hd-flash{position:fixed;inset:0;pointer-events:none;animation:hdFlash .7s ease-out forwards}
 @keyframes hdFlash{from{opacity:.85}to{opacity:0}}
+.ev.wz{background:radial-gradient(ellipse at 50% 100%,rgba(60,30,120,.94),rgba(12,8,36,.95) 65%)}
+.wz-fig{width:clamp(110px,15vw,170px);animation:hdFloat 2.6s ease-in-out infinite;filter:drop-shadow(0 0 18px #7FE3FF66)}
+.wz-wand{transform-box:fill-box;transform-origin:50% 100%;animation:wzWave 1.2s ease-in-out infinite}
+@keyframes wzWave{50%{transform:rotate(-12deg)}}
+.wz-fig.cast .wz-wand{animation-duration:.25s}
+.cg{position:relative;width:min(560px,86vw);height:clamp(170px,26vw,230px);border-radius:24px;background:linear-gradient(#5A3A1E,#3A2410);border:5px solid #1E1208;box-shadow:inset 0 10px 0 #7A5230,0 8px 0 #000a}
+.cg-slot{position:absolute;bottom:18px;width:30%;height:82%;margin-left:-15%;border:0;background:none;padding:0;cursor:pointer;transition:left .32s cubic-bezier(.5,0,.3,1)}
+.cg-slot:disabled{cursor:default}
+.cg-slot.hop .cg-cup{animation:cgHop .32s ease-in-out}
+@keyframes cgHop{50%{transform:translateY(-14px)}}
+.cg-item{position:absolute;left:0;right:0;bottom:6px;font:800 clamp(18px,2.6vw,28px)/1.1 'Baloo 2',Arial,sans-serif;color:#fff;text-shadow:0 2px 0 #000;text-align:center}
+.cg-item small{display:block;font-size:.55em}
+.cg-cup{position:absolute;left:4%;right:4%;bottom:0;height:88%;transition:transform .45s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 6px 0 #0007)}
+.cg-slot.up .cg-cup{transform:translateY(-62%) rotate(-8deg)}
+.cg-slot:not(:disabled):hover .cg-cup{transform:translateY(-6px)}
+.cg-slot.pick{outline:4px solid #FFD54F;outline-offset:6px;border-radius:18px}
 @media (max-width:700px){.ev-grid{grid-template-columns:repeat(3,1fr)}.ev-p{min-width:120px;font-size:18px}}
 `;
 
@@ -114,10 +132,10 @@ export async function spin(chosen, avail, who) {
 }
 
 // Choose a rival for the rock-paper-scissors duel. players: [{name,color,ant,prog}]
-export async function chooseRival(players, me, alien) {
+export async function chooseRival(players, me, alien, tag = 'INVERSIÓN', title = '¿A quién vas a retar?') {
   const ui = open();
   try {
-    ui.box.innerHTML = `<div class="ev-tag">INVERSIÓN · ${esc(players[me].name)}</div><h2>¿A quién vas a retar?</h2>
+    ui.box.innerHTML = `<div class="ev-tag">${tag} · ${esc(players[me].name)}</div><h2>${title}</h2>
       <div class="ev-players">${players.map((p, i) => i === me ? '' : `<button class="ev-p" data-ev="r" data-i="${i}">${alien(p.color, p.ant, 'happy', 70)}${esc(p.name)}<small>Casilla ${p.prog}</small></button>`).join('')}</div>`;
     const b = await ui.wait('[data-ev=r]');
     return +b.dataset.i;
@@ -196,5 +214,62 @@ export async function hadesWheel(who) {
     const b = document.createElement('button'); b.className = 'ev-btn'; b.dataset.ev = 'ok'; b.textContent = 'Continuar →'; ui.box.appendChild(b);
     await ui.wait('[data-ev=ok]');
     return v;
+  } finally { ui.close(); }
+}
+
+// original friendly wizard (star robe, pointy hat with moon, long beard, crystal wand)
+const WIZ_SVG = `<svg viewBox="0 0 170 240" class="wz-fig" id="wzFig" aria-hidden="true"><defs><linearGradient id="wzR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A44B8"/><stop offset="1" stop-color="#36206A"/></linearGradient><radialGradient id="wzC"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#7FE3FF"/><stop offset="1" stop-color="#2BB8FF" stop-opacity="0"/></radialGradient></defs>
+<path d="M30 236 L56 120 Q80 106 104 120 L132 236Z" fill="url(#wzR)" stroke="#1E1240" stroke-width="3"/>
+<g fill="#FFD54F"><path d="M60 170 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1Z"/><path d="M98 200 l2.5 6 6 .8 -4.5 4 1 6 -5 -2.6 -5 2.6 1 -6 -4.5 -4 6 -.8Z"/><path d="M104 150 l2 5 5 .6 -3.6 3.4 .8 5 -4.2 -2.2 -4.2 2.2 .8 -5 -3.6 -3.4 5 -.6Z"/><circle cx="72" cy="214" r="3"/><circle cx="116" cy="178" r="2.5"/></g>
+<rect x="52" y="150" width="58" height="7" rx="3" fill="#E8C25A" stroke="#1E1240" stroke-width="1.5"/>
+<path d="M56 124 Q40 150 44 176 L58 172 Q58 150 66 128Z" fill="#4B2A8C" stroke="#1E1240" stroke-width="2.5"/><circle cx="50" cy="178" r="8" fill="#F0C9A6" stroke="#1E1240" stroke-width="2"/>
+<circle cx="80" cy="92" r="24" fill="#F0C9A6" stroke="#1E1240" stroke-width="3"/>
+<path d="M58 98 Q60 150 80 168 Q100 150 102 98 Q92 108 80 106 Q68 108 58 98Z" fill="#F4F4F8" stroke="#B8B8C8" stroke-width="2"/>
+<path d="M66 102 q7 -6 14 0 q7 -6 14 0" fill="#F4F4F8" stroke="#B8B8C8" stroke-width="2"/><ellipse cx="80" cy="96" rx="6" ry="5" fill="#E8A989"/>
+<circle cx="71" cy="86" r="3" fill="#1E2A4A"/><circle cx="89" cy="86" r="3" fill="#1E2A4A"/><path d="M64 79 l12 2 M96 79 l-12 2" stroke="#F4F4F8" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="80" cy="72" rx="46" ry="8" fill="#36206A" stroke="#1E1240" stroke-width="3"/>
+<path d="M50 70 Q66 30 82 14 Q92 6 104 2 Q96 14 98 30 Q104 52 112 70Z" fill="url(#wzR)" stroke="#1E1240" stroke-width="3" stroke-linejoin="round"/>
+<rect x="52" y="62" width="58" height="6" rx="3" fill="#E8C25A"/><path d="M84 40 a9 9 0 1 0 9 12 a7 7 0 1 1 -9 -12Z" fill="#FFD54F"/>
+<g class="wz-wand"><line x1="122" y1="236" x2="140" y2="70" stroke="#6B4426" stroke-width="7" stroke-linecap="round"/><circle cx="141" cy="62" r="16" fill="url(#wzC)"/><path d="M141 48 l7 14 -7 14 -7 -14Z" fill="#BFF3FF" stroke="#2BB8FF" stroke-width="2"/></g>
+<path d="M104 124 Q122 140 126 156" fill="none" stroke="#4B2A8C" stroke-width="14" stroke-linecap="round"/><circle cx="127" cy="158" r="7" fill="#F0C9A6" stroke="#1E1240" stroke-width="2"/></svg>`;
+const CUP_SVG = `<svg viewBox="0 0 100 120" class="cg-cup" preserveAspectRatio="none"><defs><linearGradient id="cgG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A4A10"/><stop offset=".35" stop-color="#F4C64F"/><stop offset=".6" stop-color="#C98F22"/><stop offset="1" stop-color="#6A3A08"/></linearGradient></defs>
+<path d="M18 6 H82 L94 112 H6Z" fill="url(#cgG)" stroke="#3A2408" stroke-width="4" stroke-linejoin="round"/><rect x="4" y="104" width="92" height="12" rx="5" fill="#9A6A18" stroke="#3A2408" stroke-width="3"/>
+<path d="M22 34 H78 M26 70 H74" stroke="#FFE39A" stroke-width="4" opacity=".7"/><path d="M50 44 l4 8 9 1 -7 6 2 9 -8 -4 -8 4 2 -9 -7 -6 9 -1Z" fill="#7FE3FF" stroke="#2A5A8A" stroke-width="1.5"/></svg>`;
+
+// The wizard's 3 cups. Returns 'prize' | 'bad' | 'double'
+export async function cupsGame(who) {
+  const ui = open(); ui.root.classList.add('wz');
+  try {
+    const items = ['prize', 'bad', 'double'].sort(() => Math.random() - .5);
+    const LAB = { prize: '🎁<b>+2</b><small>¡Premio!</small>', bad: '💀<b>−2</b><small>Castigo</small>', double: '💀💀<b>−2</b><small>y alguien más −2</small>' };
+    const X = [18, 50, 82];
+    ui.box.innerHTML = `<div class="ev-tag" style="color:#BFF3FF">EL MAGO Y LOS 3 VASOS · ${esc(who)}</div><h2 id="cgT">¡Mira bien dónde está el premio!</h2>
+      <div class="hd-row">${WIZ_SVG}<div class="cg" id="cg">${items.map((it, k) => `<button class="cg-slot up" data-ev="cup" data-i="${k}" style="left:${X[k]}%" disabled><div class="cg-item">${LAB[it]}</div>${CUP_SVG}</button>`).join('')}</div></div>
+      <p class="hd-res" id="cgR" style="font-size:20px">El mago va a revolver los vasos…</p>`;
+    const cups = [...ui.box.querySelectorAll('.cg-slot')], T = ui.box.querySelector('#cgT'), R = ui.box.querySelector('#cgR'), fig = ui.box.querySelector('#wzFig');
+    await sleep(2200);
+    cups.forEach(c => c.classList.remove('up')); await sleep(700);
+    T.textContent = '¡Revolviendo!'; fig.classList.add('cast');
+    const slot = [0, 1, 2];
+    for (let n = 0; n < 9; n++) {
+      const a = Math.floor(Math.random() * 3); let b = Math.floor(Math.random() * 2); if (b >= a) b++;
+      const ca = slot.indexOf(a), cb = slot.indexOf(b); slot[ca] = b; slot[cb] = a;
+      [ca, cb].forEach(c => { cups[c].style.left = X[slot[c]] + '%'; cups[c].classList.remove('hop'); void cups[c].offsetWidth; cups[c].classList.add('hop'); });
+      await sleep(Math.max(220, 380 - n * 18));
+    }
+    fig.classList.remove('cast');
+    T.textContent = '¡Elige un vaso!'; R.textContent = 'Toca el vaso que creas que tiene el premio.';
+    cups.forEach(c => c.disabled = false);
+    const b = await ui.wait('[data-ev=cup]:not(:disabled)');
+    cups.forEach(c => c.disabled = true);
+    const pick = +b.dataset.i, res = items[pick];
+    b.classList.add('pick', 'up'); await sleep(1000);
+    cups.forEach(c => c.classList.add('up'));
+    T.textContent = res === 'prize' ? '¡Encontraste el premio!' : res === 'bad' ? '¡Castigo!' : '¡Castigo doble!';
+    R.style.fontSize = ''; R.className = 'hd-res ' + (res === 'prize' ? 'good' : 'bad');
+    R.innerHTML = res === 'prize' ? '🎁 ¡Avanzas 2 casillas!' : res === 'bad' ? '💀 Retrocedes 2 casillas.' : '💀💀 Retrocedes 2… <small style="display:block;font-size:.5em;color:#E9D5FF">y ahora eliges a otro jugador que también retrocede 2.</small>';
+    const btn = document.createElement('button'); btn.className = 'ev-btn'; btn.dataset.ev = 'ok'; btn.textContent = 'Continuar →'; ui.box.appendChild(btn);
+    await ui.wait('[data-ev=ok]');
+    return res;
   } finally { ui.close(); }
 }
