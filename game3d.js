@@ -786,10 +786,10 @@ export async function create(container, opts) {
         await wait(ch.delay);
         const k = makeChicken(); const sc = .45 + ch.size * .2; k.scale.setScalar(sc); scene.add(k);
         const ang = Math.random() * Math.PI * 2, dir = new THREE.Vector3(Math.cos(ang), 0, Math.sin(ang));
-        const mid = ch.target >= 0 ? players[ch.target].r.position.clone().setY(.15) : new THREE.Vector3((Math.random() - .5) * 20, .15, (Math.random() - .5) * 15);
-        const a = mid.clone().addScaledVector(dir, -20), b = mid.clone().addScaledVector(dir, 20);
+        const mid = ch.target >= 0 ? players[ch.target].r.position.clone().setY(.15) : new THREE.Vector3((Math.random() - .5) * 22, .15, (Math.random() - .5) * 17);
+        const a = mid.clone().addScaledVector(dir, -15), b = mid.clone().addScaledVector(dir, 15);
         k.rotation.y = Math.atan2(dir.x, dir.z);
-        const dur = 2.6 - ch.size * .15; let hit = false;
+        const dur = 3.2 - ch.size * .15; let hit = false;
         await tween(dur, (e, f) => {
           k.position.lerpVectors(a, b, f); k.position.y = .15 + Math.abs(Math.sin(f * 60)) * .25 * sc;
           k.userData.legs.forEach((l, n) => l.rotation.x = Math.sin(f * 60 + n * Math.PI) * .9);
