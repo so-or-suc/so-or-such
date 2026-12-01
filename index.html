@@ -301,7 +301,8 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 </div>
 <div class="fx" id="fx" aria-hidden="true"></div>
 <script>
-const VER = '20261130d'; // change this when the game files change, so browsers load the new ones
+const VER = '20261130e'; // change this (and version.json) when the game files change, so browsers load the new ones
+(function () { try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (!j || !j.v || j.v === VER) return; const u = new URL(location.href); if (u.searchParams.get('v') === j.v) return; u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
 const TOPIC = 'so-or-such-class-r7w3t9';
 const NTFY = 'https://ntfy.sh/' + TOPIC;
 const QS = [

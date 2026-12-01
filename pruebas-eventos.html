@@ -34,10 +34,17 @@
   <button data-e="lucky">🐱 Gato dorado</button>
   <span id="st">Cargando…</span>
 </div>
-<iframe id="game" src="index.html?v=20261130d#game" title="Space Game (prueba)"></iframe>
+<iframe id="game" title="Space Game (prueba)"></iframe>
 <script>
 // Test page only: drives the real game inside the frame. It does not change the game.
 const fr = document.getElementById('game'), st = document.getElementById('st');
+const TV = '20261130e';
+// always load the newest game: ask GitHub for the current version (this request is never cached)
+fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).catch(() => ({ v: TV })).then(j => {
+  const v = (j && j.v) || TV, u = new URL(location.href);
+  if (v !== TV && u.searchParams.get('v') !== v) { u.searchParams.set('v', v); location.replace(u.toString()); return; }
+  fr.src = 'index.html?v=' + v + '#game';
+});
 const btns = [...document.querySelectorAll('.bar button')];
 const NAMES = { slime: 'Lluvia de slime', swap: 'Inversión', agents: 'Agentes metropolitanos', star: 'Deseo a la estrella', cat: 'Gato gigante', cans: 'Latas energéticas', chicken: 'Invasión de pollos', hades: 'El trato malvado', lucky: 'El gato dorado' };
 const ORDER = ['slime', 'swap', 'agents', 'star', 'cat', 'cans', 'chicken', 'hades', 'lucky'];
