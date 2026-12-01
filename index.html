@@ -188,6 +188,8 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 .mk-can{position:absolute;right:4%;top:4%;width:30%;height:46%;border-radius:4px;background:linear-gradient(90deg,#2BD96B,#B6FF3D,#2BD96B);border:2px solid #1E2A4A;display:flex;align-items:center;justify-content:center;font-size:clamp(8px,1vw,14px);animation:canBob 1.2s ease-in-out infinite}
 @keyframes canBob{50%{transform:translateY(-4px) rotate(8deg)}}
 #gfx2{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.lk-paw{transform-box:fill-box;transform-origin:20% 95%;animation:lkBeckon .9s ease-in-out infinite}.fast .lk-paw{animation-duration:.22s}
+@keyframes lkBeckon{50%{transform:rotate(-28deg)}}
 .fx2{position:absolute;left:0;top:0;will-change:transform}
 .qmark{font:800 34px/1 'Baloo 2',sans-serif}
 .imp-ic{display:inline-flex;width:34px;height:34px;border-radius:17px;background:#FF3B3B;color:#fff;align-items:center;justify-content:center;font:800 24px 'Baloo 2',sans-serif;border:2px solid #fff;animation:impPulse 1.2s ease-in-out infinite}
@@ -299,7 +301,7 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 </div>
 <div class="fx" id="fx" aria-hidden="true"></div>
 <script>
-const VER = '20261130b'; // change this when the game files change, so browsers load the new ones
+const VER = '20261130c'; // change this when the game files change, so browsers load the new ones
 const TOPIC = 'so-or-such-class-r7w3t9';
 const NTFY = 'https://ntfy.sh/' + TOPIC;
 const QS = [
@@ -736,7 +738,25 @@ async function landOn(t) {
 /* ===== EVENTS ===== */
 function syncMarks() { if (W3) W3.setMarks(G.slime.map(s => s.t), G.cans); drawMarks(); }
 const CAT_SVG = `<svg viewBox="0 0 120 100" width="100%"><ellipse cx="60" cy="64" rx="44" ry="30" fill="#9EA3B5" stroke="#1E2A4A" stroke-width="3"/><ellipse cx="60" cy="70" rx="28" ry="18" fill="#EEF0F5"/><path d="M100 60 q18 -6 12 -30" stroke="#9EA3B5" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="34" cy="38" r="22" fill="#9EA3B5" stroke="#1E2A4A" stroke-width="3"/><path d="M16 26 L18 6 L32 18 Z M38 17 L50 6 L52 26 Z" fill="#9EA3B5" stroke="#1E2A4A" stroke-width="3" stroke-linejoin="round"/><path d="M26 36 q3 -3 6 0 M38 36 q3 -3 6 0" stroke="#1E2A4A" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="35" cy="44" r="2.5" fill="#FF9EB0"/><path d="M14 44 h12 M14 49 h12 M44 44 h12 M44 49 h12" stroke="#1E2A4A" stroke-width="1.2"/><rect x="28" y="86" width="12" height="10" rx="5" fill="#EEF0F5" stroke="#1E2A4A" stroke-width="2"/><rect x="76" y="86" width="12" height="10" rx="5" fill="#EEF0F5" stroke="#1E2A4A" stroke-width="2"/></svg>`;
-const LUCKY_SVG = `<svg viewBox="0 0 120 140" width="100%"><ellipse cx="60" cy="100" rx="40" ry="36" fill="#E8B730" stroke="#5a3a00" stroke-width="3"/><circle cx="60" cy="52" r="34" fill="#E8B730" stroke="#5a3a00" stroke-width="3"/><path d="M32 34 L34 10 L50 24Z M70 24 L86 10 L88 34Z" fill="#E8B730" stroke="#5a3a00" stroke-width="3" stroke-linejoin="round"/><path d="M38 22 L40 14 L46 21Z M74 21 L80 14 L82 22Z" fill="#D6262E"/><path d="M44 52 q5 -5 10 0 M66 52 q5 -5 10 0" stroke="#2A1A0A" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="60" r="3" fill="#FF8FA0"/><path d="M54 66 q6 5 12 0" stroke="#2A1A0A" stroke-width="2.5" fill="none"/><path d="M30 80 q30 10 60 0" stroke="#D6262E" stroke-width="7" fill="none"/><circle cx="60" cy="88" r="6" fill="#FFD54F" stroke="#5a3a00" stroke-width="2"/><ellipse cx="44" cy="108" rx="12" ry="16" fill="#FFD54F" stroke="#5a3a00" stroke-width="2.5"/><g class="lk-paw"><rect x="84" y="50" width="16" height="34" rx="8" fill="#E8B730" stroke="#5a3a00" stroke-width="3"/><circle cx="92" cy="48" r="10" fill="#E8B730" stroke="#5a3a00" stroke-width="3"/></g></svg>`;
+const LUCKY_SVG = `<svg viewBox="0 0 160 190" width="100%"><defs><linearGradient id="lkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".45" stop-color="#F4C64F"/><stop offset="1" stop-color="#B9861F"/></linearGradient><radialGradient id="lkRay"><stop offset="0" stop-color="#FFE08A" stop-opacity=".8"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient></defs>
+<circle cx="80" cy="95" r="80" fill="url(#lkRay)"/>
+<path d="M14 168 Q80 150 146 168 L150 182 Q80 196 10 182Z" fill="#8E1530" stroke="#4a0a18" stroke-width="2.5"/><circle cx="12" cy="180" r="5" fill="#D9A233"/><circle cx="148" cy="180" r="5" fill="#D9A233"/>
+<path d="M118 150 q24 -6 20 -30 q-2 -10 -10 -6" fill="none" stroke="url(#lkG)" stroke-width="11" stroke-linecap="round"/>
+<path d="M30 168 Q22 120 44 100 Q80 86 116 100 Q138 120 130 168Z" fill="url(#lkG)" stroke="#7A5210" stroke-width="3"/>
+<path d="M46 106 Q80 140 114 106 L110 118 Q80 152 50 118Z" fill="#D21F2B" stroke="#7a0f15" stroke-width="2"/><path d="M50 118 Q80 152 110 118" fill="none" stroke="#FFD54F" stroke-width="2.5"/>
+<g fill="#FFE08A"><circle cx="64" cy="122" r="2.5"/><circle cx="80" cy="128" r="2.5"/><circle cx="96" cy="122" r="2.5"/></g>
+<path d="M44 104 Q80 116 116 104" fill="none" stroke="#D21F2B" stroke-width="7"/><circle cx="80" cy="114" r="8" fill="url(#lkG)" stroke="#7A5210" stroke-width="2"/><path d="M73 116 h14 M80 116 v6" stroke="#2A1606" stroke-width="2"/>
+<ellipse cx="58" cy="166" rx="14" ry="8" fill="url(#lkG)" stroke="#7A5210" stroke-width="2.5"/><ellipse cx="102" cy="166" rx="14" ry="8" fill="url(#lkG)" stroke="#7A5210" stroke-width="2.5"/>
+<g transform="rotate(-14 50 140)"><ellipse cx="50" cy="140" rx="15" ry="21" fill="#FFE39A" stroke="#7A5210" stroke-width="2.5"/><path d="M50 124 v32 M42 132 h16 M43 146 l14 6 M57 146 l-14 6" stroke="#8A5A10" stroke-width="2" opacity=".7"/></g>
+<ellipse cx="40" cy="146" rx="9" ry="8" fill="url(#lkG)" stroke="#7A5210" stroke-width="2"/>
+<ellipse cx="80" cy="64" rx="44" ry="38" fill="url(#lkG)" stroke="#7A5210" stroke-width="3"/>
+<path d="M42 44 L44 14 L66 32Z M94 32 L116 14 L118 44Z" fill="url(#lkG)" stroke="#7A5210" stroke-width="3" stroke-linejoin="round"/><path d="M48 36 L49 22 L59 31Z M101 31 L111 22 L112 36Z" fill="#D21F2B"/>
+<path d="M88 34 q10 -6 18 2 q-6 8 -18 -2Z" fill="#D21F2B" opacity=".85"/>
+<path d="M58 62 q7 -8 14 0 M88 62 q7 -8 14 0" stroke="#2A1606" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="64" cy="50" r="2" fill="#2A1606"/><circle cx="96" cy="50" r="2" fill="#2A1606"/>
+<ellipse cx="54" cy="74" rx="8" ry="5" fill="#FF7A93" opacity=".55"/><ellipse cx="106" cy="74" rx="8" ry="5" fill="#FF7A93" opacity=".55"/>
+<ellipse cx="80" cy="72" rx="4" ry="3" fill="#FF8FA3"/><path d="M73 78 q3.5 4 7 0 q3.5 4 7 0" stroke="#2A1606" stroke-width="2" fill="none"/>
+<path d="M40 70 h18 M40 76 h18 M102 70 h18 M102 76 h18" stroke="#2A1606" stroke-width="1.3"/>
+<g class="lk-paw"><path d="M114 104 Q130 92 128 66" stroke="url(#lkG)" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="128" cy="58" r="13" fill="url(#lkG)" stroke="#7A5210" stroke-width="2.5"/><ellipse cx="128" cy="60" rx="5" ry="4" fill="#FF8FA3"/><circle cx="122" cy="52" r="2.2" fill="#FF8FA3"/><circle cx="128" cy="50" r="2.2" fill="#FF8FA3"/><circle cx="134" cy="52" r="2.2" fill="#FF8FA3"/></g></svg>`;
 const CHICK_SVG = `<svg viewBox="0 0 60 60" width="100%"><ellipse cx="30" cy="36" rx="18" ry="15" fill="#FFFDF5" stroke="#1E2A4A" stroke-width="2.5"/><circle cx="40" cy="20" r="10" fill="#FFFDF5" stroke="#1E2A4A" stroke-width="2.5"/><path d="M36 10 q2 -7 5 -1 q3 -6 5 1" fill="#E23B3B" stroke="#1E2A4A" stroke-width="1.5"/><path d="M49 20 l7 3 -7 3z" fill="#F5B829" stroke="#1E2A4A" stroke-width="1.5"/><circle cx="43" cy="18" r="2" fill="#1E2A4A"/><path d="M24 50 v8 M34 50 v8" stroke="#F5B829" stroke-width="3"/></svg>`;
 const CAR_SVG = `<svg viewBox="0 0 120 64" width="100%"><rect x="6" y="26" width="108" height="26" rx="8" fill="#F4F6FA" stroke="#1E2A4A" stroke-width="3"/><rect x="6" y="36" width="108" height="7" fill="#1F4FB8"/><path d="M30 26 L40 10 H78 L90 26 Z" fill="#1B2B4A" stroke="#1E2A4A" stroke-width="3"/><rect x="48" y="2" width="11" height="8" rx="2" fill="#FF2A2A"/><rect x="60" y="2" width="11" height="8" rx="2" fill="#2A6BFF"/><circle cx="30" cy="54" r="9" fill="#20242C"/><circle cx="90" cy="54" r="9" fill="#20242C"/></svg>`;
 function drawMarks() {
@@ -857,7 +877,7 @@ async function openEvent() {
     setMsg(`😈 ¡<b>Hades</b> salió del inframundo y le ofrece un trato a <b>${esc(P.name)}</b>!`);
     if (W3) await W3.hadesIn(me);
     const d = await EV.hadesWheel(P.name);
-    if (W3) W3.hadesResult(me, d > 0); else confetti(d > 0 ? 25 : 0);
+    if (W3) await W3.hadesResult(me, d > 0); else confetti(d > 0 ? 25 : 0);
     if (d > 0) {
       setMsg(`😈 ¡Trato bueno! <b>${esc(P.name)}</b> avanza ${d}.`);
       if (W3) W3.trail(me, true); const w = await moveBy(me, d); if (W3) W3.trail(me, false);
@@ -873,12 +893,12 @@ async function openEvent() {
     setMsg('🐱 ¡Apareció el <b>gato dorado</b> de la suerte!');
     let lk = null;
     if (W3) await W3.luckyIn();
-    else { const fx = document.getElementById('gfx2'); lk = document.createElement('div'); lk.className = 'fx2'; lk.style.cssText = 'width:16%;left:42%;top:28%'; lk.innerHTML = LUCKY_SVG; fx.appendChild(lk); lk.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'cubic-bezier(.2,1.6,.5,1)' }); await sleep(900); }
+    else { const fx = document.getElementById('gfx2'); lk = document.createElement('div'); lk.className = 'fx2'; lk.style.cssText = 'width:20%;left:40%;top:20%'; lk.innerHTML = LUCKY_SVG; fx.appendChild(lk); lk.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'cubic-bezier(.2,1.6,.5,1)' }); await sleep(900); }
     for (let k = 0; k < 3; k++) {
       const cur = G.players.map(p => p.prog); let perm = shuffle(cur), tries = 0;
       while (perm.every((v, i) => v === cur[i]) && tries++ < 20) perm = shuffle(cur);
       setMsg(`🐱 ¡El gato dorado mueve la pata! Cambio <b>${k + 1}</b> de 3…`);
-      if (lk) lk.querySelector('.lk-paw').animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-25deg)' }, { transform: 'rotate(0)' }], { duration: 300, iterations: 3, transformOrigin: '92px 84px' });
+      if (lk) { lk.classList.add('fast'); setTimeout(() => lk && lk.classList.remove('fast'), 1300); lk.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.6) drop-shadow(0 0 20px #FFD54F)' }, { filter: 'brightness(1)' }], { duration: 700 }); }
       if (W3) await W3.shuffleTo(perm); else { G.players.forEach((p, i) => { p.prog = perm[i]; }); placeAll(); await sleep(900); }
       G.players.forEach((p, i) => { p.prog = perm[i]; }); refreshPanel();
       await sleep(900);
