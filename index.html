@@ -299,6 +299,7 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 </div>
 <div class="fx" id="fx" aria-hidden="true"></div>
 <script>
+const VER = '20261130b'; // change this when the game files change, so browsers load the new ones
 const TOPIC = 'so-or-such-class-r7w3t9';
 const NTFY = 'https://ntfy.sh/' + TOPIC;
 const QS = [
@@ -632,7 +633,7 @@ function dieFace(n) { const P = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[2
 async function mount3d() {
   const el = document.getElementById('g3d'); if (!el) return;
   try {
-    const m = await import('./game3d.js');
+    const m = await import('./game3d.js?v=' + VER);
     if (S.view !== 'game' || G.phase !== 'play' || G.mode !== '3d' || !document.getElementById('g3d')) return;
     const ld = el.querySelector('.g3load'); if (ld) ld.remove();
     W3 = await m.create(el, { tiles: GT, players: G.players.map((p, i) => ({ color: GCOL[i], ant: ANT[i] })) });
@@ -770,7 +771,7 @@ async function openEvent() {
   G.lastEv = ev;
   setMsg(`★ <b>${esc(P.name)}</b> cayó en una casilla de <b>EVENTO</b>…`);
   let EV;
-  try { EV = await import('./events.js'); } catch (e) { console.error(e); await sleep(600); return nextTurn(); }
+  try { EV = await import('./events.js?v=' + VER); } catch (e) { console.error(e); await sleep(600); return nextTurn(); }
   if (W3) W3.overview();
   await EV.spin(ev, avail, P.name);
   const pl = () => G.players.map((p, i) => ({ name: p.name, color: GCOL[i], ant: ANT[i], prog: p.prog }));
@@ -898,7 +899,7 @@ async function miniRound() {
   await sleep(900);
   let res = null, m_COUNT = 11;
   try {
-    const m = await import('./minigames.js'); m_COUNT = m.GAME_COUNT || 11;
+    const m = await import('./minigames.js?v=' + VER); m_COUNT = m.GAME_COUNT || 11;
     res = await m.runMinigame({ players: G.players.map((p, i) => ({ name: p.name, color: GCOL[i], ant: ANT[i] })), alien, monster, confetti, avoid: G.mgPlayed.slice(), force: window.__mgForce || null, fast: window.__mgFast || 1, onPick: (id) => { G.mgPlayed.push(id); if (G.mgPlayed.length >= m_COUNT) G.mgPlayed = [id]; } });
   } catch (e) { console.error(e); }
   if (!res || S.view !== 'game' || G.phase !== 'play') return;
