@@ -605,7 +605,7 @@ export async function create(container, opts) {
     async slimeRain(tiles) {
       overview(); await wait(.5);
       await Promise.all(tiles.map((t, k) => (async () => {
-        await wait(k * .35);
+        await wait(k * .12);
         const blob = makeSlime(); blob.scale.set(.6, 3, .6); const to = tilePos(t).add(new THREE.Vector3(0, .2, 0)), from = to.clone().add(new THREE.Vector3(0, 16, 0)); scene.add(blob);
         await tween(.7, (e) => { blob.position.lerpVectors(from, to, e); }, k => k * k);
         scene.remove(blob); burst(to.clone().add(new THREE.Vector3(0, .3, 0)), ['#59E83A', '#B6FF3D', '#2BD96B'], 40, 5, .5, .8, 6); shake = .25;

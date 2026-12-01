@@ -3,7 +3,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export const EVENTS = {
-  slime: { ic: '🟢', name: 'Lluvia de slime', txt: '¡Cae slime en 4 casillas al azar! Si pasas por una casilla con slime, <b>te quedas pegado ahí</b>, aunque hayas sacado más en el dado. El slime dura <b>una ronda</b> y luego desaparece.' },
+  slime: { ic: '🟢', name: 'Lluvia de slime', txt: '¡Cae slime en <b>23 casillas</b> al azar! Si pasas por una casilla con slime, <b>te quedas pegado ahí</b>, aunque hayas sacado más en el dado. El slime dura <b>una ronda</b> y luego desaparece.' },
   swap: { ic: '✊', name: 'Inversión', txt: '¡Duelo de <b>piedra, papel o tijera</b> en la vida real! Elige a un rival y juéguenlo de verdad.<br>• Si <b>ganas y vas detrás</b> de él: <b>cambian de lugar</b>.<br>• Si <b>ganas y vas delante</b>: tu rival <b>retrocede 3</b>.<br>• Si <b>pierdes</b>: tú <b>retrocedes 2</b>.' },
   agents: { ic: '🚓', name: 'Agentes metropolitanos', txt: '¡Llega una patrulla con la sirena encendida y te pone una <b>multa</b>! Retrocedes <b>5 casillas</b>.' },
   star: { ic: '🌠', name: 'Deseo a la estrella', txt: 'Solo le puede salir al que va <b>más atrás</b>. ¡Todos los jugadores (incluso el que va ganando) quedan en la <b>misma casilla</b>: una detrás del que va más adelante!' },
@@ -11,7 +11,7 @@ export const EVENTS = {
   cans: { ic: '⚡', name: 'Latas energéticas', txt: 'Caen <b>4 latas</b> en casillas al azar. Si caes en una, ¡te la tomas y <b>avanzas 1 casilla más</b>! Se quedan en el tablero hasta que alguien se las tome.' },
   hades: { ic: '😈', name: 'El trato malvado', txt: '¡<b>Hades</b> sale del inframundo y te ofrece un trato! Gira su ruleta de <b>10 espacios</b>: 5 son buenos (<b>avanzas 1, 2, 3, 4 o 5</b>) y 5 son malos (<b>retrocedes 1, 2, 3, 4 o 5</b>). ¿Tendrás suerte?' },
   lucky: { ic: '🐱', name: 'El gato dorado', txt: 'Aparece un <b>gato de la suerte japonés</b> dorado y mueve su patita… ¡y <b>cambia de lugar a todos los jugadores al azar 3 veces</b>! Donde queden después del tercer cambio, ahí se quedan.' },
-  chicken: { ic: '🐔', name: 'Invasión de pollos', txt: '¡Salen de <b>5 a 7 pollos</b> corriendo por todo el tablero! Si uno te golpea, retrocedes de <b>1 a 5 casillas</b> según el tamaño del pollo.' },
+  chicken: { ic: '🐔', name: 'Invasión de pollos', txt: '¡Salen <b>30 pollos</b> corriendo por todo el tablero! Si uno te golpea, retrocedes de <b>1 a 5 casillas</b> según el tamaño del pollo.' },
 };
 export const EVENT_IDS = Object.keys(EVENTS);
 
