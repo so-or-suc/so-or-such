@@ -304,7 +304,7 @@ footer{max-width:1180px;width:100%;margin:40px auto 0;padding:20px 28px 40px;bor
 </div>
 <div class="fx" id="fx" aria-hidden="true"></div>
 <script>
-const VER = '20261130i'; // change this (and version.json) when the game files change, so browsers load the new ones
+const VER = '20261130j'; // change this (and version.json) when the game files change, so browsers load the new ones
 (function () { try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (!j || !j.v || j.v === VER) return; const u = new URL(location.href); if (u.searchParams.get('v') === j.v) return; u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
 const TOPIC = 'so-or-such-class-r7w3t9';
 const NTFY = 'https://ntfy.sh/' + TOPIC;
@@ -603,7 +603,7 @@ function vGame() {
     <div class="row" style="margin-top:18px"><button class="btn alt" data-g="add" ${G.players.length >= 6 ? 'disabled' : ''}>+ Add player</button><button class="btn alt" data-g="rm" ${G.players.length <= 2 ? 'disabled' : ''}>− Remove player</button><button class="btn" data-g="launch">Launch the game →</button></div>
     <label class="mgopt"><input type="checkbox" data-gmg ${G.mgOn ? 'checked' : ''}> <span><b>Mini-games</b> at the end of every round 🎮</span></label>
     <div class="card" style="margin-top:24px"><b>How to play</b>
-      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 robots say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li><b>Event</b> square ★: spin the event wheel! Slime rain, rock-paper-scissors duel, metro agents, star wish, a giant cat, energy cans, a chicken invasion, Hades’ evil deal, the golden lucky cat, Poseidon’s flood or the wizard’s 3 cups!</li><li><b>Mini-games</b>: when every team has played, one of <b>11 mini-games</b> starts (Asteroid Blaster, Robot Pop, Bug Hunter, Twin Planets, Password Door…). 1st place: +3 points and Boost +2. 2nd place: +1 point.</li><li>The first robot to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
+      <ul class="ex" style="font-size:17px"><li><b>Question</b> square: answer correctly to win 1 point. Wrong answer: go back 2.</li><li><b>Impostor</b> square: 3 robots say a sentence. Pick the correct one! The other two turn into monsters. Wrong pick: the monsters zap you back 5 squares. Right pick: +2 points.</li><li><b>Boost</b>: move 2 forward. <b>Meteor</b>: go back 2.</li><li><b>Event</b> square ★: spin the event wheel! Slime rain, rock-paper-scissors duel, metro agents, star wish, a giant cat, energy cans, a chicken invasion, Hades’ evil deal, the golden lucky cat, Poseidon’s flood or the wizard’s 3 cups!</li><li><b>Mini-games</b>: when every team has played, one of <b>10 mini-games</b> starts (Asteroid Blaster, Star Link, Bug Hunter, Twin Planets, Password Door…). 1st place: +3 points and Boost +2. 2nd place: +1 point.</li><li>The first robot to go all the way around and reach <b>START</b> wins!</li></ul></div>`;
   }
   if (G.mode === '3d') {
     const P3 = G.players[G.turn];
@@ -966,7 +966,7 @@ async function miniRound() {
   setMsg('🎮 Round ' + G.round + ' complete! <b>Mini-game time!</b>');
   if (W3) W3.overview();
   await sleep(900);
-  let res = null, m_COUNT = 11;
+  let res = null, m_COUNT = 10;
   try {
     const m = await import('./minigames.js?v=' + VER); m_COUNT = m.GAME_COUNT || 11;
     res = await m.runMinigame({ players: G.players.map((p, i) => ({ name: p.name, color: GCOL[i], ant: ANT[i] })), alien, monster, confetti, avoid: G.mgPlayed.slice(), force: window.__mgForce || null, fast: window.__mgFast || 1, onPick: (id) => { G.mgPlayed.push(id); if (G.mgPlayed.length >= m_COUNT) G.mgPlayed = [id]; } });

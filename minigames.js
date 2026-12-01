@@ -43,12 +43,7 @@ const ART = [
   ['exciting game', 'an'], ['kind teachers', '—'], ['hot day', 'a'], ['important message', 'an'], ['good advice', '—'], ['fast car', 'a'],
 ];
 // [so-sentence, such-sentence]
-const TWINS = [
-  ['The day was so nice.', 'It was such a nice day.'], ['The film was so boring.', 'It was such a boring film.'], ['Her ideas are so good.', 'She has such good ideas.'],
-  ['The test was so easy.', 'It was such an easy test.'], ['The people were so kind.', 'They were such kind people.'], ['The music was so loud.', 'It was such loud music.'],
-  ['The car is so old.', 'It is such an old car.'], ['The weather was so bad.', 'It was such bad weather.'], ['The view was so amazing.', 'It was such an amazing view.'],
-  ['The trip was so long.', 'It was such a long trip.'], ['The dogs are so big.', 'They are such big dogs.'], ['The joke was so funny.', 'It was such a funny joke.'],
-];
+const MEMO = ['so happy', 'such a mess', 'so many', 'such fun', 'so fast', 'such an idea', 'so cold', 'such nice people', 'so much', 'such a hero', 'so tired', 'such an artist'];
 // [sentence, index of the wrong word, correct word]
 const BUGS = [
   ['It was so a nice day.', 2, 'such'], ['He is such tall.', 2, 'so'], ['We have such many problems.', 2, 'so'], ['It was such expensive.', 2, 'so'],
@@ -71,8 +66,7 @@ const GAMES = [
   { id: 'build', name: 'Rocket Builder', ic: '🚀', dur: 30, rule: 'Toca las piezas del cohete en el orden correcto para armar la oración. ¡Cada oración terminada lanza un cohete!', keys: 'Toca las palabras en orden.' },
   { id: 'link', name: 'Star Link', ic: '✨', dur: 30, rule: 'Une las dos mitades de cada oración. Toca un inicio y luego su final.', keys: 'Toca una estrella de la izquierda y luego una de la derecha.' },
   { id: 'art', name: 'Article Ace', ic: '🅰️', dur: 20, rule: 'Después de <b class="mg-such">SUCH</b>, ¿va <b>a</b>, <b>an</b> o <b>nada</b>? ¡Elige rápido! Cada error te quita 1 punto.', keys: 'Toca los botones o presiona 1, 2, 3.' },
-  { id: 'twins', name: 'Twin Planets', ic: '🪐', dur: 40, rule: '¡Juego de memoria! Voltea dos planetas. Encuentra la oración con <b class="mg-so">SO</b> y la oración con <b class="mg-such">SUCH</b> que significan lo mismo.', keys: 'Toca dos planetas para voltearlos.' },
-  { id: 'pop', name: 'Robot Pop', ic: '🤖', dur: 25, rule: 'Los robots salen de los hoyos. Toca solo los que dicen una oración <b class="mg-ok">CORRECTA</b>. ¡Cuidado: los impostores dicen oraciones malas! (−1)', keys: 'Toca los robots.' },
+  { id: 'twins', name: 'Twin Planets', ic: '🪐', dur: 40, rule: '¡Juego de memoria! Voltea dos planetas y encuentra las <b>parejas iguales</b>. Cada pareja vale 1 punto.', keys: 'Toca dos planetas para voltearlos.' },
   { id: 'odd', name: 'Odd One Out', ic: '👽', dur: 20, rule: 'Hay cuatro frases: tres van con una palabra y <b>una</b> es diferente. ¡Encuentra la diferente! ¿Va con <b class="mg-so">SO</b> o con <b class="mg-such">SUCH</b>?', keys: 'Toca una tarjeta o presiona 1, 2, 3, 4.' },
   { id: 'bug', name: 'Bug Hunter', ic: '🐞', dur: 25, rule: 'Cada oración tiene <b>un bicho</b> (una palabra mala). ¡Toca la palabra incorrecta para arreglarla!', keys: 'Toca la palabra incorrecta.' },
   { id: 'sort', name: 'Planet Sort', ic: '🌍', dur: 25, rule: 'Arrastra cada frase al planeta <b class="mg-so">SO</b> o al planeta <b class="mg-such">SUCH</b>.', keys: 'Arrastra las palabras, o toca una palabra y luego un planeta.' },
@@ -288,7 +282,7 @@ export async function runMinigame({ players, alien, monster = null, confetti = (
       set(`<div class="mg-tag">EQUIPO ${i + 1} DE ${players.length}</div>${avatar(i, 'happy', 130)}<h2 style="color:${players[i].color};text-shadow:0 3px 0 #000">${esc(players[i].name)}</h2><p>¡Prepárense para <b>${G.name}</b>!</p><button class="mg-btn" data-mg="ready">¡Listos!</button>`);
       if (await race(waitFor('ready')) === 'skip') return null;
       for (const c of ['3', '2', '1', '¡YA!']) { set(`<div class="mg-count">${c}</div>`); sfx(c === '¡YA!' ? 'go' : 'tick'); await sleep((c === '¡YA!' ? 500 : 650) * fast); if (skipped) return null; }
-      const play = { blast: playBlast, scan: playScan, build: playBuild, link: playLink, art: playArt, twins: playTwins, pop: playPop, odd: playOdd, bug: playBug, sort: playSort, door: playDoor }[G.id];
+      const play = { blast: playBlast, scan: playScan, build: playBuild, link: playLink, art: playArt, twins: playTwins, odd: playOdd, bug: playBug, sort: playSort, door: playDoor }[G.id];
       scores[i] = await play({ box, set, on, setKey: (f) => { keyFn = f; }, isSkipped: () => skipped, team: players[i], avatar: (m, s) => avatar(i, m, s), alien: (m, s) => alien(players[i].color, players[i].ant, m, s), monster, dur: Math.max(4, Math.round(G.dur * fast)) });
       keyFn = null; clickers.forEach((_, n) => { if (n !== 'skip') clickers.delete(n); });
       if (skipped) return null;
@@ -510,9 +504,9 @@ async function playTwins(ctx) {
   const T = timer(ctx); let over = false; T.over.then(() => { over = true; });
   let score = 0, bag = [], open = [], lock = false, left = 0;
   const deal = () => {
-    if (bag.length < 4) bag = shuffle(TWINS);
+    if (bag.length < 4) bag = shuffle(MEMO);
     const set = bag.splice(0, 4); left = 4; open = []; lock = false;
-    const cards = shuffle(set.flatMap((p, i) => [[i, p[0], 'so'], [i, p[1], 'such']]));
+    const cards = shuffle(set.flatMap((w, i) => { const k = w.startsWith('so ') ? 'so' : 'such'; return [[i, w, k], [i, w, k]]; }));
     C.innerHTML = cards.map((c, j) => `<button class="mg-card ${c[2]}" data-mg="c" data-p="${c[0]}" data-j="${j}"><span class="f">🪐</span><span class="b">${esc(c[1])}</span></button>`).join('');
   };
   ctx.on('c', async (b) => {
@@ -520,45 +514,12 @@ async function playTwins(ctx) {
     b.classList.add('up'); open.push(b); sfx('tick');
     if (open.length < 2) return;
     lock = true; const [x, y] = open; open = [];
-    if (x.dataset.p === y.dataset.p && x.classList.contains('so') !== y.classList.contains('so')) {
+    if (x !== y && x.dataset.p === y.dataset.p) {
       await sleep(250); x.classList.add('got'); y.classList.add('got'); score++; bump(score); sfx('good'); left--; lock = false;
       if (!left) { await sleep(700); if (!over) deal(); }
     } else { await sleep(1000); sfx('bad'); x.classList.remove('up'); y.classList.remove('up'); lock = false; }
   });
   deal(); await T.over; return score;
-}
-
-/* ---------- 7. Robot Pop ---------- */
-async function playPop(ctx) {
-  ctx.set(hud(ctx, `<div class="mg-holes" id="mgH">${Array.from({ length: 9 }, (_, i) => `<div class="mg-hole" id="mgh${i}"></div>`).join('')}</div>`));
-  const T = timer(ctx); let over = false; T.over.then(() => { over = true; });
-  let score = 0, bag = [], busy = new Set(), id = 0;
-  const robot = ctx.alien('happy', 70);
-  const spawn = () => {
-    if (over) return;
-    const free = [...Array(9).keys()].filter((i) => !busy.has(i));
-    if (free.length) {
-      const h = free[Math.floor(Math.random() * free.length)];
-      if (!bag.length) bag = shuffle(SCAN);
-      const [txt, ok] = bag.pop(), my = ++id;
-      busy.add(h);
-      const el = document.createElement('button'); el.className = 'mg-pop'; el.dataset.mg = 'pop'; el.dataset.ok = ok ? 1 : 0; el.dataset.id = my;
-      el.innerHTML = `<span class="say">${esc(txt)}</span>${robot}`;
-      const hole = document.getElementById('mgh' + h); hole.appendChild(el);
-      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('up')));
-      setTimeout(() => { if (!el.dataset.hit) { el.classList.remove('up'); setTimeout(() => { el.remove(); busy.delete(h); }, 260); } }, 2300);
-      el._free = () => setTimeout(() => { el.classList.remove('up'); setTimeout(() => { el.remove(); busy.delete(h); }, 260); }, 650);
-    }
-    setTimeout(spawn, 520 + Math.random() * 380);
-  };
-  ctx.on('pop', (b) => {
-    if (over || b.dataset.hit || !b.classList.contains('up')) return;
-    b.dataset.hit = 1;
-    if (b.dataset.ok === '1') { score++; sfx('good'); b.classList.add('yes'); }
-    else { score = Math.max(0, score - 1); sfx('bad'); b.classList.add('nope'); if (ctx.monster) { const svg = b.querySelector('svg:last-child'); if (svg) svg.outerHTML = ctx.monster(70); } }
-    bump(score); b._free();
-  });
-  spawn(); await T.over; return score;
 }
 
 /* ---------- 8. Odd One Out ---------- */

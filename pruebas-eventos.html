@@ -40,7 +40,7 @@
 <script>
 // Test page only: drives the real game inside the frame. It does not change the game.
 const fr = document.getElementById('game'), st = document.getElementById('st');
-const TV = '20261130i';
+const TV = '20261130j';
 // always load the newest game: ask GitHub for the current version (this request is never cached)
 fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).catch(() => ({ v: TV })).then(j => {
   const v = (j && j.v) || TV, u = new URL(location.href);
